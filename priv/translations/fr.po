@@ -1,0 +1,904 @@
+# Address verification translations.
+# Copyright (C) 2026 Marc Worrell
+# Distributed under the Apache License, Version 2.0.
+msgid ""
+msgstr ""
+"Project-Id-Version: zotonic_mod_address_verify\n"
+"PO-Revision-Date: 2026-12-11 00:00+0100\n"
+"Last-Translator: AI-assisted translation\n"
+"Language-Team: fr\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:37
+msgid "(optional)"
+msgstr "(optionnel)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
+msgid "Account dashboard"
+msgstr "Tableau de bord du compte client"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Actions"
+msgstr "Actions"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:189
+msgid "Activate"
+msgstr "Activer"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:1
+msgid "Active"
+msgstr "Actif"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:14
+msgid "Active dataset"
+msgstr "Jeu de données actif"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:108
+msgid ""
+"Add each file to the same draft release. Enable mod_fileuploader for multiple-"
+"file and folder uploads."
+msgstr ""
+"Ajoutez chaque fichier au même brouillon de version. Activez mod_fileuploader "
+"pour envoyer plusieurs fichiers et des dossiers."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:55
+msgid ""
+"Add the ZIP+4 state archives and matching ZIP/city database from ZIP-"
+"Codes.com to the same release."
+msgstr ""
+"Ajoutez les archives d’état ZIP+4 et la base de données ZIP/city de ZIP-"
+"Codes.com à la même version."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid "Address matches"
+msgstr "Adresse correspondante"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Address ranges"
+msgstr "Plages d’adresses"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:2
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:7
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:94
+msgid "Address verification"
+msgstr "Vérification de l’adresse"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:319
+msgid "Address verification permission is required."
+msgstr "L’autorisation de vérification de l’adresse est requise."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:44
+msgid ""
+"Addresses stay on this server. A range match does not confirm an individual "
+"USPS delivery point."
+msgstr ""
+"Les adresses restent sur ce serveur. Une correspondance de plage ne confirme "
+"pas un point de livraison individuel de USPS."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:20
+msgid "An active release is needed to check addresses."
+msgstr "Une version active est nécessaire pour vérifier les adresses."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "An apartment or unit number is required."
+msgstr "Un numéro d’appartement ou d’unité est requis."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:10
+msgid "An update is in progress."
+msgstr "Une mise à jour est en cours."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Apartment / unit"
+msgstr "Appartement / unité"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:37
+msgid "Apartment or unit"
+msgstr "Appartement ou unité"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:14
+msgid ""
+"Attention needed: no successful download of the expected monthly release has "
+"been recorded."
+msgstr ""
+"Attention nécessaire : aucun téléchargement réussi de la version mensuelle "
+"prévue n’a été enregistré."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:9
+msgid "Attention needed: the latest download or connection check failed."
+msgstr ""
+"Attention nécessaire : la dernière vérification de téléchargement ou de "
+"connexion a échoué."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:7
+msgid "Automatic downloads are disabled."
+msgstr "Les téléchargements automatiques sont désactivés."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:3
+msgid "Automatic updates"
+msgstr "Mises à jour automatiques"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:184
+msgid "Base:"
+msgstr "Base:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:202
+msgid ""
+"Calls require an authenticated user with use.mod_address_verify permission. "
+"Address checks use the active local dataset."
+msgstr ""
+"Les appels nécessitent un utilisateur authentifié avec la permission "
+"use.mod_address_verify. Les vérifications d’adresse utilisent le jeu de "
+"données local actif."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:16
+msgid "Changes"
+msgstr "Changements"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:288
+msgid ""
+"Changes compare the suggestion with normalized input. Scores are ranking "
+"heuristics, not probabilities. Up to five candidates are returned, each with "
+"its own address, score, changes and warnings. Do not rely on the order of "
+"changes. Early validation results can contain only status and can_apply."
+msgstr ""
+"Les changements comparent la suggestion avec les entrées normalisées. Les "
+"scores sont des heuristiques de classement, et non des probabilités. Jusqu’à "
+"cinq candidats sont retournés, chacun avec sa propre adresse, son score, ses "
+"changements et ses avertissements. Ne vous fiez pas à l’ordre des "
+"changements. Les résultats de validation anticipée ne peuvent contenir que "
+"status et can_apply."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:8
+msgid "Check US addresses against your local ZIP+4 reference data."
+msgstr ""
+"Vérifiez les adresses US par rapport à vos données de référence locales ZIP+4."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:43
+msgid "Check address"
+msgstr "Adresse de vérification"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:29
+msgid "Check an address"
+msgstr "Vérifier une adresse"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:289
+msgid "Check an address stored on a resource"
+msgstr "Vérifier une adresse stockée sur une ressource"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:3
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Check result"
+msgstr "Vérifier le résultat"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+msgid "Check that a dataset is active and try again."
+msgstr "Vérifiez qu’un jeu de données est actif et réessayez."
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:172
+msgid ""
+"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"folder paths. A password is required for a new account."
+msgstr ""
+"Vérifiez le nom d’utilisateur de SFTP, le mot de passe, l’empreinte digitale "
+"du serveur SHA256 et les chemins absolus du dossier. Un mot de passe est "
+"requis pour un nouveau compte."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
+msgid "Check unavailable"
+msgstr "Vérification indisponible"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:104
+msgid ""
+"Choose ZIP archives or extracted CSVs, not both copies. Nested ZIP archives "
+"are supported and imported in batches without extracting full CSV files."
+msgstr ""
+"Choisissez les archives ZIP ou CSV extraits, pas les deux copies. Les "
+"archives ZIP imbriquées sont prises en charge et importées en lots sans "
+"extraire les fichiers CSV complets."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:99
+msgid ""
+"Choose files or a folder, and keep this page open until the upload finishes."
+msgstr ""
+"Choisissez des fichiers ou un dossier, et gardez cette page ouverte jusqu’à "
+"la fin de l’envoi."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:39
+msgid "City"
+msgstr "Ville"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:223
+msgid "Complete result example (JSON)"
+msgstr "Exemple de résultat complet (JSON)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:139
+msgid "Connection folders and port"
+msgstr "Dossiers de connexion et port"
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:118
+msgid ""
+"Could not store the datasets. Choose ZIP or CSV files, a draft release and a "
+"valid base month (YYYY-MM)."
+msgstr ""
+"Impossible de stocker les jeux de données. Choisissez les fichiers ZIP ou "
+"CSV, une version brouillon et un mois de base valide (YYYY-MM)."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Country"
+msgstr "Pays"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:17
+msgid "Coverage:"
+msgstr "Couverture :"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:62
+msgid "Create a new release"
+msgstr "Créer une nouvelle version"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:84
+msgid "Dataset files"
+msgstr "Fichiers du jeu de données"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:101
+msgid "Dataset requirements and update instructions"
+msgstr "Pré-requis du jeu de données et instructions de mise à jour"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:19
+msgid "Dataset:"
+msgstr "Dataset:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:190
+msgid "Delete"
+msgstr "Supprimer"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:190
+msgid "Delete this inactive dataset and its uploaded archives?"
+msgstr "Supprimer ce jeu de données inactif et ses archives téléchargées ?"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:7
+msgid "Details need review"
+msgstr "Les détails doivent être revus"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:4
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "Disabled"
+msgstr "Désactivé"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid "Download / update now"
+msgstr "Télécharger / mettre à jour maintenant"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Download all state files again? The new full release will wait for manual "
+"review and activation."
+msgstr ""
+"Télécharger à nouveau tous les fichiers par État ? La nouvelle version "
+"complète attendra une vérification et une activation manuelles."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:12
+msgid "Download succeeded; the new release is waiting for activation."
+msgstr "Téléchargement réussi, la nouvelle version est en attente d’activation."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:120
+msgid ""
+"Download the complete US dataset once, then apply monthly ZIP+4 changes "
+"automatically from the 5th. The full ZIP/city companion is refreshed every "
+"month."
+msgstr ""
+"Téléchargez une fois le jeu de données complet des États-Unis, puis appliquez "
+"automatiquement les modifications mensuelles ZIP+4 à partir du 5. La base "
+"complémentaire complète ZIP/ville est renouvelée chaque mois."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:6
+msgid "Draft"
+msgstr "Brouillon"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid "Enable monthly updates from the 5th"
+msgstr "Activer les mises à jour mensuelles à partir du 5ème"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:4
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "Enabled"
+msgstr "Activé"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:29
+msgid ""
+"Enter a ZIP code, or a city and state. Spelling mistakes are checked "
+"automatically."
+msgstr ""
+"Entrez un code ZIP, ou une ville et un état. Les erreurs d’orthographe sont "
+"vérifiées automatiquement."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:73
+msgid "Enter a month as YYYY-MM, for example 2026-12."
+msgstr "Entrez un mois en tant que YYYY-MM, par exemple 2026-12."
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:116
+msgid "Enter a name for the new release."
+msgstr "Entrez un nom pour la nouvelle version."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:315
+msgid ""
+"Errors: eacces means permission denied; badarg means a missing or invalid "
+"address payload; unavailable means no active dataset is available. Dataset "
+"administration requires use.mod_admin_config permission."
+msgstr ""
+"Erreurs : eacces signifie que l’autorisation est refusée ; badarg signifie un "
+"bloc d’adresse manquant ou non valide ; unavailable signifie qu’aucun jeu de "
+"données actif n’est disponible. L’administration des données nécessite une "
+"autorisation use.mod_admin_config."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:162
+msgid ""
+"First download: fetch all 62 state/territory datasets plus the full ZIP/city "
+"companion. Review coverage and compare counts with the emailed supplier "
+"manifest, then activate the release below."
+msgstr ""
+"Premier téléchargement : récupérez les 62 jeux de données des États et "
+"territoires ainsi que la base complémentaire complète ZIP/ville. Vérifiez la "
+"couverture et comparez les nombres d’enregistrements au manifeste du "
+"fournisseur reçu par courriel, puis activez la version ci-dessous."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:106
+msgid ""
+"Folder uploads include all non-empty ZIP and CSV files in subfolders. Other "
+"files are ignored."
+msgstr ""
+"Les envois de dossiers incluent tous les fichiers ZIP non vides et CSV dans "
+"les sous-dossiers. Les autres fichiers sont ignorés."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:224
+msgid ""
+"For the typo above, a single matching reference range could return this "
+"result. The release metadata and ZIP+4 are illustrative; actual values depend "
+"on the active dataset. This JSON object is available as "
+"response.payload.result."
+msgstr ""
+"Pour la typo ci-dessus, une seule plage de référence correspondante pourrait "
+"retourner ce résultat. Les métadonnées de la version et ZIP+4 sont "
+"illustrées ; les valeurs réelles dépendent du jeu de données actif. Cet objet "
+"JSON est disponible en tant que response.payload.result."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:71
+msgid "Full dataset base month"
+msgstr "Mois de base du jeu de données complet"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:167
+msgid ""
+"Full files must have current-month server modification dates. Missing, stale "
+"or ambiguous files stop the download. The supplier manifest is checked "
+"manually; it is not retrieved from email. Use Rebuild full release for a "
+"supplier republication after this month’s import."
+msgstr ""
+"Les dates de modification des fichiers complets sur le serveur doivent "
+"correspondre au mois en cours. Les fichiers absents, périmés ou ambigus "
+"interrompent le téléchargement. Le manifeste du fournisseur est vérifié "
+"manuellement et n’est pas récupéré depuis les courriels. Utilisez "
+"Reconstruire la version complète si le fournisseur republie les données après "
+"l’importation du mois."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:188
+msgid "Import"
+msgstr "Importer"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:5
+msgid "Import failed"
+msgstr "Importation échouée"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid ""
+"Import uploaded archives, review coverage, then activate. Full releases "
+"replace the entire active dataset. Monthly updates are applied to a separate "
+"copy before activation."
+msgstr ""
+"Importez les archives envoyées, vérifiez la couverture, puis activez la "
+"version. Les versions complètes remplacent l’intégralité du jeu de données "
+"actif. Les mises à jour mensuelles s’appliquent à une copie distincte avant "
+"son activation."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:3
+msgid "Importing"
+msgstr "Importation en cours"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:197
+msgid ""
+"Imports run in the background. Refresh to see the latest counts and status."
+msgstr ""
+"Imports en tâche de fond. Rafraîchir pour voir les derniers comptes et "
+"statuts."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:295
+msgid "In a template, use the resource ID and the same selector:"
+msgstr "Dans un modèle, utilisez l’ID de la ressource et le même sélecteur:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:191
+msgid "In use"
+msgstr "En cours d’utilisation"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:103
+msgid ""
+"Include all required states and the matching full ZIP/city database in the "
+"same release. ZIP/city transaction files are not supported."
+msgstr ""
+"Inclure tous les états requis et la base de données complète ZIP/city "
+"correspondante dans la même version. Les fichiers de transaction ZIP/city ne "
+"sont pas pris en charge."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:94
+msgid "Includes ZIP and CSV files in subfolders."
+msgstr "Inclut les fichiers ZIP et CSV dans les sous-dossiers."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:203
+msgid "JavaScript: check an address"
+msgstr "JavaScript : vérifiez une adresse"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:300
+msgid "JavaScript: check availability"
+msgstr "JavaScript : vérifier la disponibilité"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:111
+msgid ""
+"Keep the YYYY-MM-ZIP4-Update-Standard filenames for monthly updates. Updates "
+"are applied from oldest to newest; missing or duplicate months stop the "
+"import."
+msgstr ""
+"Conserver les noms de fichiers YYYY-MM-ZIP4-Update-Standard pour les mises à "
+"jour mensuelles. Les mises à jour sont appliquées de la plus ancienne à la "
+"plus récente ; les mois manquants ou dupliqués arrêtent l’importation."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:27
+msgid "Last check or activity:"
+msgstr "Dernière vérification ou activité:"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:16
+msgid "Last successful update:"
+msgstr "Dernière mise à jour réussie:"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:26
+msgid "Last successfully imported month:"
+msgstr "Dernier mois importé avec succès :"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:163
+msgid ""
+"Later months: download every required monthly Standard delta in chronological "
+"order, plus the full ZIP/city companion. If a delta is no longer available, "
+"download a complete national release instead."
+msgstr ""
+"Plus tard les mois : téléchargez tous les delta standards mensuels requis par "
+"ordre chronologique, plus le compagnon complet de ZIP/city. Si un delta n’est "
+"plus disponible, téléchargez une version nationale complète à la place."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:134
+msgid ""
+"Leave blank to keep the current password. Enter it again if you change the "
+"username."
+msgstr ""
+"Laissez vide pour conserver le mot de passe actuel. Entrez-le à nouveau si "
+"vous changez le nom d’utilisateur."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "Legacy server"
+msgstr "Ancien serveur"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid "Local check"
+msgstr "Contrôle local"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Localities"
+msgstr "Localités"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:299
+msgid ""
+"Missing or inaccessible resources return eacces. Invalid selectors return "
+"badarg. Empty fields do not fall back to another address type."
+msgstr ""
+"Les ressources manquantes ou inaccessibles retournent eacces. Les sélecteurs "
+"non valides retournent badarg. Les champs vides ne sont pas retournés à un "
+"autre type d’adresse."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:201
+msgid "Model API examples"
+msgstr "Exemples d’API de modèle"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:6
+msgid "More than one possibility"
+msgstr "Plus d’une possibilité"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:165
+msgid ""
+"New data is imported separately. Later releases activate automatically only "
+"when coverage is unchanged and the range count is at least 90% of the active "
+"dataset; otherwise they wait for review. A full rebuild requested here always "
+"waits for manual activation."
+msgstr ""
+"Les nouvelles données sont importées séparément. Les versions ultérieures ne "
+"s’activent automatiquement que lorsque la couverture est inchangée et que le "
+"nombre de plages est au moins 90% du jeu de données actif ; sinon ils "
+"attendent une révision. Une reconstruction complète demandée ici attend "
+"toujours l’activation manuelle."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:78
+msgid "New release name"
+msgstr "Nom de la nouvelle version"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:20
+msgid "Next scheduled update:"
+msgstr "Prochaine mise à jour programmée :"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:19
+msgid "No dataset activated"
+msgstr "Aucun jeu de données activé"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:66
+msgid "No draft releases"
+msgstr "Aucune version de brouillon"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:8
+msgid "No matching address"
+msgstr "Aucune adresse correspondante"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:134
+msgid "No password is saved yet."
+msgstr "Aucun mot de passe n’a encore été enregistré."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:194
+msgid "No releases yet."
+msgstr "Aucune version pour le moment."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:23
+msgid "No scheduled job is queued."
+msgstr "Aucune tâche planifiée n’est en file d’attente."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:18
+msgid "No successful update time recorded yet."
+msgstr "Aucune heure de mise à jour enregistrée pour le moment."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:21
+msgid "Not scheduled — automatic updates are disabled."
+msgstr "Non planifié — les mises à jour automatiques sont désactivées."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
+msgid ""
+"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
+"through a trusted channel. It verifies the publishing server before "
+"credentials are sent."
+msgstr ""
+"Obtenez cette empreinte de ZIP-Codes.com ou votre administrateur de serveur "
+"via un canal de confiance. Il vérifie le serveur de publication avant l’envoi "
+"des identifiants."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
+msgid "Or choose a complete dataset folder"
+msgstr "Ou choisissez un dossier complet de jeu de données"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:308
+msgid ""
+"Pass an address map with the same keys as the JavaScript example. Escape "
+"values when displaying them."
+msgstr ""
+"Transmettez une map d’adresse avec les mêmes clés que dans l’exemple "
+"JavaScript. Échappez les valeurs lors de leur affichage."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:18
+msgid "Possible matches"
+msgstr "Correspondances possibles"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:74
+msgid "Publication month of the full dataset (YYYY-MM)."
+msgstr "Mois de publication du jeu de données complet (YYYY-MM)."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:4
+msgid "Queued"
+msgstr "En file d’attente"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:2
+msgid "Ready"
+msgstr "Prêt"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:23
+msgid "Ready to check"
+msgstr "Prêt à vérifier"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Ready when you are"
+msgstr "Prêt dès que vous l’êtes"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid "Rebuild full release"
+msgstr "Reconstruire la version complète"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "Recommended"
+msgstr "Recommandé"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid "Refresh status"
+msgstr "Actualiser le statut"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:60
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Release"
+msgstr "Version"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid "Releases"
+msgstr "Versions"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
+msgid ""
+"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Use the credentials and folder names from their welcome email."
+msgstr ""
+"Demandez l’accès à SFTP pour votre abonnement standard ZIP+4 à partir de ZIP-"
+"Codes.com. Utilisez les identifiants et les noms de dossiers à partir de leur "
+"e-mail de bienvenue."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
+msgid ""
+"Results include status, can_apply, suggested, changes and warnings when "
+"available. Only apply a correction when can_apply is true. This checks "
+"address ranges, not individual delivery points."
+msgstr ""
+"Les résultats comprennent status, can_apply, suggested, changes et warnings "
+"lorsqu’ils sont disponibles. N’appliquez une correction que si can_apply vaut "
+"true. Cette vérification porte sur des plages d’adresses, pas sur des points "
+"de livraison individuels."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+msgid "Review the address and any apartment or unit number before continuing."
+msgstr ""
+"Vérifiez l’adresse et tout numéro d’appartement ou d’unité avant de continuer."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
+msgid "SFTP password"
+msgstr "Mot de passe SFTP"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "SFTP port"
+msgstr "Port SFTP"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
+msgid "SFTP username"
+msgstr "Nom d’utilisateur SFTP"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
+msgid "Save connection and schedule"
+msgstr "Enregistrer la connexion et le calendrier"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:155
+msgid ""
+"Save the connection first. Then test it and download the initial release."
+msgstr ""
+"Enregistrez d’abord la connexion, puis testez-la et téléchargez la version "
+"initiale."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:164
+msgid ""
+"Scheduled checks run at 02:00 UTC on the 5th and retry daily at 02:00 UTC "
+"until a release imports successfully. Manual downloads can run earlier."
+msgstr ""
+"Les vérifications planifiées s’exécutent le 5 à 02:00 UTC et sont répétées "
+"chaque jour à 02:00 UTC jusqu’à l’importation réussie d’une version. Les "
+"téléchargements manuels peuvent avoir lieu plus tôt."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:290
+msgid ""
+"Select address, mail or billing. The resource and all selected address fields "
+"must be visible to the caller. Checks return suggestions without changing the "
+"resource."
+msgstr ""
+"Sélectionnez address, mail ou billing. La ressource et tous les champs "
+"d’adresse sélectionnés doivent être visibles pour l’appelant. Les "
+"vérifications renvoient des suggestions sans modifier la ressource."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
+msgid "Server fingerprint (SHA256)"
+msgstr "Empreinte digitale du serveur (SHA256)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:128
+msgid "Server:"
+msgstr "Serveur :"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:23
+msgid "Setup needed"
+msgstr "Configuration nécessaire"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:8
+msgid "Setup needed: the download connection is not configured."
+msgstr ""
+"Configuration nécessaire : la connexion de téléchargement n’est pas "
+"configurée."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:40
+msgid "State"
+msgstr "État"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Status"
+msgstr "Statut"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Street"
+msgstr "Rue"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:36
+msgid "Street and number"
+msgstr "Rue et numéro"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:5
+msgid "Suggested correction"
+msgstr "Correction suggérée"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Suggested corrections and any details that need review will appear here."
+msgstr ""
+"Des corrections suggérées et tous les détails qui nécessitent une révision "
+"apparaîtront ici."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid "Supplier connection guide"
+msgstr "Guide de connexion fournisseur"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:151
+msgid "Test connection"
+msgstr "Tester la connexion"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The apartment or unit could not be verified."
+msgstr "L’appartement ou l’unité n’a pas pu être vérifié."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"The defaults follow the supplier’s published layout. Change them if your "
+"welcome email assigns different folders. Files are discovered automatically, "
+"including up to two subfolder levels."
+msgstr ""
+"Les paramètres par défaut suivent la mise en page publiée par le fournisseur. "
+"Modifiez-les si votre e-mail de bienvenue assigne différents dossiers. Les "
+"fichiers sont découverts automatiquement, y compris jusqu’à deux niveaux de "
+"sous-dossier."
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:145
+msgid ""
+"The operation could not be completed. Check the release status and your "
+"permissions."
+msgstr ""
+"L’opération n’a pas pu être terminée. Vérifiez le statut de la version et vos "
+"autorisations."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The street and apartment fields contain different unit numbers."
+msgstr "Les champs rue et appartement contiennent différents numéros d’unité."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The urbanization needs manual review."
+msgstr "Le nom du lotissement doit être vérifié manuellement."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "This address needs manual review."
+msgstr "Cette adresse nécessite une révision manuelle."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:125
+msgid "This connection is managed in the site’s server configuration."
+msgstr "Cette connexion est gérée dans la configuration du serveur du site."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:9
+msgid "US addresses only"
+msgstr "Adresses américaines uniquement"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:25
+msgid ""
+"Updates are scheduled at 02:00 UTC on the 5th, with daily retries at 02:00 "
+"UTC. Execution can be delayed while the site is offline or busy. A successful "
+"import may still need activation."
+msgstr ""
+"Les mises à jour sont prévues à 02:00 UTC le 5ème, avec des essais quotidiens "
+"à 02:00 UTC. L’exécution peut être retardée lorsque le site est hors ligne ou "
+"occupé. Une importation réussie peut toujours avoir besoin d’être activée."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:11
+msgid ""
+"Updates are working: the expected monthly release has been downloaded and the "
+"active data is up to date."
+msgstr ""
+"Les mises à jour fonctionnent : la version mensuelle prévue a été téléchargée "
+"et les données actives sont à jour."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:54
+msgid "Upload ZIP-Codes.com data"
+msgstr "Télécharger les données ZIP-Codes.com"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:115
+msgid "Upload datasets"
+msgstr "Charger des jeux de données"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:87
+msgid "Upload one ZIP or CSV at a time."
+msgstr "Envoyez un seul fichier ZIP ou CSV à la fois."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:204
+msgid ""
+"Use Cotonic from a Zotonic page. The address is sent to this server, not an "
+"external API."
+msgstr ""
+"Utilisez Cotonic depuis une page Zotonic. L’adresse est envoyée à ce serveur, "
+"pas une API externe."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:110
+msgid ""
+"Use the full dataset’s publication month, not the upload date. It is required "
+"when combining a full dataset with monthly updates. Leave it blank for "
+"updates to an already dated active dataset."
+msgstr ""
+"Utilisez le mois de publication du jeu de données complet, et non la date "
+"d’envoi. Il est obligatoire lors de la combinaison d’un jeu complet avec des "
+"mises à jour mensuelles. Laissez ce champ vide pour mettre à jour un jeu de "
+"données actif dont le mois de référence est déjà défini."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:55
+msgid "Visit ZIP-Codes.com"
+msgstr "Visiter ZIP-Codes.com"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:13
+msgid "Waiting for the monthly update window, which starts on the 5th (UTC)."
+msgstr ""
+"En attente de la fenêtre de mise à jour mensuelle, qui commence le 5ème (UTC)."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:160
+msgid "What happens automatically?"
+msgstr "Que se passe-t-il automatiquement?"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:41
+msgid "ZIP code"
+msgstr "Code ZIP"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:141
+msgid "ZIP+4 folder"
+msgstr "Dossier ZIP+4"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:11
+msgid "ZIP+4 range match"
+msgstr "Correspondance de l’intervalle ZIP+4"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "ZIP-Codes.com updates"
+msgstr "Mises à jour ZIP-Codes.com"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:142
+msgid "ZIP/city folder"
+msgstr "Dossier ZIP/city"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:307
+msgid "Zotonic templates"
+msgstr "Modèles Zotonic"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:16
+msgid "changed to"
+msgstr "changé à"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
+msgid "dataset file(s) selected"
+msgstr "fichier(s) sélectionné(s)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:79
+msgid "e.g. December 2026"
+msgstr "par exemple décembre 2026"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:184
+msgid "file(s)"
+msgstr "fichier(s)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
+msgid "other file(s) skipped"
+msgstr "autres fichier(s) ignoré(s)"

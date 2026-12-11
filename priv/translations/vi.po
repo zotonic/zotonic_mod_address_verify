@@ -1,0 +1,874 @@
+# Address verification translations.
+# Copyright (C) 2026 Marc Worrell
+# Distributed under the Apache License, Version 2.0.
+msgid ""
+msgstr ""
+"Project-Id-Version: zotonic_mod_address_verify\n"
+"PO-Revision-Date: 2026-12-11 00:00+0100\n"
+"Last-Translator: AI-assisted translation\n"
+"Language-Team: vi\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:37
+msgid "(optional)"
+msgstr "(không bắt buộc)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
+msgid "Account dashboard"
+msgstr "Bảng điều khiển tài khoản"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Actions"
+msgstr "Thao tác"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:189
+msgid "Activate"
+msgstr "Kích hoạt"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:1
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:14
+msgid "Active dataset"
+msgstr "Bộ dữ liệu đang hoạt động"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:108
+msgid ""
+"Add each file to the same draft release. Enable mod_fileuploader for multiple-"
+"file and folder uploads."
+msgstr ""
+"Thêm từng tệp vào cùng một bản phát hành nháp. Bật mod_fileuploader để tải "
+"lên nhiều tệp và thư mục."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:55
+msgid ""
+"Add the ZIP+4 state archives and matching ZIP/city database from ZIP-"
+"Codes.com to the same release."
+msgstr ""
+"Thêm các tệp lưu trữ ZIP+4 theo bang và cơ sở dữ liệu ZIP/thành phố tương ứng "
+"từ ZIP-Codes.com vào cùng một bản phát hành."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid "Address matches"
+msgstr "Địa chỉ khớp"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Address ranges"
+msgstr "Dải địa chỉ"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:2
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:7
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:94
+msgid "Address verification"
+msgstr "Xác minh địa chỉ"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:319
+msgid "Address verification permission is required."
+msgstr "Cần có quyền xác minh địa chỉ."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:44
+msgid ""
+"Addresses stay on this server. A range match does not confirm an individual "
+"USPS delivery point."
+msgstr ""
+"Địa chỉ được giữ trên máy chủ này. Khớp dải địa chỉ không xác nhận một điểm "
+"giao hàng USPS cụ thể."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:20
+msgid "An active release is needed to check addresses."
+msgstr "Cần một bản phát hành đang hoạt động để kiểm tra địa chỉ."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "An apartment or unit number is required."
+msgstr "Cần có số căn hộ hoặc đơn vị."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:10
+msgid "An update is in progress."
+msgstr "Đang cập nhật."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Apartment / unit"
+msgstr "Căn hộ / đơn vị"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:37
+msgid "Apartment or unit"
+msgstr "Căn hộ hoặc đơn vị"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:14
+msgid ""
+"Attention needed: no successful download of the expected monthly release has "
+"been recorded."
+msgstr ""
+"Cần chú ý: chưa ghi nhận lần tải xuống thành công nào của bản phát hành hằng "
+"tháng dự kiến."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:9
+msgid "Attention needed: the latest download or connection check failed."
+msgstr "Cần chú ý: lần tải xuống hoặc kiểm tra kết nối gần nhất đã thất bại."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:7
+msgid "Automatic downloads are disabled."
+msgstr "Tải xuống tự động đã bị tắt."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:3
+msgid "Automatic updates"
+msgstr "Cập nhật tự động"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:184
+msgid "Base:"
+msgstr "Cơ sở:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:202
+msgid ""
+"Calls require an authenticated user with use.mod_address_verify permission. "
+"Address checks use the active local dataset."
+msgstr ""
+"Lệnh gọi yêu cầu người dùng đã xác thực có quyền use.mod_address_verify. Việc "
+"kiểm tra địa chỉ sử dụng bộ dữ liệu cục bộ đang hoạt động."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:16
+msgid "Changes"
+msgstr "Thay đổi"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:288
+msgid ""
+"Changes compare the suggestion with normalized input. Scores are ranking "
+"heuristics, not probabilities. Up to five candidates are returned, each with "
+"its own address, score, changes and warnings. Do not rely on the order of "
+"changes. Early validation results can contain only status and can_apply."
+msgstr ""
+"Các thay đổi so sánh đề xuất với dữ liệu đầu vào đã chuẩn hóa. Điểm số là giá "
+"trị ước lượng để xếp hạng, không phải xác suất. Tối đa năm kết quả ứng viên "
+"được trả về, mỗi kết quả có địa chỉ, điểm số, thay đổi và cảnh báo riêng. "
+"Không dựa vào thứ tự các thay đổi. Kết quả xác thực ban đầu có thể chỉ chứa "
+"status và can_apply."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:8
+msgid "Check US addresses against your local ZIP+4 reference data."
+msgstr ""
+"Kiểm tra địa chỉ Hoa Kỳ dựa trên dữ liệu tham chiếu ZIP+4 cục bộ của bạn."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:43
+msgid "Check address"
+msgstr "Kiểm tra địa chỉ"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:29
+msgid "Check an address"
+msgstr "Kiểm tra một địa chỉ"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:289
+msgid "Check an address stored on a resource"
+msgstr "Kiểm tra địa chỉ lưu trên tài nguyên"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:3
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Check result"
+msgstr "Kết quả kiểm tra"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+msgid "Check that a dataset is active and try again."
+msgstr "Kiểm tra xem có bộ dữ liệu đang hoạt động hay không rồi thử lại."
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:172
+msgid ""
+"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"folder paths. A password is required for a new account."
+msgstr ""
+"Kiểm tra tên người dùng SFTP, mật khẩu, dấu vân tay máy chủ SHA256 và đường "
+"dẫn thư mục tuyệt đối. Tài khoản mới cần có mật khẩu."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
+msgid "Check unavailable"
+msgstr "Không thể kiểm tra"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:104
+msgid ""
+"Choose ZIP archives or extracted CSVs, not both copies. Nested ZIP archives "
+"are supported and imported in batches without extracting full CSV files."
+msgstr ""
+"Chọn tệp lưu trữ ZIP hoặc CSV đã giải nén, không chọn cả hai bản sao. Hỗ trợ "
+"tệp ZIP lồng nhau và nhập theo từng lô mà không cần giải nén toàn bộ tệp CSV."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:99
+msgid ""
+"Choose files or a folder, and keep this page open until the upload finishes."
+msgstr "Chọn tệp hoặc thư mục và giữ trang này mở cho đến khi tải lên hoàn tất."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:39
+msgid "City"
+msgstr "Thành phố"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:223
+msgid "Complete result example (JSON)"
+msgstr "Ví dụ kết quả đầy đủ (JSON)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:139
+msgid "Connection folders and port"
+msgstr "Thư mục và cổng kết nối"
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:118
+msgid ""
+"Could not store the datasets. Choose ZIP or CSV files, a draft release and a "
+"valid base month (YYYY-MM)."
+msgstr ""
+"Không thể lưu các bộ dữ liệu. Chọn tệp ZIP hoặc CSV, bản phát hành nháp và "
+"tháng cơ sở hợp lệ (YYYY-MM)."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Country"
+msgstr "Quốc gia"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:17
+msgid "Coverage:"
+msgstr "Phạm vi:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:62
+msgid "Create a new release"
+msgstr "Tạo bản phát hành mới"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:84
+msgid "Dataset files"
+msgstr "Tệp dữ liệu"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:101
+msgid "Dataset requirements and update instructions"
+msgstr "Yêu cầu dữ liệu và hướng dẫn cập nhật"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:19
+msgid "Dataset:"
+msgstr "Bộ dữ liệu:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:190
+msgid "Delete"
+msgstr "Xóa"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:190
+msgid "Delete this inactive dataset and its uploaded archives?"
+msgstr "Xóa bộ dữ liệu không hoạt động này cùng các tệp lưu trữ đã tải lên?"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:7
+msgid "Details need review"
+msgstr "Cần xem xét chi tiết"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:4
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "Disabled"
+msgstr "Đã tắt"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid "Download / update now"
+msgstr "Tải xuống / cập nhật ngay"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Download all state files again? The new full release will wait for manual "
+"review and activation."
+msgstr ""
+"Tải lại tất cả các tệp theo bang? Bản phát hành đầy đủ mới sẽ chờ xem xét và "
+"kích hoạt thủ công."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:12
+msgid "Download succeeded; the new release is waiting for activation."
+msgstr "Tải xuống thành công; bản phát hành mới đang chờ kích hoạt."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:120
+msgid ""
+"Download the complete US dataset once, then apply monthly ZIP+4 changes "
+"automatically from the 5th. The full ZIP/city companion is refreshed every "
+"month."
+msgstr ""
+"Tải xuống toàn bộ dữ liệu Hoa Kỳ một lần, sau đó tự động áp dụng các thay đổi "
+"ZIP+4 hằng tháng từ ngày 5. Bộ dữ liệu ZIP/thành phố đầy đủ đi kèm được làm "
+"mới mỗi tháng."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:6
+msgid "Draft"
+msgstr "Bản nháp"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid "Enable monthly updates from the 5th"
+msgstr "Bật cập nhật hằng tháng từ ngày 5"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:4
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "Enabled"
+msgstr "Đã bật"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:29
+msgid ""
+"Enter a ZIP code, or a city and state. Spelling mistakes are checked "
+"automatically."
+msgstr "Nhập mã ZIP hoặc thành phố và bang. Lỗi chính tả được kiểm tra tự động."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:73
+msgid "Enter a month as YYYY-MM, for example 2026-12."
+msgstr "Nhập tháng theo định dạng YYYY-MM, ví dụ 2026-12."
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:116
+msgid "Enter a name for the new release."
+msgstr "Nhập tên cho bản phát hành mới."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:315
+msgid ""
+"Errors: eacces means permission denied; badarg means a missing or invalid "
+"address payload; unavailable means no active dataset is available. Dataset "
+"administration requires use.mod_admin_config permission."
+msgstr ""
+"Lỗi: eacces nghĩa là quyền truy cập bị từ chối; badarg nghĩa là dữ liệu địa "
+"chỉ trong yêu cầu bị thiếu hoặc không hợp lệ; unavailable nghĩa là không có "
+"bộ dữ liệu đang hoạt động. Quản trị bộ dữ liệu yêu cầu quyền "
+"use.mod_admin_config."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:162
+msgid ""
+"First download: fetch all 62 state/territory datasets plus the full ZIP/city "
+"companion. Review coverage and compare counts with the emailed supplier "
+"manifest, then activate the release below."
+msgstr ""
+"Lần tải đầu: lấy đủ 62 bộ dữ liệu bang/lãnh thổ cùng bộ dữ liệu ZIP/thành phố "
+"đầy đủ đi kèm. Xem xét phạm vi và đối chiếu số lượng bản ghi với bản kê của "
+"nhà cung cấp gửi qua email, rồi kích hoạt bản phát hành bên dưới."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:106
+msgid ""
+"Folder uploads include all non-empty ZIP and CSV files in subfolders. Other "
+"files are ignored."
+msgstr ""
+"Tải lên thư mục bao gồm mọi tệp ZIP và CSV không rỗng trong các thư mục con. "
+"Các tệp khác bị bỏ qua."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:224
+msgid ""
+"For the typo above, a single matching reference range could return this "
+"result. The release metadata and ZIP+4 are illustrative; actual values depend "
+"on the active dataset. This JSON object is available as "
+"response.payload.result."
+msgstr ""
+"Với lỗi gõ ở trên, một dải tham chiếu khớp duy nhất có thể trả về kết quả "
+"này. Siêu dữ liệu bản phát hành và ZIP+4 chỉ để minh họa; giá trị thực tế phụ "
+"thuộc vào bộ dữ liệu đang hoạt động. Đối tượng JSON này có trong "
+"response.payload.result."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:71
+msgid "Full dataset base month"
+msgstr "Tháng cơ sở của bộ dữ liệu đầy đủ"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:167
+msgid ""
+"Full files must have current-month server modification dates. Missing, stale "
+"or ambiguous files stop the download. The supplier manifest is checked "
+"manually; it is not retrieved from email. Use Rebuild full release for a "
+"supplier republication after this month’s import."
+msgstr ""
+"Ngày sửa đổi trên máy chủ của các tệp đầy đủ phải thuộc tháng hiện tại. Tệp "
+"thiếu, cũ hoặc không rõ ràng sẽ dừng tải xuống. Bản kê của nhà cung cấp được "
+"kiểm tra thủ công, không được lấy từ email. Dùng Tạo lại bản phát hành đầy đủ "
+"nếu nhà cung cấp phát hành lại dữ liệu sau lần nhập của tháng này."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:188
+msgid "Import"
+msgstr "Nhập"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:5
+msgid "Import failed"
+msgstr "Nhập thất bại"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid ""
+"Import uploaded archives, review coverage, then activate. Full releases "
+"replace the entire active dataset. Monthly updates are applied to a separate "
+"copy before activation."
+msgstr ""
+"Nhập các tệp lưu trữ đã tải lên, xem xét phạm vi, rồi kích hoạt. Bản phát "
+"hành đầy đủ thay thế toàn bộ bộ dữ liệu đang hoạt động. Cập nhật hằng tháng "
+"được áp dụng trên một bản sao riêng trước khi kích hoạt."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:3
+msgid "Importing"
+msgstr "Đang nhập"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:197
+msgid ""
+"Imports run in the background. Refresh to see the latest counts and status."
+msgstr ""
+"Quá trình nhập chạy trong nền. Làm mới để xem số lượng và trạng thái mới nhất."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:295
+msgid "In a template, use the resource ID and the same selector:"
+msgstr "Trong mẫu, sử dụng ID tài nguyên và cùng bộ chọn:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:191
+msgid "In use"
+msgstr "Đang sử dụng"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:103
+msgid ""
+"Include all required states and the matching full ZIP/city database in the "
+"same release. ZIP/city transaction files are not supported."
+msgstr ""
+"Đưa tất cả các bang cần thiết và cơ sở dữ liệu ZIP/thành phố đầy đủ tương ứng "
+"vào cùng một bản phát hành. Không hỗ trợ tệp giao dịch ZIP/thành phố."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:94
+msgid "Includes ZIP and CSV files in subfolders."
+msgstr "Bao gồm tệp ZIP và CSV trong thư mục con."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:203
+msgid "JavaScript: check an address"
+msgstr "JavaScript: kiểm tra địa chỉ"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:300
+msgid "JavaScript: check availability"
+msgstr "JavaScript: kiểm tra tính khả dụng"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:111
+msgid ""
+"Keep the YYYY-MM-ZIP4-Update-Standard filenames for monthly updates. Updates "
+"are applied from oldest to newest; missing or duplicate months stop the "
+"import."
+msgstr ""
+"Giữ nguyên tên tệp YYYY-MM-ZIP4-Update-Standard cho cập nhật hằng tháng. Các "
+"cập nhật được áp dụng từ cũ đến mới; tháng bị thiếu hoặc trùng lặp sẽ dừng "
+"quá trình nhập."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:27
+msgid "Last check or activity:"
+msgstr "Kiểm tra hoặc hoạt động gần nhất:"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:16
+msgid "Last successful update:"
+msgstr "Lần cập nhật thành công gần nhất:"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:26
+msgid "Last successfully imported month:"
+msgstr "Tháng được nhập thành công gần nhất:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:163
+msgid ""
+"Later months: download every required monthly Standard delta in chronological "
+"order, plus the full ZIP/city companion. If a delta is no longer available, "
+"download a complete national release instead."
+msgstr ""
+"Các tháng tiếp theo: tải mọi gói thay đổi Standard hằng tháng cần thiết theo "
+"thứ tự thời gian, cùng bộ dữ liệu ZIP/thành phố đầy đủ đi kèm. Nếu một gói "
+"thay đổi không còn khả dụng, hãy tải bản phát hành đầy đủ toàn quốc thay thế."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:134
+msgid ""
+"Leave blank to keep the current password. Enter it again if you change the "
+"username."
+msgstr ""
+"Để trống để giữ mật khẩu hiện tại. Nhập lại nếu bạn thay đổi tên người dùng."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "Legacy server"
+msgstr "Máy chủ cũ"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid "Local check"
+msgstr "Kiểm tra cục bộ"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Localities"
+msgstr "Địa phương"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:299
+msgid ""
+"Missing or inaccessible resources return eacces. Invalid selectors return "
+"badarg. Empty fields do not fall back to another address type."
+msgstr ""
+"Tài nguyên thiếu hoặc không thể truy cập trả về eacces. Bộ chọn không hợp lệ "
+"trả về badarg. Các trường trống không chuyển sang sử dụng loại địa chỉ khác."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:201
+msgid "Model API examples"
+msgstr "Ví dụ API mô hình"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:6
+msgid "More than one possibility"
+msgstr "Có nhiều khả năng"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:165
+msgid ""
+"New data is imported separately. Later releases activate automatically only "
+"when coverage is unchanged and the range count is at least 90% of the active "
+"dataset; otherwise they wait for review. A full rebuild requested here always "
+"waits for manual activation."
+msgstr ""
+"Dữ liệu mới được nhập riêng. Các bản phát hành tiếp theo chỉ tự động kích "
+"hoạt khi phạm vi không đổi và số dải ít nhất bằng 90% bộ dữ liệu đang hoạt "
+"động; nếu không, chúng chờ xem xét. Yêu cầu tạo lại toàn bộ tại đây luôn chờ "
+"kích hoạt thủ công."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:78
+msgid "New release name"
+msgstr "Tên bản phát hành mới"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:20
+msgid "Next scheduled update:"
+msgstr "Lần cập nhật theo lịch tiếp theo:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:19
+msgid "No dataset activated"
+msgstr "Chưa kích hoạt bộ dữ liệu nào"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:66
+msgid "No draft releases"
+msgstr "Không có bản phát hành nháp"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:8
+msgid "No matching address"
+msgstr "Không có địa chỉ khớp"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:134
+msgid "No password is saved yet."
+msgstr "Chưa lưu mật khẩu."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:194
+msgid "No releases yet."
+msgstr "Chưa có bản phát hành."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:23
+msgid "No scheduled job is queued."
+msgstr "Không có tác vụ theo lịch trong hàng đợi."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:18
+msgid "No successful update time recorded yet."
+msgstr "Chưa ghi nhận thời gian cập nhật thành công."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:21
+msgid "Not scheduled — automatic updates are disabled."
+msgstr "Chưa lên lịch — cập nhật tự động đã bị tắt."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
+msgid ""
+"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
+"through a trusted channel. It verifies the publishing server before "
+"credentials are sent."
+msgstr ""
+"Nhận dấu vân tay này từ ZIP-Codes.com hoặc quản trị viên máy chủ qua kênh "
+"đáng tin cậy. Dấu vân tay xác minh máy chủ phát hành trước khi gửi thông tin "
+"đăng nhập."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
+msgid "Or choose a complete dataset folder"
+msgstr "Hoặc chọn thư mục chứa toàn bộ dữ liệu"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:308
+msgid ""
+"Pass an address map with the same keys as the JavaScript example. Escape "
+"values when displaying them."
+msgstr ""
+"Truyền bản đồ địa chỉ với các khóa giống ví dụ JavaScript. Thực hiện escape "
+"các giá trị khi hiển thị."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:18
+msgid "Possible matches"
+msgstr "Các kết quả có thể khớp"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:74
+msgid "Publication month of the full dataset (YYYY-MM)."
+msgstr "Tháng công bố của bộ dữ liệu đầy đủ (YYYY-MM)."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:4
+msgid "Queued"
+msgstr "Trong hàng đợi"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:2
+msgid "Ready"
+msgstr "Sẵn sàng"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:23
+msgid "Ready to check"
+msgstr "Sẵn sàng kiểm tra"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Ready when you are"
+msgstr "Sẵn sàng khi bạn cần"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid "Rebuild full release"
+msgstr "Tạo lại bản phát hành đầy đủ"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "Recommended"
+msgstr "Khuyến nghị"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid "Refresh status"
+msgstr "Làm mới trạng thái"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:60
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Release"
+msgstr "Bản phát hành"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid "Releases"
+msgstr "Các bản phát hành"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
+msgid ""
+"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Use the credentials and folder names from their welcome email."
+msgstr ""
+"Yêu cầu quyền truy cập SFTP cho gói ZIP+4 Standard của bạn từ ZIP-Codes.com. "
+"Dùng thông tin đăng nhập và tên thư mục trong email chào mừng."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
+msgid ""
+"Results include status, can_apply, suggested, changes and warnings when "
+"available. Only apply a correction when can_apply is true. This checks "
+"address ranges, not individual delivery points."
+msgstr ""
+"Kết quả gồm status, can_apply, suggested, changes và warnings khi có. Chỉ áp "
+"dụng sửa đổi khi can_apply là true. Việc này kiểm tra dải địa chỉ, không phải "
+"từng điểm giao hàng."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+msgid "Review the address and any apartment or unit number before continuing."
+msgstr "Xem lại địa chỉ và số căn hộ hoặc đơn vị trước khi tiếp tục."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
+msgid "SFTP password"
+msgstr "Mật khẩu SFTP"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "SFTP port"
+msgstr "Cổng SFTP"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
+msgid "SFTP username"
+msgstr "Tên người dùng SFTP"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
+msgid "Save connection and schedule"
+msgstr "Lưu kết nối và lịch"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:155
+msgid ""
+"Save the connection first. Then test it and download the initial release."
+msgstr ""
+"Lưu kết nối trước. Sau đó kiểm tra kết nối và tải bản phát hành đầu tiên."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:164
+msgid ""
+"Scheduled checks run at 02:00 UTC on the 5th and retry daily at 02:00 UTC "
+"until a release imports successfully. Manual downloads can run earlier."
+msgstr ""
+"Kiểm tra theo lịch chạy lúc 02:00 UTC ngày 5 và thử lại hằng ngày lúc 02:00 "
+"UTC cho đến khi nhập thành công một bản phát hành. Tải xuống thủ công có thể "
+"thực hiện sớm hơn."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:290
+msgid ""
+"Select address, mail or billing. The resource and all selected address fields "
+"must be visible to the caller. Checks return suggestions without changing the "
+"resource."
+msgstr ""
+"Chọn address, mail hoặc billing. Tài nguyên và mọi trường địa chỉ đã chọn "
+"phải hiển thị cho bên gọi. Kiểm tra trả về đề xuất mà không thay đổi tài "
+"nguyên."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
+msgid "Server fingerprint (SHA256)"
+msgstr "Dấu vân tay máy chủ (SHA256)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:128
+msgid "Server:"
+msgstr "Máy chủ:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:23
+msgid "Setup needed"
+msgstr "Cần thiết lập"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:8
+msgid "Setup needed: the download connection is not configured."
+msgstr "Cần thiết lập: chưa cấu hình kết nối tải xuống."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:40
+msgid "State"
+msgstr "Bang"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Status"
+msgstr "Trạng thái"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Street"
+msgstr "Đường"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:36
+msgid "Street and number"
+msgstr "Đường và số nhà"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:5
+msgid "Suggested correction"
+msgstr "Sửa đổi được đề xuất"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Suggested corrections and any details that need review will appear here."
+msgstr "Các sửa đổi được đề xuất và chi tiết cần xem xét sẽ xuất hiện ở đây."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid "Supplier connection guide"
+msgstr "Hướng dẫn kết nối của nhà cung cấp"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:151
+msgid "Test connection"
+msgstr "Kiểm tra kết nối"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The apartment or unit could not be verified."
+msgstr "Không thể xác minh căn hộ hoặc đơn vị."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"The defaults follow the supplier’s published layout. Change them if your "
+"welcome email assigns different folders. Files are discovered automatically, "
+"including up to two subfolder levels."
+msgstr ""
+"Các giá trị mặc định theo cấu trúc do nhà cung cấp công bố. Thay đổi nếu "
+"email chào mừng chỉ định thư mục khác. Tệp được tự động tìm trong tối đa hai "
+"cấp thư mục con."
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:145
+msgid ""
+"The operation could not be completed. Check the release status and your "
+"permissions."
+msgstr ""
+"Không thể hoàn tất thao tác. Kiểm tra trạng thái bản phát hành và quyền của "
+"bạn."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The street and apartment fields contain different unit numbers."
+msgstr "Các trường đường và căn hộ chứa số đơn vị khác nhau."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The urbanization needs manual review."
+msgstr "Tên khu dân cư cần được xem xét thủ công."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "This address needs manual review."
+msgstr "Địa chỉ này cần được xem xét thủ công."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:125
+msgid "This connection is managed in the site’s server configuration."
+msgstr "Kết nối này được quản lý trong cấu hình máy chủ của trang web."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:9
+msgid "US addresses only"
+msgstr "Chỉ địa chỉ Hoa Kỳ"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:25
+msgid ""
+"Updates are scheduled at 02:00 UTC on the 5th, with daily retries at 02:00 "
+"UTC. Execution can be delayed while the site is offline or busy. A successful "
+"import may still need activation."
+msgstr ""
+"Cập nhật được lên lịch lúc 02:00 UTC ngày 5, với các lần thử lại hằng ngày "
+"lúc 02:00 UTC. Việc thực thi có thể bị chậm khi trang web ngoại tuyến hoặc "
+"bận. Nhập thành công vẫn có thể cần kích hoạt."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:11
+msgid ""
+"Updates are working: the expected monthly release has been downloaded and the "
+"active data is up to date."
+msgstr ""
+"Cập nhật đang hoạt động: bản phát hành hằng tháng dự kiến đã được tải xuống "
+"và dữ liệu đang hoạt động đã cập nhật."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:54
+msgid "Upload ZIP-Codes.com data"
+msgstr "Tải lên dữ liệu ZIP-Codes.com"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:115
+msgid "Upload datasets"
+msgstr "Tải lên các bộ dữ liệu"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:87
+msgid "Upload one ZIP or CSV at a time."
+msgstr "Mỗi lần tải lên một tệp ZIP hoặc CSV."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:204
+msgid ""
+"Use Cotonic from a Zotonic page. The address is sent to this server, not an "
+"external API."
+msgstr ""
+"Dùng Cotonic từ một trang Zotonic. Địa chỉ được gửi đến máy chủ này, không "
+"phải API bên ngoài."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:110
+msgid ""
+"Use the full dataset’s publication month, not the upload date. It is required "
+"when combining a full dataset with monthly updates. Leave it blank for "
+"updates to an already dated active dataset."
+msgstr ""
+"Dùng tháng công bố của bộ dữ liệu đầy đủ, không dùng ngày tải lên. Tháng này "
+"cần thiết khi kết hợp bộ dữ liệu đầy đủ với cập nhật hằng tháng. Để trống khi "
+"cập nhật một bộ dữ liệu đang hoạt động đã có tháng dữ liệu."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:55
+msgid "Visit ZIP-Codes.com"
+msgstr "Truy cập ZIP-Codes.com"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:13
+msgid "Waiting for the monthly update window, which starts on the 5th (UTC)."
+msgstr "Đang chờ khoảng thời gian cập nhật hằng tháng, bắt đầu từ ngày 5 (UTC)."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:160
+msgid "What happens automatically?"
+msgstr "Điều gì diễn ra tự động?"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:41
+msgid "ZIP code"
+msgstr "Mã ZIP"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:141
+msgid "ZIP+4 folder"
+msgstr "Thư mục ZIP+4"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:11
+msgid "ZIP+4 range match"
+msgstr "Khớp dải ZIP+4"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "ZIP-Codes.com updates"
+msgstr "Cập nhật ZIP-Codes.com"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:142
+msgid "ZIP/city folder"
+msgstr "Thư mục ZIP/thành phố"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:307
+msgid "Zotonic templates"
+msgstr "Mẫu Zotonic"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:16
+msgid "changed to"
+msgstr "đổi thành"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
+msgid "dataset file(s) selected"
+msgstr "tệp dữ liệu được chọn"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:79
+msgid "e.g. December 2026"
+msgstr "ví dụ: tháng 12 năm 2026"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:184
+msgid "file(s)"
+msgstr "tệp"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
+msgid "other file(s) skipped"
+msgstr "tệp khác bị bỏ qua"

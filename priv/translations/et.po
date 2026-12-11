@@ -1,0 +1,883 @@
+# Address verification translations.
+# Copyright (C) 2026 Marc Worrell
+# Distributed under the Apache License, Version 2.0.
+msgid ""
+msgstr ""
+"Project-Id-Version: zotonic_mod_address_verify\n"
+"PO-Revision-Date: 2026-12-11 00:00+0100\n"
+"Last-Translator: AI-assisted translation\n"
+"Language-Team: et\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:37
+msgid "(optional)"
+msgstr "(valikuline)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
+msgid "Account dashboard"
+msgstr "Konto juhtpaneel"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Actions"
+msgstr "Toimingud"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:189
+msgid "Activate"
+msgstr "Aktiveeri"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:1
+msgid "Active"
+msgstr "Aktiivne"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:14
+msgid "Active dataset"
+msgstr "Aktiivne andmestik"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:108
+msgid ""
+"Add each file to the same draft release. Enable mod_fileuploader for multiple-"
+"file and folder uploads."
+msgstr ""
+"Lisage kõik failid samasse väljalaske mustandisse. Mitme faili ja kausta "
+"üleslaadimiseks lubage mod_fileuploader."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:55
+msgid ""
+"Add the ZIP+4 state archives and matching ZIP/city database from ZIP-"
+"Codes.com to the same release."
+msgstr ""
+"Lisage ZIP-Codes.com-i ZIP+4 osariigiarhiivid ja vastav ZIP/linna andmebaas "
+"samasse väljalaskesse."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid "Address matches"
+msgstr "Aadress vastab"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Address ranges"
+msgstr "Aadressivahemikud"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:2
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:7
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:94
+msgid "Address verification"
+msgstr "Aadresside kontroll"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:319
+msgid "Address verification permission is required."
+msgstr "Vajalik on aadresside kontrollimise õigus."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:44
+msgid ""
+"Addresses stay on this server. A range match does not confirm an individual "
+"USPS delivery point."
+msgstr ""
+"Aadressid jäävad sellesse serverisse. Vahemiku vaste ei kinnita üksikut USPS-"
+"i tarnepunkti."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:20
+msgid "An active release is needed to check addresses."
+msgstr "Aadresside kontrollimiseks on vaja aktiivset väljalaset."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "An apartment or unit number is required."
+msgstr "Vajalik on korteri või üksuse number."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:10
+msgid "An update is in progress."
+msgstr "Uuendamine on pooleli."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Apartment / unit"
+msgstr "Korter / üksus"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:37
+msgid "Apartment or unit"
+msgstr "Korter või üksus"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:14
+msgid ""
+"Attention needed: no successful download of the expected monthly release has "
+"been recorded."
+msgstr ""
+"Vajab tähelepanu: oodatud igakuise väljalaske edukat allalaadimist pole "
+"registreeritud."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:9
+msgid "Attention needed: the latest download or connection check failed."
+msgstr ""
+"Vajab tähelepanu: viimane allalaadimine või ühenduse kontroll ebaõnnestus."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:7
+msgid "Automatic downloads are disabled."
+msgstr "Automaatsed allalaadimised on keelatud."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:3
+msgid "Automatic updates"
+msgstr "Automaatsed uuendused"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:184
+msgid "Base:"
+msgstr "Alus:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:202
+msgid ""
+"Calls require an authenticated user with use.mod_address_verify permission. "
+"Address checks use the active local dataset."
+msgstr ""
+"Kutsed nõuavad autenditud kasutajat õigusega use.mod_address_verify. "
+"Aadresside kontroll kasutab aktiivset kohalikku andmestikku."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:16
+msgid "Changes"
+msgstr "Muudatused"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:288
+msgid ""
+"Changes compare the suggestion with normalized input. Scores are ranking "
+"heuristics, not probabilities. Up to five candidates are returned, each with "
+"its own address, score, changes and warnings. Do not rely on the order of "
+"changes. Early validation results can contain only status and can_apply."
+msgstr ""
+"Muudatused võrdlevad soovitust normaliseeritud sisendiga. Hinded on "
+"järjestamise heuristikad, mitte tõenäosused. Tagastatakse kuni viis "
+"kandidaati, igaühel oma aadress, hinne, muudatused ja hoiatused. Ärge toetuge "
+"muudatuste järjekorrale. Esmase valideerimise tulemused võivad sisaldada "
+"ainult välju status ja can_apply."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:8
+msgid "Check US addresses against your local ZIP+4 reference data."
+msgstr "Kontrollige USA aadresse oma kohalike ZIP+4 võrdlusandmete põhjal."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:43
+msgid "Check address"
+msgstr "Kontrolli aadressi"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:29
+msgid "Check an address"
+msgstr "Kontrollige aadressi"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:289
+msgid "Check an address stored on a resource"
+msgstr "Kontrollige ressursile salvestatud aadressi"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:3
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Check result"
+msgstr "Kontrolli tulemus"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+msgid "Check that a dataset is active and try again."
+msgstr "Kontrollige, et andmestik oleks aktiivne, ja proovige uuesti."
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:172
+msgid ""
+"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"folder paths. A password is required for a new account."
+msgstr ""
+"Kontrollige SFTP kasutajanime, parooli, serveri SHA256 sõrmejälge ja "
+"absoluutseid kaustateid. Uue konto jaoks on vaja parooli."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
+msgid "Check unavailable"
+msgstr "Kontroll pole saadaval"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:104
+msgid ""
+"Choose ZIP archives or extracted CSVs, not both copies. Nested ZIP archives "
+"are supported and imported in batches without extracting full CSV files."
+msgstr ""
+"Valige ZIP-arhiivid või lahtipakitud CSV-failid, mitte mõlemad koopiad. "
+"Pesastatud ZIP-arhiivid on toetatud ja imporditakse partiidena ilma CSV-faile "
+"tervikuna lahti pakkimata."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:99
+msgid ""
+"Choose files or a folder, and keep this page open until the upload finishes."
+msgstr ""
+"Valige failid või kaust ning hoidke see leht avatuna, kuni üleslaadimine "
+"lõpeb."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:39
+msgid "City"
+msgstr "Linn"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:223
+msgid "Complete result example (JSON)"
+msgstr "Täieliku tulemuse näide (JSON)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:139
+msgid "Connection folders and port"
+msgstr "Ühenduse kaustad ja port"
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:118
+msgid ""
+"Could not store the datasets. Choose ZIP or CSV files, a draft release and a "
+"valid base month (YYYY-MM)."
+msgstr ""
+"Andmestikke ei saanud salvestada. Valige ZIP- või CSV-failid, väljalaske "
+"mustand ja sobiv aluskuu (YYYY-MM)."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Country"
+msgstr "Riik"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:17
+msgid "Coverage:"
+msgstr "Katvus:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:62
+msgid "Create a new release"
+msgstr "Loo uus väljalase"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:84
+msgid "Dataset files"
+msgstr "Andmestiku failid"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:101
+msgid "Dataset requirements and update instructions"
+msgstr "Andmestiku nõuded ja uuendamise juhised"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:19
+msgid "Dataset:"
+msgstr "Andmestik:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:190
+msgid "Delete"
+msgstr "Kustuta"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:190
+msgid "Delete this inactive dataset and its uploaded archives?"
+msgstr ""
+"Kas kustutada see mitteaktiivne andmestik ja selle üleslaaditud arhiivid?"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:7
+msgid "Details need review"
+msgstr "Üksikasjad vajavad ülevaatamist"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:4
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "Disabled"
+msgstr "Keelatud"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid "Download / update now"
+msgstr "Laadi alla / uuenda kohe"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Download all state files again? The new full release will wait for manual "
+"review and activation."
+msgstr ""
+"Kas laadida kõik osariigifailid uuesti alla? Uus täielik väljalase jääb "
+"ootama käsitsi ülevaatamist ja aktiveerimist."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:12
+msgid "Download succeeded; the new release is waiting for activation."
+msgstr "Allalaadimine õnnestus; uus väljalase ootab aktiveerimist."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:120
+msgid ""
+"Download the complete US dataset once, then apply monthly ZIP+4 changes "
+"automatically from the 5th. The full ZIP/city companion is refreshed every "
+"month."
+msgstr ""
+"Laadige kogu USA andmestik üks kord alla, seejärel rakendage igakuiseid ZIP+4 "
+"muudatusi automaatselt alates 5. kuupäevast. Täielikku ZIP/linna "
+"kaasandmestikku uuendatakse iga kuu."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:6
+msgid "Draft"
+msgstr "Mustand"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid "Enable monthly updates from the 5th"
+msgstr "Luba igakuised uuendused alates 5. kuupäevast"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:4
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "Enabled"
+msgstr "Lubatud"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:29
+msgid ""
+"Enter a ZIP code, or a city and state. Spelling mistakes are checked "
+"automatically."
+msgstr ""
+"Sisestage ZIP-kood või linn ja osariik. Kirjavigu kontrollitakse automaatselt."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:73
+msgid "Enter a month as YYYY-MM, for example 2026-12."
+msgstr "Sisestage kuu kujul YYYY-MM, näiteks 2026-12."
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:116
+msgid "Enter a name for the new release."
+msgstr "Sisestage uue väljalaske nimi."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:315
+msgid ""
+"Errors: eacces means permission denied; badarg means a missing or invalid "
+"address payload; unavailable means no active dataset is available. Dataset "
+"administration requires use.mod_admin_config permission."
+msgstr ""
+"Vead: eacces tähendab puuduvat ligipääsuõigust; badarg tähendab puuduvat või "
+"vigast aadressiandmestikku päringus; unavailable tähendab, et aktiivset "
+"andmestikku pole saadaval. Andmestiku haldamine nõuab õigust "
+"use.mod_admin_config."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:162
+msgid ""
+"First download: fetch all 62 state/territory datasets plus the full ZIP/city "
+"companion. Review coverage and compare counts with the emailed supplier "
+"manifest, then activate the release below."
+msgstr ""
+"Esimene allalaadimine: hankige kõik 62 osariigi/territooriumi andmestikku "
+"koos täieliku ZIP/linna kaasandmestikuga. Vaadake katvus üle, võrrelge "
+"kirjete arvu tarnija meiliga saadetud manifestiga ning aktiveerige väljalase "
+"allpool."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:106
+msgid ""
+"Folder uploads include all non-empty ZIP and CSV files in subfolders. Other "
+"files are ignored."
+msgstr ""
+"Kaustade üleslaadimine hõlmab kõiki alamkaustade mittetühje ZIP- ja CSV-"
+"faile. Muid faile eiratakse."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:224
+msgid ""
+"For the typo above, a single matching reference range could return this "
+"result. The release metadata and ZIP+4 are illustrative; actual values depend "
+"on the active dataset. This JSON object is available as "
+"response.payload.result."
+msgstr ""
+"Ülaltoodud kirjavea korral võib üks vastav võrdlusvahemik tagastada selle "
+"tulemuse. Väljalaske metaandmed ja ZIP+4 on näitlikud; tegelikud väärtused "
+"sõltuvad aktiivsest andmestikust. See JSON-objekt on saadaval kujul "
+"response.payload.result."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:71
+msgid "Full dataset base month"
+msgstr "Täieliku andmestiku aluskuu"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:167
+msgid ""
+"Full files must have current-month server modification dates. Missing, stale "
+"or ambiguous files stop the download. The supplier manifest is checked "
+"manually; it is not retrieved from email. Use Rebuild full release for a "
+"supplier republication after this month’s import."
+msgstr ""
+"Täielike failide serveripoolsed muutmiskuupäevad peavad olema jooksvas kuus. "
+"Puuduvad, aegunud või mitmetimõistetavad failid peatavad allalaadimise. "
+"Tarnija manifesti kontrollitakse käsitsi; seda ei hangita meilist. Kui "
+"tarnija avaldab pärast selle kuu importi parandatud andmed, kasutage täieliku "
+"väljalaske uuesti koostamist."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:188
+msgid "Import"
+msgstr "Impordi"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:5
+msgid "Import failed"
+msgstr "Import ebaõnnestus"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid ""
+"Import uploaded archives, review coverage, then activate. Full releases "
+"replace the entire active dataset. Monthly updates are applied to a separate "
+"copy before activation."
+msgstr ""
+"Importige üleslaaditud arhiivid, vaadake katvus üle ja seejärel aktiveerige. "
+"Täielikud väljalasked asendavad kogu aktiivse andmestiku. Igakuised uuendused "
+"rakendatakse enne aktiveerimist eraldi koopiale."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:3
+msgid "Importing"
+msgstr "Importimine"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:197
+msgid ""
+"Imports run in the background. Refresh to see the latest counts and status."
+msgstr ""
+"Import toimub taustal. Värskendage, et näha viimaseid kirjete arve ja olekut."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:295
+msgid "In a template, use the resource ID and the same selector:"
+msgstr "Kasutage mallis ressursi ID-d ja sama selektorit:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:191
+msgid "In use"
+msgstr "Kasutusel"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:103
+msgid ""
+"Include all required states and the matching full ZIP/city database in the "
+"same release. ZIP/city transaction files are not supported."
+msgstr ""
+"Lisage samasse väljalaskesse kõik vajalikud osariigid ja vastav täielik ZIP/"
+"linna andmebaas. ZIP/linna tehingufaile ei toetata."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:94
+msgid "Includes ZIP and CSV files in subfolders."
+msgstr "Hõlmab alamkaustade ZIP- ja CSV-faile."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:203
+msgid "JavaScript: check an address"
+msgstr "JavaScript: aadressi kontroll"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:300
+msgid "JavaScript: check availability"
+msgstr "JavaScript: saadavuse kontroll"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:111
+msgid ""
+"Keep the YYYY-MM-ZIP4-Update-Standard filenames for monthly updates. Updates "
+"are applied from oldest to newest; missing or duplicate months stop the "
+"import."
+msgstr ""
+"Säilitage igakuiste uuenduste failinimed YYYY-MM-ZIP4-Update-Standard. "
+"Uuendused rakendatakse vanimast uusimani; puuduvad või korduvad kuud peatavad "
+"impordi."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:27
+msgid "Last check or activity:"
+msgstr "Viimane kontroll või tegevus:"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:16
+msgid "Last successful update:"
+msgstr "Viimane edukas uuendus:"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:26
+msgid "Last successfully imported month:"
+msgstr "Viimane edukalt imporditud kuu:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:163
+msgid ""
+"Later months: download every required monthly Standard delta in chronological "
+"order, plus the full ZIP/city companion. If a delta is no longer available, "
+"download a complete national release instead."
+msgstr ""
+"Järgmised kuud: laadige kronoloogilises järjekorras alla kõik vajalikud "
+"igakuised Standardi muudatuspaketid koos täieliku ZIP/linna kaasandmestikuga. "
+"Kui muudatuspakett pole enam saadaval, laadige selle asemel alla täielik "
+"üleriigiline väljalase."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:134
+msgid ""
+"Leave blank to keep the current password. Enter it again if you change the "
+"username."
+msgstr ""
+"Praeguse parooli säilitamiseks jätke tühjaks. Kasutajanime muutmisel "
+"sisestage parool uuesti."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "Legacy server"
+msgstr "Vanem server"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid "Local check"
+msgstr "Kohalik kontroll"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Localities"
+msgstr "Asulad"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:299
+msgid ""
+"Missing or inaccessible resources return eacces. Invalid selectors return "
+"badarg. Empty fields do not fall back to another address type."
+msgstr ""
+"Puuduvad või ligipääsmatud ressursid tagastavad eacces. Vigased selektorid "
+"tagastavad badarg. Tühjade väljade korral ei kasutata teist aadressitüüpi."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:201
+msgid "Model API examples"
+msgstr "Mudeli API näited"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:6
+msgid "More than one possibility"
+msgstr "Rohkem kui üks võimalus"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:165
+msgid ""
+"New data is imported separately. Later releases activate automatically only "
+"when coverage is unchanged and the range count is at least 90% of the active "
+"dataset; otherwise they wait for review. A full rebuild requested here always "
+"waits for manual activation."
+msgstr ""
+"Uued andmed imporditakse eraldi. Hilisemad väljalasked aktiveeritakse "
+"automaatselt ainult siis, kui katvus ei muutu ja vahemike arv on vähemalt 90% "
+"aktiivse andmestiku omast; muidu ootavad need ülevaatamist. Siin taotletud "
+"täielik uuesti koostamine ootab alati käsitsi aktiveerimist."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:78
+msgid "New release name"
+msgstr "Uue väljalaske nimi"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:20
+msgid "Next scheduled update:"
+msgstr "Järgmine plaanitud uuendus:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:19
+msgid "No dataset activated"
+msgstr "Ühtegi andmestikku pole aktiveeritud"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:66
+msgid "No draft releases"
+msgstr "Väljalasete mustandid puuduvad"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:8
+msgid "No matching address"
+msgstr "Vastavat aadressi ei leitud"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:134
+msgid "No password is saved yet."
+msgstr "Parooli pole veel salvestatud."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:194
+msgid "No releases yet."
+msgstr "Väljalaskeid veel pole."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:23
+msgid "No scheduled job is queued."
+msgstr "Järjekorras pole ühtegi plaanitud tööd."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:18
+msgid "No successful update time recorded yet."
+msgstr "Eduka uuenduse aega pole veel registreeritud."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:21
+msgid "Not scheduled — automatic updates are disabled."
+msgstr "Pole plaanitud — automaatsed uuendused on keelatud."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
+msgid ""
+"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
+"through a trusted channel. It verifies the publishing server before "
+"credentials are sent."
+msgstr ""
+"Hankige see sõrmejälg ZIP-Codes.com-ilt või oma serveri administraatorilt "
+"usaldusväärse kanali kaudu. See kontrollib avaldamisserverit enne "
+"sisselogimisandmete saatmist."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
+msgid "Or choose a complete dataset folder"
+msgstr "Või valige kogu andmestiku kaust"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:308
+msgid ""
+"Pass an address map with the same keys as the JavaScript example. Escape "
+"values when displaying them."
+msgstr ""
+"Andke aadressikaart samade võtmetega nagu JavaScripti näites. Väärtuste "
+"kuvamisel paoge need."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:18
+msgid "Possible matches"
+msgstr "Võimalikud vasted"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:74
+msgid "Publication month of the full dataset (YYYY-MM)."
+msgstr "Täieliku andmestiku avaldamiskuu (YYYY-MM)."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:4
+msgid "Queued"
+msgstr "Järjekorras"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:2
+msgid "Ready"
+msgstr "Valmis"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:23
+msgid "Ready to check"
+msgstr "Kontrollimiseks valmis"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Ready when you are"
+msgstr "Valmis, kui teie olete"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid "Rebuild full release"
+msgstr "Koosta täielik väljalase uuesti"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "Recommended"
+msgstr "Soovitatav"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid "Refresh status"
+msgstr "Värskenda olekut"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:60
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Release"
+msgstr "Väljalase"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid "Releases"
+msgstr "Väljalasked"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
+msgid ""
+"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Use the credentials and folder names from their welcome email."
+msgstr ""
+"Taotlege ZIP-Codes.com-ilt SFTP-ligipääsu oma ZIP+4 Standardi tellimusele. "
+"Kasutage tervitusmeilis saadetud sisselogimisandmeid ja kaustanimesid."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
+msgid ""
+"Results include status, can_apply, suggested, changes and warnings when "
+"available. Only apply a correction when can_apply is true. This checks "
+"address ranges, not individual delivery points."
+msgstr ""
+"Tulemused sisaldavad võimaluse korral välju status, can_apply, suggested, "
+"changes ja warnings. Rakendage parandus ainult siis, kui can_apply on true. "
+"See kontrollib aadressivahemikke, mitte üksikuid tarnepunkte."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+msgid "Review the address and any apartment or unit number before continuing."
+msgstr "Enne jätkamist vaadake üle aadress ja korteri või üksuse number."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
+msgid "SFTP password"
+msgstr "SFTP parool"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "SFTP port"
+msgstr "SFTP port"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
+msgid "SFTP username"
+msgstr "SFTP kasutajanimi"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
+msgid "Save connection and schedule"
+msgstr "Salvesta ühendus ja ajakava"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:155
+msgid ""
+"Save the connection first. Then test it and download the initial release."
+msgstr ""
+"Salvestage esmalt ühendus. Seejärel testige seda ja laadige alla esimene "
+"väljalase."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:164
+msgid ""
+"Scheduled checks run at 02:00 UTC on the 5th and retry daily at 02:00 UTC "
+"until a release imports successfully. Manual downloads can run earlier."
+msgstr ""
+"Plaanitud kontrollid käivituvad 5. kuupäeval kell 02:00 UTC ning korduvad iga "
+"päev kell 02:00 UTC, kuni väljalase on edukalt imporditud. Käsitsi saab alla "
+"laadida varem."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:290
+msgid ""
+"Select address, mail or billing. The resource and all selected address fields "
+"must be visible to the caller. Checks return suggestions without changing the "
+"resource."
+msgstr ""
+"Valige address, mail või billing. Ressurss ja kõik valitud aadressiväljad "
+"peavad olema kutsujale nähtavad. Kontroll tagastab soovitused ressurssi "
+"muutmata."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
+msgid "Server fingerprint (SHA256)"
+msgstr "Serveri sõrmejälg (SHA256)"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:128
+msgid "Server:"
+msgstr "Server:"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:23
+msgid "Setup needed"
+msgstr "Vajab seadistamist"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:8
+msgid "Setup needed: the download connection is not configured."
+msgstr "Vajab seadistamist: allalaadimisühendus pole seadistatud."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:40
+msgid "State"
+msgstr "Osariik"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Status"
+msgstr "Olek"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Street"
+msgstr "Tänav"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:36
+msgid "Street and number"
+msgstr "Tänav ja majanumber"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:5
+msgid "Suggested correction"
+msgstr "Soovitatud parandus"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Suggested corrections and any details that need review will appear here."
+msgstr "Siia ilmuvad soovitatud parandused ja ülevaatamist vajavad üksikasjad."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid "Supplier connection guide"
+msgstr "Tarnija ühendusjuhend"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:151
+msgid "Test connection"
+msgstr "Testi ühendust"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The apartment or unit could not be verified."
+msgstr "Korterit või üksust ei saanud kontrollida."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"The defaults follow the supplier’s published layout. Change them if your "
+"welcome email assigns different folders. Files are discovered automatically, "
+"including up to two subfolder levels."
+msgstr ""
+"Vaikeväärtused järgivad tarnija avaldatud struktuuri. Muutke neid, kui "
+"tervitusmeilis on määratud teised kaustad. Failid leitakse automaatselt kuni "
+"kahe alamkaustataseme ulatuses."
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:145
+msgid ""
+"The operation could not be completed. Check the release status and your "
+"permissions."
+msgstr ""
+"Toimingut ei saanud lõpule viia. Kontrollige väljalaske olekut ja oma õigusi."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The street and apartment fields contain different unit numbers."
+msgstr "Tänava- ja korteriväljad sisaldavad erinevaid üksusenumbreid."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The urbanization needs manual review."
+msgstr "Elamurajoon vajab käsitsi ülevaatamist."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "This address needs manual review."
+msgstr "See aadress vajab käsitsi ülevaatamist."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:125
+msgid "This connection is managed in the site’s server configuration."
+msgstr "Seda ühendust hallatakse saidi serveriseadistuses."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:9
+msgid "US addresses only"
+msgstr "Ainult USA aadressid"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:25
+msgid ""
+"Updates are scheduled at 02:00 UTC on the 5th, with daily retries at 02:00 "
+"UTC. Execution can be delayed while the site is offline or busy. A successful "
+"import may still need activation."
+msgstr ""
+"Uuendused on plaanitud 5. kuupäeval kell 02:00 UTC ning korduvad iga päev "
+"kell 02:00 UTC. Käivitumine võib viibida, kui sait on võrguühenduseta või "
+"hõivatud. Ka edukas import võib vajada aktiveerimist."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:11
+msgid ""
+"Updates are working: the expected monthly release has been downloaded and the "
+"active data is up to date."
+msgstr ""
+"Uuendused töötavad: oodatud igakuine väljalase on alla laaditud ja aktiivsed "
+"andmed on ajakohased."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:54
+msgid "Upload ZIP-Codes.com data"
+msgstr "Laadi üles ZIP-Codes.com-i andmed"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:115
+msgid "Upload datasets"
+msgstr "Laadi üles andmestikud"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:87
+msgid "Upload one ZIP or CSV at a time."
+msgstr "Laadige korraga üles üks ZIP- või CSV-fail."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:204
+msgid ""
+"Use Cotonic from a Zotonic page. The address is sent to this server, not an "
+"external API."
+msgstr ""
+"Kasutage Cotonicut Zotonicu lehel. Aadress saadetakse sellesse serverisse, "
+"mitte välisesse API-sse."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:110
+msgid ""
+"Use the full dataset’s publication month, not the upload date. It is required "
+"when combining a full dataset with monthly updates. Leave it blank for "
+"updates to an already dated active dataset."
+msgstr ""
+"Kasutage täieliku andmestiku avaldamiskuud, mitte üleslaadimise kuupäeva. See "
+"on vajalik täieliku andmestiku ühendamisel igakuiste uuendustega. Jätke "
+"tühjaks, kui uuendate juba kuuga märgitud aktiivset andmestikku."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:55
+msgid "Visit ZIP-Codes.com"
+msgstr "Külasta ZIP-Codes.com-i"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:13
+msgid "Waiting for the monthly update window, which starts on the 5th (UTC)."
+msgstr "Ootab igakuist uuendusperioodi, mis algab 5. kuupäeval (UTC)."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:160
+msgid "What happens automatically?"
+msgstr "Mis toimub automaatselt?"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:41
+msgid "ZIP code"
+msgstr "ZIP-kood"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:141
+msgid "ZIP+4 folder"
+msgstr "ZIP+4 kaust"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:11
+msgid "ZIP+4 range match"
+msgstr "ZIP+4 vahemiku vaste"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "ZIP-Codes.com updates"
+msgstr "ZIP-Codes.com-i uuendused"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:142
+msgid "ZIP/city folder"
+msgstr "ZIP/linna kaust"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:307
+msgid "Zotonic templates"
+msgstr "Zotonicu mallid"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:16
+msgid "changed to"
+msgstr "muudetud väärtuseks"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
+msgid "dataset file(s) selected"
+msgstr "andmestikufaili valitud"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:79
+msgid "e.g. December 2026"
+msgstr "nt detsember 2026"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:184
+msgid "file(s)"
+msgstr "faili"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
+msgid "other file(s) skipped"
+msgstr "muud faili vahele jäetud"

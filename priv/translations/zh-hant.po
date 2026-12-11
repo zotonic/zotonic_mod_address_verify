@@ -1,0 +1,836 @@
+# Address verification translations.
+# Copyright (C) 2026 Marc Worrell
+# Distributed under the Apache License, Version 2.0.
+msgid ""
+msgstr ""
+"Project-Id-Version: zotonic_mod_address_verify\n"
+"PO-Revision-Date: 2026-12-11 00:00+0100\n"
+"Last-Translator: AI-assisted translation\n"
+"Language-Team: zh-hant\n"
+"Language: zh-hant\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:37
+msgid "(optional)"
+msgstr "（選填）"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
+msgid "Account dashboard"
+msgstr "帳戶控制台"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Actions"
+msgstr "操作"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:189
+msgid "Activate"
+msgstr "啟用"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:1
+msgid "Active"
+msgstr "使用中"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:14
+msgid "Active dataset"
+msgstr "使用中的資料集"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:108
+msgid ""
+"Add each file to the same draft release. Enable mod_fileuploader for multiple-"
+"file and folder uploads."
+msgstr ""
+"將每個檔案加入同一個發行版本草稿。啟用 mod_fileuploader 即可上傳多個檔案及資料"
+"夾。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:55
+msgid ""
+"Add the ZIP+4 state archives and matching ZIP/city database from ZIP-"
+"Codes.com to the same release."
+msgstr ""
+"將 ZIP-Codes.com 的 ZIP+4 各州壓縮檔及相符的 ZIP／城市資料庫加入同一個發行版"
+"本。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid "Address matches"
+msgstr "地址相符"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Address ranges"
+msgstr "地址範圍"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:2
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:7
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:94
+msgid "Address verification"
+msgstr "地址驗證"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:319
+msgid "Address verification permission is required."
+msgstr "需要地址驗證權限。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:44
+msgid ""
+"Addresses stay on this server. A range match does not confirm an individual "
+"USPS delivery point."
+msgstr "地址會保留在此伺服器上。範圍相符並不代表已確認個別 USPS 投遞點。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:20
+msgid "An active release is needed to check addresses."
+msgstr "需要使用中的發行版本才能檢查地址。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "An apartment or unit number is required."
+msgstr "需要公寓或單位號碼。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:10
+msgid "An update is in progress."
+msgstr "正在更新。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Apartment / unit"
+msgstr "公寓／單位"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:37
+msgid "Apartment or unit"
+msgstr "公寓或單位"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:14
+msgid ""
+"Attention needed: no successful download of the expected monthly release has "
+"been recorded."
+msgstr "需要注意：尚未記錄預期每月發行版本的成功下載。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:9
+msgid "Attention needed: the latest download or connection check failed."
+msgstr "需要注意：最近一次下載或連線檢查失敗。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:7
+msgid "Automatic downloads are disabled."
+msgstr "已停用自動下載。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:3
+msgid "Automatic updates"
+msgstr "自動更新"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:184
+msgid "Base:"
+msgstr "基礎："
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:202
+msgid ""
+"Calls require an authenticated user with use.mod_address_verify permission. "
+"Address checks use the active local dataset."
+msgstr ""
+"呼叫需要已通過驗證且具有 use.mod_address_verify 權限的使用者。地址檢查會使用本"
+"機使用中的資料集。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:16
+msgid "Changes"
+msgstr "變更"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:288
+msgid ""
+"Changes compare the suggestion with normalized input. Scores are ranking "
+"heuristics, not probabilities. Up to five candidates are returned, each with "
+"its own address, score, changes and warnings. Do not rely on the order of "
+"changes. Early validation results can contain only status and can_apply."
+msgstr ""
+"變更會將建議與標準化後的輸入比較。分數是排序用的啟發式評估值，而非機率。最多傳"
+"回五個候選結果，各自包含地址、分數、變更及警告。請勿依賴變更的順序。初步驗證結"
+"果可能只包含 status 和 can_apply。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:8
+msgid "Check US addresses against your local ZIP+4 reference data."
+msgstr "使用本機 ZIP+4 參考資料檢查美國地址。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:43
+msgid "Check address"
+msgstr "檢查地址"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:29
+msgid "Check an address"
+msgstr "檢查地址"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:289
+msgid "Check an address stored on a resource"
+msgstr "檢查儲存在資源中的地址"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:3
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Check result"
+msgstr "檢查結果"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+msgid "Check that a dataset is active and try again."
+msgstr "確認有使用中的資料集後再試一次。"
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:172
+msgid ""
+"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"folder paths. A password is required for a new account."
+msgstr ""
+"請檢查 SFTP 使用者名稱、密碼、SHA256 伺服器指紋及資料夾絕對路徑。新帳戶需要密"
+"碼。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
+msgid "Check unavailable"
+msgstr "無法檢查"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:104
+msgid ""
+"Choose ZIP archives or extracted CSVs, not both copies. Nested ZIP archives "
+"are supported and imported in batches without extracting full CSV files."
+msgstr ""
+"請選擇 ZIP 壓縮檔或解壓縮後的 CSV，不要同時選擇兩份副本。支援巢狀 ZIP 壓縮檔，"
+"並以分批方式匯入，不會將整個 CSV 檔案解壓縮到磁碟。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:99
+msgid ""
+"Choose files or a folder, and keep this page open until the upload finishes."
+msgstr "選擇檔案或資料夾，並保持此頁面開啟直到上傳完成。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:39
+msgid "City"
+msgstr "城市"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:223
+msgid "Complete result example (JSON)"
+msgstr "完整結果範例（JSON）"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:139
+msgid "Connection folders and port"
+msgstr "連線資料夾與連接埠"
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:118
+msgid ""
+"Could not store the datasets. Choose ZIP or CSV files, a draft release and a "
+"valid base month (YYYY-MM)."
+msgstr ""
+"無法儲存資料集。請選擇 ZIP 或 CSV 檔案、發行版本草稿及有效的基礎月份（YYYY-"
+"MM）。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Country"
+msgstr "國家"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:17
+msgid "Coverage:"
+msgstr "涵蓋範圍："
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:62
+msgid "Create a new release"
+msgstr "建立新發行版本"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:84
+msgid "Dataset files"
+msgstr "資料集檔案"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:101
+msgid "Dataset requirements and update instructions"
+msgstr "資料集需求與更新說明"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:19
+msgid "Dataset:"
+msgstr "資料集："
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:190
+msgid "Delete"
+msgstr "刪除"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:190
+msgid "Delete this inactive dataset and its uploaded archives?"
+msgstr "要刪除此未使用的資料集及其上傳的壓縮檔嗎？"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:7
+msgid "Details need review"
+msgstr "需要檢查詳細資料"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:4
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "Disabled"
+msgstr "已停用"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid "Download / update now"
+msgstr "立即下載／更新"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Download all state files again? The new full release will wait for manual "
+"review and activation."
+msgstr "要重新下載所有州的檔案嗎？新的完整發行版本會等待手動檢查及啟用。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:12
+msgid "Download succeeded; the new release is waiting for activation."
+msgstr "下載成功；新發行版本正等待啟用。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:120
+msgid ""
+"Download the complete US dataset once, then apply monthly ZIP+4 changes "
+"automatically from the 5th. The full ZIP/city companion is refreshed every "
+"month."
+msgstr ""
+"先下載一次完整美國資料集，之後自每月 5 日起自動套用 ZIP+4 變更。完整的 ZIP／城"
+"市配套資料每月都會更新。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:6
+msgid "Draft"
+msgstr "草稿"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid "Enable monthly updates from the 5th"
+msgstr "啟用自每月 5 日起的每月更新"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:4
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "Enabled"
+msgstr "已啟用"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:29
+msgid ""
+"Enter a ZIP code, or a city and state. Spelling mistakes are checked "
+"automatically."
+msgstr "輸入 ZIP 郵遞區號，或城市及州。系統會自動檢查拼字錯誤。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:73
+msgid "Enter a month as YYYY-MM, for example 2026-12."
+msgstr "以 YYYY-MM 格式輸入月份，例如 2026-12。"
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:116
+msgid "Enter a name for the new release."
+msgstr "輸入新發行版本的名稱。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:315
+msgid ""
+"Errors: eacces means permission denied; badarg means a missing or invalid "
+"address payload; unavailable means no active dataset is available. Dataset "
+"administration requires use.mod_admin_config permission."
+msgstr ""
+"錯誤：eacces 表示權限不足；badarg 表示地址酬載遺漏或無效；unavailable 表示沒有"
+"可用的使用中資料集。管理資料集需要 use.mod_admin_config 權限。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:162
+msgid ""
+"First download: fetch all 62 state/territory datasets plus the full ZIP/city "
+"companion. Review coverage and compare counts with the emailed supplier "
+"manifest, then activate the release below."
+msgstr ""
+"首次下載：取得所有 62 個州／領地的資料集及完整的 ZIP／城市配套資料。檢查涵蓋範"
+"圍，並將筆數與供應商透過電子郵件寄送的清單比較，然後在下方啟用發行版本。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:106
+msgid ""
+"Folder uploads include all non-empty ZIP and CSV files in subfolders. Other "
+"files are ignored."
+msgstr ""
+"上傳資料夾會包含子資料夾中所有非空白的 ZIP 和 CSV 檔案。其他檔案會被忽略。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:224
+msgid ""
+"For the typo above, a single matching reference range could return this "
+"result. The release metadata and ZIP+4 are illustrative; actual values depend "
+"on the active dataset. This JSON object is available as "
+"response.payload.result."
+msgstr ""
+"針對上述拼字錯誤，單一相符的參考範圍可能傳回此結果。發行版本中繼資料及 ZIP+4 "
+"僅供示範；實際值取決於使用中的資料集。此 JSON 物件位於 "
+"response.payload.result。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:71
+msgid "Full dataset base month"
+msgstr "完整資料集的基礎月份"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:167
+msgid ""
+"Full files must have current-month server modification dates. Missing, stale "
+"or ambiguous files stop the download. The supplier manifest is checked "
+"manually; it is not retrieved from email. Use Rebuild full release for a "
+"supplier republication after this month’s import."
+msgstr ""
+"完整檔案在伺服器上的修改日期必須是當月。檔案遺漏、過舊或不明確時會停止下載。供"
+"應商清單需手動檢查，不會從電子郵件擷取。若供應商在本月匯入後重新發布資料，請使"
+"用「重建完整發行版本」。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:188
+msgid "Import"
+msgstr "匯入"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:5
+msgid "Import failed"
+msgstr "匯入失敗"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid ""
+"Import uploaded archives, review coverage, then activate. Full releases "
+"replace the entire active dataset. Monthly updates are applied to a separate "
+"copy before activation."
+msgstr ""
+"匯入已上傳的壓縮檔，檢查涵蓋範圍後再啟用。完整發行版本會取代整個使用中的資料"
+"集。每月更新會先套用到獨立副本，再進行啟用。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:3
+msgid "Importing"
+msgstr "正在匯入"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:197
+msgid ""
+"Imports run in the background. Refresh to see the latest counts and status."
+msgstr "匯入作業會在背景執行。重新整理即可查看最新筆數及狀態。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:295
+msgid "In a template, use the resource ID and the same selector:"
+msgstr "在範本中，使用資源 ID 及相同的選擇器："
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:191
+msgid "In use"
+msgstr "使用中"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:103
+msgid ""
+"Include all required states and the matching full ZIP/city database in the "
+"same release. ZIP/city transaction files are not supported."
+msgstr ""
+"在同一個發行版本中包含所有需要的州及相符的完整 ZIP／城市資料庫。不支援 ZIP／城"
+"市異動檔案。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:94
+msgid "Includes ZIP and CSV files in subfolders."
+msgstr "包含子資料夾中的 ZIP 和 CSV 檔案。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:203
+msgid "JavaScript: check an address"
+msgstr "JavaScript：檢查地址"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:300
+msgid "JavaScript: check availability"
+msgstr "JavaScript：檢查可用性"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:111
+msgid ""
+"Keep the YYYY-MM-ZIP4-Update-Standard filenames for monthly updates. Updates "
+"are applied from oldest to newest; missing or duplicate months stop the "
+"import."
+msgstr ""
+"請保留每月更新的 YYYY-MM-ZIP4-Update-Standard 檔名。更新會由舊到新套用；月份遺"
+"漏或重複時會停止匯入。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:27
+msgid "Last check or activity:"
+msgstr "最近檢查或活動："
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:16
+msgid "Last successful update:"
+msgstr "最近成功更新："
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:26
+msgid "Last successfully imported month:"
+msgstr "最近成功匯入的月份："
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:163
+msgid ""
+"Later months: download every required monthly Standard delta in chronological "
+"order, plus the full ZIP/city companion. If a delta is no longer available, "
+"download a complete national release instead."
+msgstr ""
+"後續月份：依時間順序下載每個必要的每月 Standard 差異檔，以及完整的 ZIP／城市配"
+"套資料。若差異檔已不再提供，則改為下載完整的全國發行版本。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:134
+msgid ""
+"Leave blank to keep the current password. Enter it again if you change the "
+"username."
+msgstr "留白可保留目前的密碼。若變更使用者名稱，請重新輸入密碼。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "Legacy server"
+msgstr "舊版伺服器"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid "Local check"
+msgstr "本機檢查"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Localities"
+msgstr "地區"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:299
+msgid ""
+"Missing or inaccessible resources return eacces. Invalid selectors return "
+"badarg. Empty fields do not fall back to another address type."
+msgstr ""
+"資源不存在或無法存取時會傳回 eacces。無效的選擇器會傳回 badarg。空白欄位不會改"
+"用其他地址類型。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:201
+msgid "Model API examples"
+msgstr "模型 API 範例"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:6
+msgid "More than one possibility"
+msgstr "有多個可能結果"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:165
+msgid ""
+"New data is imported separately. Later releases activate automatically only "
+"when coverage is unchanged and the range count is at least 90% of the active "
+"dataset; otherwise they wait for review. A full rebuild requested here always "
+"waits for manual activation."
+msgstr ""
+"新資料會獨立匯入。後續發行版本只有在涵蓋範圍不變，且範圍數量至少為使用中資料集"
+"的 90% 時才會自動啟用；否則會等待檢查。在此要求的完整重建一律等待手動啟用。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:78
+msgid "New release name"
+msgstr "新發行版本名稱"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:20
+msgid "Next scheduled update:"
+msgstr "下次排程更新："
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:19
+msgid "No dataset activated"
+msgstr "尚未啟用資料集"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:66
+msgid "No draft releases"
+msgstr "沒有發行版本草稿"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:8
+msgid "No matching address"
+msgstr "沒有相符的地址"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:134
+msgid "No password is saved yet."
+msgstr "尚未儲存密碼。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:194
+msgid "No releases yet."
+msgstr "尚無發行版本。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:23
+msgid "No scheduled job is queued."
+msgstr "佇列中沒有排程工作。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:18
+msgid "No successful update time recorded yet."
+msgstr "尚未記錄成功更新的時間。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:21
+msgid "Not scheduled — automatic updates are disabled."
+msgstr "未排程 — 自動更新已停用。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
+msgid ""
+"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
+"through a trusted channel. It verifies the publishing server before "
+"credentials are sent."
+msgstr ""
+"請透過可信任的管道向 ZIP-Codes.com 或伺服器管理員取得此指紋。它會在傳送憑證前"
+"驗證發布伺服器。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
+msgid "Or choose a complete dataset folder"
+msgstr "或選擇完整資料集資料夾"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:308
+msgid ""
+"Pass an address map with the same keys as the JavaScript example. Escape "
+"values when displaying them."
+msgstr ""
+"傳入與 JavaScript 範例使用相同鍵值名稱的地址對映。顯示值時請進行跳脫處理。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:18
+msgid "Possible matches"
+msgstr "可能的相符結果"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:74
+msgid "Publication month of the full dataset (YYYY-MM)."
+msgstr "完整資料集的發布月份（YYYY-MM）。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:4
+msgid "Queued"
+msgstr "已排入佇列"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_release_status.tpl:2
+msgid "Ready"
+msgstr "已就緒"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:23
+msgid "Ready to check"
+msgstr "可開始檢查"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Ready when you are"
+msgstr "隨時可開始"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid "Rebuild full release"
+msgstr "重建完整發行版本"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "Recommended"
+msgstr "建議"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid "Refresh status"
+msgstr "重新整理狀態"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:60
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Release"
+msgstr "發行版本"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:178
+msgid "Releases"
+msgstr "發行版本"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
+msgid ""
+"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Use the credentials and folder names from their welcome email."
+msgstr ""
+"向 ZIP-Codes.com 申請 ZIP+4 Standard 訂閱的 SFTP 存取權。使用歡迎電子郵件中的"
+"憑證及資料夾名稱。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
+msgid ""
+"Results include status, can_apply, suggested, changes and warnings when "
+"available. Only apply a correction when can_apply is true. This checks "
+"address ranges, not individual delivery points."
+msgstr ""
+"結果會視情況包含 status、can_apply、suggested、changes 及 warnings。只有在 "
+"can_apply 為 true 時才套用修正。此功能檢查的是地址範圍，而非個別投遞點。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+msgid "Review the address and any apartment or unit number before continuing."
+msgstr "繼續之前，請檢查地址及公寓或單位號碼。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
+msgid "SFTP password"
+msgstr "SFTP 密碼"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
+msgid "SFTP port"
+msgstr "SFTP 連接埠"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
+msgid "SFTP username"
+msgstr "SFTP 使用者名稱"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
+msgid "Save connection and schedule"
+msgstr "儲存連線及排程"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:155
+msgid ""
+"Save the connection first. Then test it and download the initial release."
+msgstr "請先儲存連線，再測試連線並下載初始發行版本。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:164
+msgid ""
+"Scheduled checks run at 02:00 UTC on the 5th and retry daily at 02:00 UTC "
+"until a release imports successfully. Manual downloads can run earlier."
+msgstr ""
+"排程檢查會在每月 5 日 02:00 UTC 執行，並每天於 02:00 UTC 重試，直到成功匯入發"
+"行版本為止。手動下載可提早執行。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:290
+msgid ""
+"Select address, mail or billing. The resource and all selected address fields "
+"must be visible to the caller. Checks return suggestions without changing the "
+"resource."
+msgstr ""
+"選擇 address、mail 或 billing。呼叫者必須能查看資源及所有選取的地址欄位。檢查"
+"會傳回建議，不會變更資源。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
+msgid "Server fingerprint (SHA256)"
+msgstr "伺服器指紋（SHA256）"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:128
+msgid "Server:"
+msgstr "伺服器："
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:23
+msgid "Setup needed"
+msgstr "需要設定"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:8
+msgid "Setup needed: the download connection is not configured."
+msgstr "需要設定：尚未設定下載連線。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:40
+msgid "State"
+msgstr "州"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:181
+msgid "Status"
+msgstr "狀態"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+msgid "Street"
+msgstr "街道"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:36
+msgid "Street and number"
+msgstr "街道及門牌號碼"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:5
+msgid "Suggested correction"
+msgstr "建議修正"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:47
+msgid "Suggested corrections and any details that need review will appear here."
+msgstr "建議的修正及需要檢查的詳細資料會顯示在此。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid "Supplier connection guide"
+msgstr "供應商連線指南"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:151
+msgid "Test connection"
+msgstr "測試連線"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The apartment or unit could not be verified."
+msgstr "無法驗證公寓或單位。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"The defaults follow the supplier’s published layout. Change them if your "
+"welcome email assigns different folders. Files are discovered automatically, "
+"including up to two subfolder levels."
+msgstr ""
+"預設值遵循供應商公布的結構。若歡迎電子郵件指定不同的資料夾，請變更設定。系統會"
+"自動搜尋檔案，最多深入兩層子資料夾。"
+
+#: zotonic_mod_address_verify/src/mod_address_verify.erl:145
+msgid ""
+"The operation could not be completed. Check the release status and your "
+"permissions."
+msgstr "無法完成作業。請檢查發行版本狀態及你的權限。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The street and apartment fields contain different unit numbers."
+msgstr "街道與公寓欄位包含不同的單位號碼。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "The urbanization needs manual review."
+msgstr "住宅區名稱需要手動檢查。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:17
+msgid "This address needs manual review."
+msgstr "此地址需要手動檢查。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:125
+msgid "This connection is managed in the site’s server configuration."
+msgstr "此連線由網站的伺服器設定管理。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:9
+msgid "US addresses only"
+msgstr "僅限美國地址"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:25
+msgid ""
+"Updates are scheduled at 02:00 UTC on the 5th, with daily retries at 02:00 "
+"UTC. Execution can be delayed while the site is offline or busy. A successful "
+"import may still need activation."
+msgstr ""
+"更新排定於每月 5 日 02:00 UTC 執行，並每天於 02:00 UTC 重試。網站離線或忙碌"
+"時，執行可能延遲。成功匯入後仍可能需要啟用。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:11
+msgid ""
+"Updates are working: the expected monthly release has been downloaded and the "
+"active data is up to date."
+msgstr "更新運作正常：已下載預期的每月發行版本，使用中的資料也是最新版本。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:54
+msgid "Upload ZIP-Codes.com data"
+msgstr "上傳 ZIP-Codes.com 資料"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:115
+msgid "Upload datasets"
+msgstr "上傳資料集"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:87
+msgid "Upload one ZIP or CSV at a time."
+msgstr "每次上傳一個 ZIP 或 CSV。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:204
+msgid ""
+"Use Cotonic from a Zotonic page. The address is sent to this server, not an "
+"external API."
+msgstr "從 Zotonic 頁面使用 Cotonic。地址會傳送到此伺服器，而不是外部 API。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:110
+msgid ""
+"Use the full dataset’s publication month, not the upload date. It is required "
+"when combining a full dataset with monthly updates. Leave it blank for "
+"updates to an already dated active dataset."
+msgstr ""
+"請使用完整資料集的發布月份，而非上傳日期。將完整資料集與每月更新合併時必須填"
+"寫。若更新的使用中資料集已標明資料月份，則請留白。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:55
+msgid "Visit ZIP-Codes.com"
+msgstr "造訪 ZIP-Codes.com"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_updates_health.tpl:13
+msgid "Waiting for the monthly update window, which starts on the 5th (UTC)."
+msgstr "正在等待每月更新時段，於每月 5 日（UTC）開始。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:160
+msgid "What happens automatically?"
+msgstr "哪些作業會自動執行？"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_field_label.tpl:1
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:41
+msgid "ZIP code"
+msgstr "ZIP 郵遞區號"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:141
+msgid "ZIP+4 folder"
+msgstr "ZIP+4 資料夾"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:11
+msgid "ZIP+4 range match"
+msgstr "ZIP+4 範圍相符"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:119
+msgid "ZIP-Codes.com updates"
+msgstr "ZIP-Codes.com 更新"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:142
+msgid "ZIP/city folder"
+msgstr "ZIP／城市資料夾"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:307
+msgid "Zotonic templates"
+msgstr "Zotonic 範本"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:16
+msgid "changed to"
+msgstr "變更為"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
+msgid "dataset file(s) selected"
+msgstr "個已選取的資料集檔案"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:79
+msgid "e.g. December 2026"
+msgstr "例如：2026 年 12 月"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:184
+msgid "file(s)"
+msgstr "個檔案"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
+msgid "other file(s) skipped"
+msgstr "個已略過的其他檔案"
