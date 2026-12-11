@@ -79,14 +79,14 @@ discover(Sftp, Config) ->
     lists:usort(lists:append([list(Sftp, unicode:characters_to_binary(maps:get(K, Config)), 0) || K <- [range_dir, city_dir]])).
 list(_, _, Depth) when Depth > 2 -> throw({supplier, directory_depth});
 list(Sftp, Dir, Depth) ->
-    {ok, Names0} = ssh_sftp:list_dir(Sftp, Dir, 30000),
+    {ok, Names0} = ssh_sftp:list_dir(Sftp, unicode:characters_to_list(Dir), 30000),
     true = length(Names0) =< 1000,
-    %% SFTP returns Unicode character lists; keep paths binary internally.
+    %% SFTP accepts and returns Unicode character lists; keep paths binary internally.
     Names = [unicode:characters_to_binary(Name) || Name <- Names0],
     lists:append([begin
         true = filename:basename(Name) =:= Name andalso not z_string:contains(<<"\\">>, Name),
         Path = filename:join(Dir, Name),
-        case ssh_sftp:read_link_info(Sftp, Path, 30000) of
+        case ssh_sftp:read_link_info(Sftp, unicode:characters_to_list(Path), 30000) of
             {ok, #file_info{type = directory}} -> list(Sftp, Path, Depth+1);
             {ok, #file_info{type = regular, size = Size, mtime = Modified}} ->
                 [#{path => Path, name => Name, size => Size, mtime => Modified, month => modified_month(Modified)}];
@@ -185,7 +185,7 @@ connect(Config, Context) ->
 -spec download(pid(), [map()], file:filename_all()) -> [file:filename_all()].
 download(Sftp, Files, Dir) ->
     [begin
-        Path = maps:get(path, F), Size = maps:get(size, F),
+        Path = unicode:characters_to_list(maps:get(path, F)), Size = maps:get(size, F),
         true = Size > 0 andalso Size =< 4*1024*1024*1024,
         Dest = filename:join([Dir, integer_to_binary(N), maps:get(name, F)]),
         ok = filelib:ensure_dir(Dest),
