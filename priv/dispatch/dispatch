@@ -1,0 +1,4 @@
+[
+    {admin_address_verify, ["admin", "address-verification"], controller_admin,
+        [{template, <<"admin_address_verify.tpl">>}, {acl_module, mod_address_verify}, seo_noindex]}
+].

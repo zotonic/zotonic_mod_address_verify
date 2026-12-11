@@ -1,0 +1,1 @@
+{% if field == "street_1" %}{_ Street _}{% elseif field == "street_2" %}{_ Apartment / unit _}{% elseif field == "city" %}{_ City _}{% elseif field == "state" %}{_ State _}{% elseif field == "postcode" %}{_ ZIP code _}{% elseif field == "country" %}{_ Country _}{% endif %}

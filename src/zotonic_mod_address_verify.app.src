@@ -1,0 +1,9 @@
+{application, zotonic_mod_address_verify, [
+    {description, "Local US address verification using ZIP+4 reference data"},
+    {vsn, "0.1.0"},
+    {licenses, ["Apache-2.0"]},
+    {registered, []},
+    {applications, [kernel, stdlib, crypto, ssh, zotonic_core]},
+    {env, []},
+    {modules, []}
+]}.
