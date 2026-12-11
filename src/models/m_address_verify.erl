@@ -424,7 +424,11 @@ updates_health(true, Active, Context) ->
     end.
 
 -spec directory(z:context()) -> file:filename_all().
-directory(Context) -> z_path:files_subdir_ensure("address_verify", Context).
+directory(Context) ->
+    case z_path:files_subdir_ensure("address_verify", Context) of
+        {error, Reason} -> error({address_verify_directory, Reason});
+        Dir -> Dir
+    end.
 
 -spec upload(integer(), binary(), #upload{}, z:context()) -> {ok, integer()} | {error, term()}.
 upload(Id, Label, Upload, Context) -> upload_batch(Id, Label, undefined, [Upload], Context).

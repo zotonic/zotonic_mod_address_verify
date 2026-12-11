@@ -66,8 +66,7 @@ fetch(Mode, Context) ->
     case {m_address_verify_download:config(Context), m_config:get_value(mod_address_verify, last_release, Context), Mode} of
         {undefined, _, _} -> record_status(error, <<"Enter and save your ZIP-Codes.com SFTP connection details first.">>, Context);
         {_, Release, check} -> record_status(ok, <<"This month’s release has already been imported. Review Releases if it is waiting for activation."/utf8>>, Context);
-        {Config, _, _} when is_map(Config) -> fetch_config(Config, Release, Mode, Context);
-        _ -> record_status(error, <<"Invalid download configuration.">>, Context)
+        {Config, _, _} when is_map(Config) -> fetch_config(Config, Release, Mode, Context)
     end.
 
 fetch_config(Config, Release, Mode, Context) ->
@@ -170,7 +169,7 @@ import(Files, Release, Hash, Plan, Mode, Context) ->
                         false -> record_status(ready, <<"Release ready. The active dataset changed during the download; review and activate manually.">>, Context)
                     end,
                     m_config:set_value(mod_address_verify, last_release, Release, Context),
-                    m_config:set_value(mod_address_verify, last_success, z_datetime:timestamp(), Context),
+                    m_config:set_value(mod_address_verify, last_success, integer_to_binary(z_datetime:timestamp()), Context),
                     m_config:set_value(mod_address_verify, last_digest, Hash, Context), ok
             end;
         _ -> record_status(error, <<"Downloaded release failed validation. See Releases; the active dataset is unchanged.">>, Context)
@@ -192,7 +191,7 @@ activate_download(Id, NewCoverage, NewCount, check, Context) ->
 record_status(State, S, Context) ->
     m_config:set_value(mod_address_verify, fetch_state, atom_to_binary(State, utf8), Context),
     m_config:set_value(mod_address_verify, fetch_status, S, Context),
-    m_config:set_value(mod_address_verify, last_fetch, z_datetime:timestamp(), Context),
+    m_config:set_value(mod_address_verify, last_fetch, integer_to_binary(z_datetime:timestamp()), Context),
     ok.
 
 -spec download(map(), file:filename_all(), z:context()) -> [file:filename_all()].
@@ -215,7 +214,7 @@ download(#{protocol := sftp, files := Paths} = Config, Dir, Context) when length
     {ok, Sftp, Conn} = address_verify_supplier:connect(Config#{port => maps:get(port, Config, 22)}, Context),
     try
         [begin
-            Remote = expand(Path),
+            Remote = unicode:characters_to_list(expand(Path)),
             {ok, #file_info{size = Size, type = regular}} = ssh_sftp:read_file_info(Sftp, Remote, 30000),
             true = Size > 0 andalso Size =< 4*1024*1024*1024,
             Dest = filename:join([Dir, integer_to_binary(N), filename:basename(Remote)]),

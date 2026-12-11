@@ -45,7 +45,7 @@ integration() ->
 
 wait_template(_,0) -> error(template_index_timeout);
 wait_template(C,N) ->
-    case z_module_indexer:find(template,"_address_verify_updates_health.tpl",C) of
+    case z_module_indexer:find(template, <<"_address_verify_updates_health.tpl">>, C) of
         {ok,_} -> ok;
         _ -> timer:sleep(100),wait_template(C,N-1)
     end.
