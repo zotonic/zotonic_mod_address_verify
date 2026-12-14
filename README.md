@@ -5,6 +5,12 @@ its companion ZIP/city database. All address lookup and fuzzy matching runs in
 Erlang and PostgreSQL. Only reference-data downloads contact the supplier.
 No external address API or supplier executable is used.
 
+To share one dataset across multiple websites, run this module on the
+[addressverify](https://github.com/zotonic/addressverify) Zotonic site.
+On each calling website, install
+[`zotonic_mod_address_verify_client`](https://github.com/zotonic/zotonic_mod_address_verify_client)
+and configure it with that website’s own OAuth2 key.
+
 ## Setup
 
 1. Install this application in `apps_user` and compile Zotonic.
