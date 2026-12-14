@@ -328,7 +328,9 @@ lookup(Id, A, Context) ->
     case Streets of
         [] -> [];
         _ when length(Streets) >= 40 -> {error, too_many_candidates};
-        _ -> private_rows(["SELECT r.*,l.city,ARRAY(SELECT DISTINCT x.alias FROM ", L,
+        _ -> private_rows(["SELECT r.zip,r.state,r.street,r.low,r.high,r.parity,",
+            " r.unit_low,r.unit_high,r.unit_parity,r.plus4_low,r.plus4_high,r.record_type,",
+            " r.urbanization,l.city,ARRAY(SELECT DISTINCT x.alias FROM ", L,
             " x WHERE x.zip=r.zip AND x.acceptable) AS cities FROM ", R, " r JOIN ", L,
             " l ON l.city_key=r.city_key AND l.zip=r.zip JOIN jsonb_to_recordset($1::text::jsonb) AS c(zip text,street text)",
             " ON c.zip=r.zip AND c.street=r.street LIMIT 2001"], [z_json:encode(Streets)], Context)
