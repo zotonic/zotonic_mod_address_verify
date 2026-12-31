@@ -178,10 +178,10 @@ msgstr "Kontrollera att ett dataset är aktivt och försök igen."
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"Kontrollera SFTP användarnamn, lösenord, SHA256 server fingeravtryck och "
+"Kontrollera SFTP/FTPS/FTP användarnamn, lösenord, SHA256 server fingeravtryck och "
 "absoluta sökvägar. Ett lösenord krävs för ett nytt konto."
 
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
@@ -553,16 +553,6 @@ msgstr "Ingen lyckad uppdateringstid registrerad ännu."
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "Ej schemalagd — automatiska uppdateringar är inaktiverade."
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"Hämta detta fingeravtryck från ZIP-Codes.com eller din serveradministratör "
-"via en betrodd kanal. Det verifierar publiceringsservern innan "
-"autentiseringsuppgifter skickas."
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "Eller välj en komplett datamapp"
@@ -622,10 +612,10 @@ msgstr "Utgåvor"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"Begär SFTP-åtkomst för din ZIP+4 standardprenumeration från ZIP-Codes.com. "
+"Begär SFTP/FTPS/FTP-åtkomst för din standardprenumeration från ZIP-Codes.com. "
 "Använd användaruppgifterna och mappnamnen från deras välkomste-post."
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
@@ -642,18 +632,6 @@ msgstr ""
 msgid "Review the address and any apartment or unit number before continuing."
 msgstr ""
 "Granska adressen och alla lägenheter eller enhetsnummer innan du fortsätter."
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "SFTP lösenord"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "SFTP port"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "SFTP användarnamn"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -883,3 +861,56 @@ msgstr "fil(er)"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "andra fil(er) hoppade över"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "Ange det verifierade fingeravtrycket från ZIP-Codes.com eller lämna tomt för att använda servernyckeln i known_hosts."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "Endast postnummer och ort"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "ZIP+4 är inte tillgängligt. Endast postnummer och orter hämtas."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "Postnummer, ort och delstat stämmer. Gatan har inte kontrollerats."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "Protokoll"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP skickar ditt användarnamn, lösenord och dina filer utan kryptering."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "Implicit TLS"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "Okrypterat"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "Användarnamn"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "Lösenord"

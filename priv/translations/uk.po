@@ -178,10 +178,10 @@ msgstr "Перевірте, чи активний набір даних і сп�
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"Перевірте ім'я користувача SFTP, пароль, SHA256 відбиток сервера і абсолютний "
+"Перевірте ім'я користувача SFTP/FTPS/FTP, пароль, SHA256 відбиток сервера і абсолютний "
 "шлях до теки. Потрібен пароль для нового облікового запису."
 
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
@@ -553,16 +553,6 @@ msgstr "Часу для успішного оновлення ще не запи
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "Не заплановані — автоматичне оновлення вимкнено."
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"Отримайте цей відбиток від ZIP-Codes.com або адміністратора вашого сервера "
-"через надійний канал. Це перевіряє сервер публікації перед відправленням "
-"облікових даних."
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "Або виберіть повну папку даних"
@@ -622,10 +612,10 @@ msgstr "Випуски"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"Запросіть у ZIP-Codes.com доступ SFTP для вашої передплати ZIP+4 Standard. "
+"Запросіть у ZIP-Codes.com доступ SFTP/FTPS/FTP для вашої передплати Standard. "
 "Використовуйте облікові дані та назви папок із вітального листа."
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
@@ -642,18 +632,6 @@ msgstr ""
 msgid "Review the address and any apartment or unit number before continuing."
 msgstr ""
 "Переглянути адресу та будь-яку квартиру чи номер валюти перед продовженням."
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "Пароль SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "SFTP порт"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "Ім'я користувача SFTP"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -880,3 +858,56 @@ msgstr "файл(и)"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "пропущено інші файли"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "Введіть перевірений відбиток ключа ZIP-Codes.com або залиште поле порожнім, щоб використати ключ сервера з known_hosts."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "Лише індекс і місто"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "ZIP+4 недоступний. Завантажуються лише індекси та міста."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "Індекс, місто та штат збігаються. Вулицю не перевірено."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "Протокол"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP передає ім’я користувача, пароль і файли без шифрування."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "Неявний TLS"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "Без шифрування"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "Ім’я користувача"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "Пароль"

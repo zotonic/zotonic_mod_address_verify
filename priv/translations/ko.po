@@ -173,10 +173,10 @@ msgstr "데이터셋이 활성화되어 있는지 확인한 후 다시 시도하
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"SFTP 사용자 이름, 비밀번호, SHA256 서버 지문 및 절대 폴더 경로를 확인하세요. "
+"SFTP/FTPS/FTP 사용자 이름, 비밀번호, SHA256 서버 지문 및 절대 폴더 경로를 확인하세요. "
 "새 계정에는 비밀번호가 필요합니다."
 
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
@@ -543,15 +543,6 @@ msgstr "아직 성공한 업데이트 시간이 기록되지 않았습니다."
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "예약되지 않음 — 자동 업데이트가 비활성화되어 있습니다."
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"신뢰할 수 있는 경로를 통해 ZIP-Codes.com이나 서버 관리자로부터 이 지문을 받으"
-"세요. 자격 증명을 보내기 전에 게시 서버를 확인하는 데 사용됩니다."
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "또는 전체 데이터셋 폴더 선택"
@@ -611,10 +602,10 @@ msgstr "릴리스 목록"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"ZIP-Codes.com에 ZIP+4 Standard 구독의 SFTP 접근 권한을 요청하세요. 환영 이메일"
+"ZIP-Codes.com에 Standard 구독의 SFTP/FTPS/FTP 접근 권한을 요청하세요. 환영 이메일"
 "에 있는 자격 증명과 폴더 이름을 사용하세요."
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
@@ -630,18 +621,6 @@ msgstr ""
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
 msgid "Review the address and any apartment or unit number before continuing."
 msgstr "계속하기 전에 주소와 아파트 또는 호실 번호를 검토하세요."
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "SFTP 비밀번호"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "SFTP 포트"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "SFTP 사용자 이름"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -863,3 +842,56 @@ msgstr "개 파일"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "개의 다른 파일 건너뜀"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "ZIP-Codes.com의 검증된 지문을 입력하세요. 비워 두면 known_hosts의 서버 키를 사용합니다."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "우편번호 및 도시만"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "ZIP+4를 사용할 수 없습니다. 우편번호와 도시만 다운로드합니다."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "우편번호, 도시 및 주가 일치합니다. 도로명은 확인하지 않았습니다."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "프로토콜"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP는 사용자 이름, 비밀번호 및 파일을 암호화하지 않고 전송합니다."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "암시적 TLS"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "암호화 안 함"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "사용자 이름"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "비밀번호"

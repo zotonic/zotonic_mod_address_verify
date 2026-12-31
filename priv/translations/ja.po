@@ -175,10 +175,10 @@ msgstr ""
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"SFTPのユーザー名、パスワード、SHA256サーバーの指紋と絶対フォルダパスを確認して"
+"SFTP/FTPS/FTPのユーザー名、パスワード、SHA256サーバーの指紋と絶対フォルダパスを確認して"
 "ください。新しいアカウントにはパスワードが必要です。"
 
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
@@ -551,15 +551,6 @@ msgstr "更新に成功した時間はまだ記録されていません。"
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "スケジュールされていません — 自動更新は無効になります。"
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"信頼できるチャネルを通じてZIP-Codes.comまたはあなたのサーバー管理者からこの指"
-"紋を取得します。認証情報が送信される前に公開サーバーを検証します。"
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "または、完全なデータセットフォルダを選択してください"
@@ -619,10 +610,10 @@ msgstr "リリース"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"ZIP-Codes.comにZIP+4 StandardサブスクリプションのSFTPアクセスを申請してくださ"
+"ZIP-Codes.comにStandardサブスクリプションのSFTP/FTPS/FTPアクセスを申請してくださ"
 "い。案内メールに記載された認証情報とフォルダー名を使用してください。"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
@@ -639,18 +630,6 @@ msgstr ""
 msgid "Review the address and any apartment or unit number before continuing."
 msgstr ""
 "継続する前に住所とすべてのアパートまたはユニット番号を確認してください。"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "SFTPパスワード"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "SFTP ポート"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "SFTP username"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -874,3 +853,56 @@ msgstr "ファイル"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "他のファイルがスキップされました"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "ZIP-Codes.com の確認済みフィンガープリントを入力するか、空欄のままにして known_hosts のサーバー鍵を使用します。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "郵便番号と市区町村のみ"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "ZIP+4 は利用できません。郵便番号と市区町村のみをダウンロードします。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "郵便番号、市区町村、州が一致しました。通りは未確認です。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "プロトコル"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP はユーザー名、パスワード、ファイルを暗号化せずに送信します。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "暗黙的 TLS"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "暗号化なし"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "ユーザー名"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "パスワード"

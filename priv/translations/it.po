@@ -181,10 +181,10 @@ msgstr "Controlla che un set di dati sia attivo e riprova."
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"Controllare il nome utente di SFTP, la password, le impronte digitali del "
+"Controllare il nome utente di SFTP/FTPS/FTP, la password, le impronte digitali del "
 "server SHA256 e i percorsi delle cartelle assolute. È necessaria una password "
 "per un nuovo account."
 
@@ -562,16 +562,6 @@ msgstr "Nessun tempo di aggiornamento registrato con successo."
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "Non pianificata — gli aggiornamenti automatici sono disabilitati."
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"Ottieni questa impronta digitale da ZIP-Codes.com o dall’amministratore del "
-"server attraverso un canale attendibile. Verifica il server di pubblicazione "
-"prima che le credenziali vengano inviate."
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "Oppure scegli una cartella completa del set di dati"
@@ -631,10 +621,10 @@ msgstr "Versioni"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"Richiedi l’accesso SFTP per la tua sottoscrizione ZIP+4 Standard da ZIP-"
+"Richiedi l’accesso SFTP/FTPS/FTP per la tua sottoscrizione Standard da ZIP-"
 "Codes.com. Usa le credenziali e i nomi delle cartelle dalla loro email di "
 "benvenuto."
 
@@ -653,18 +643,6 @@ msgid "Review the address and any apartment or unit number before continuing."
 msgstr ""
 "Rivedere l’indirizzo e qualsiasi numero di appartamento o unità prima di "
 "continuare."
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "Password di SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "Porta SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "Nome utente SFTP"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -894,3 +872,56 @@ msgstr "file/i"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "altri file saltati"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "Inserisci l’impronta verificata di ZIP-Codes.com o lascia vuoto per usare la chiave del server in known_hosts."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "Solo CAP e città"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "ZIP+4 non disponibile. Verranno scaricati solo CAP e città."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "CAP, città e stato corrispondono. Via non verificata."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "Protocollo"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP invia il nome utente, la password e i file senza cifratura."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "TLS implicito"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "Non cifrato"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "Nome utente"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "Password"

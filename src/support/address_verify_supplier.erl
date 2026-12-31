@@ -19,7 +19,8 @@
 
 -module(address_verify_supplier).
 -moduledoc("
-ZIP-Codes.com Standard release discovery and planning. Requires all 62 full
+ZIP-Codes.com Standard release discovery and planning. Accounts without
+ZIP+4 access use the ZIP/city database alone. ZIP+4 requires all 62 full
 state segments, or a consecutive dated delta chain against a nationwide base,
 plus a current full ZIP/city companion. Missing deltas trigger a complete
 rebuild. Remote modification months prevent stale full files being labelled as
@@ -27,10 +28,14 @@ current.
 ").
 -export([
     states/0,
+    state_file/1,
     plan/4,
     discover/2,
+    readable/2,
     connect/2,
+    test_sftp/2,
     download/3,
+    download/4,
     month/1,
     scheduled/1,
     next_update/3
@@ -76,10 +81,57 @@ month({Y, M, _}) -> iolist_to_binary(io_lib:format("~4..0B-~2..0B", [Y, M])).
 %% Listing records are data, never shell commands or local filesystem paths.
 -spec discover(pid(), map()) -> [map()].
 discover(Sftp, Config) ->
-    lists:usort(lists:append([list(Sftp, unicode:characters_to_binary(maps:get(K, Config)), 0) || K <- [range_dir, city_dir]])).
+    Cities = list(Sftp, unicode:characters_to_binary(maps:get(city_dir, Config)), 0),
+    RangeDir = unicode:characters_to_binary(maps:get(range_dir, Config)),
+    Files = lists:usort(Cities ++ range_files(Sftp, RangeDir)),
+    check_access(Sftp, Files).
+
+range_files(Sftp, RangeDir) ->
+    try list(Sftp, RangeDir, 0)
+    catch
+        throw:{listing, RangeDir, Reason} when
+            Reason =:= no_such_file; Reason =:= no_such_path; Reason =:= permission_denied ->
+            [];
+        %% Older SFTP versions can return a generic failure for a missing folder.
+        throw:{listing, RangeDir, Reason} when Reason =:= failure; Reason =:= not_a_directory ->
+            case ssh_sftp:read_file_info(Sftp, unicode:characters_to_list(RangeDir), 30000) of
+                {error, no_such_file} -> [];
+                {error, permission_denied} -> [];
+                _ -> throw({supplier, Reason})
+            end
+    end.
+
+check_access(Sftp, Files) ->
+    %% Some accounts can list the public filenames but cannot open ZIP+4.
+    case lists:partition(fun is_zip4/1, Files) of
+        {[], _} -> Files;
+        {[First | _], Other} ->
+            case readable(Sftp, First) of
+                true -> Files;
+                false -> Other
+            end
+    end.
+
+readable(Sftp, #{path := Path}) ->
+    case ssh_sftp:open(Sftp, unicode:characters_to_list(Path), [read, binary], 30000) of
+        {ok, Handle} ->
+            ok = ssh_sftp:close(Sftp, Handle),
+            true;
+        {error, permission_denied} -> false;
+        {error, Reason} -> throw({supplier, Reason})
+    end.
+
+is_zip4(#{name := Name}) ->
+    state_file(Name) =/= undefined orelse
+        re:run(Name, <<"^[0-9]{4}-[0-9]{2}-ZIP4-Update-Standard[.](zip|csv)$">>,
+            [caseless, {capture, none}]) =:= match.
+
 list(_, _, Depth) when Depth > 2 -> throw({supplier, directory_depth});
 list(Sftp, Dir, Depth) ->
-    {ok, Names0} = ssh_sftp:list_dir(Sftp, unicode:characters_to_list(Dir), 30000),
+    Names0 = case ssh_sftp:list_dir(Sftp, unicode:characters_to_list(Dir), 30000) of
+        {ok, Names1} -> Names1;
+        {error, Reason} -> throw({listing, Dir, Reason})
+    end,
     true = length(Names0) =< 1000,
     %% SFTP accepts and returns Unicode character lists; keep paths binary internally.
     Names = [unicode:characters_to_binary(Name) || Name <- Names0],
@@ -90,7 +142,8 @@ list(Sftp, Dir, Depth) ->
             {ok, #file_info{type = directory}} -> list(Sftp, Path, Depth+1);
             {ok, #file_info{type = regular, size = Size, mtime = Modified}} ->
                 [#{path => Path, name => Name, size => Size, mtime => Modified, month => modified_month(Modified)}];
-            _ -> []
+            {ok, _} -> [];
+            {error, Reason1} -> throw({listing, Path, Reason1})
         end
     end || Name <- Names, not z_string:starts_with(<<".">>, Name)]).
 modified_month({Date, _}) -> month(Date);
@@ -99,6 +152,13 @@ modified_month(Seconds) when is_integer(Seconds) ->
 
 -spec plan([map()], map() | undefined, binary(), check | full) -> map().
 plan(Files, Active, Target, Mode) ->
+    %% A partial or stale ZIP+4 publication must still fail validation.
+    case Files =/= [] andalso not lists:any(fun is_zip4/1, Files) of
+        true -> #{kind => zip_city, files => [current_city(Files, Target)], month => Target};
+        false -> range_plan(Files, Active, Target, Mode)
+    end.
+
+range_plan(Files, Active, Target, Mode) ->
     case delta_months(Active, Target, Mode) of
         current -> #{kind => current, files => [], month => Target};
         Months when is_list(Months) ->
@@ -119,6 +179,7 @@ full_plan(Files, City, Target, Reason) ->
         state_file(maps:get(name, F)) =:= State]) || State <- states()],
     #{kind => full, files => Ranges++[City], month => Target, reason => Reason}.
 
+delta_months(#{zip_city_only := true}, _, _) -> full;
 delta_months(#{data_month := Target, coverage := Coverage}, Target, check) ->
     case lists:sort(Coverage) =:= states() of
         true -> current;
@@ -146,6 +207,8 @@ find_delta(Files, Month) ->
         [] -> missing;
         _ -> choose(Matches)
     end.
+
+-spec state_file(binary()) -> binary() | undefined.
 state_file(Name) ->
     case re:run(Name, <<"^ZIP4-([A-Z]{2})(?:-STANDARD)?\\.(?:zip|csv)$">>, [caseless, {capture, [1], binary}]) of
         {match, [State]} -> z_string:to_upper(State);
@@ -166,6 +229,31 @@ choose(Files) ->
 
 -spec connect(map(), z:context()) -> {ok, pid(), pid()} | {error, term()}.
 connect(Config, Context) ->
+    connect(Config, Context, false).
+
+%% OTP asks about an unknown key before authentication. Report it to the
+%% requesting process and always refuse it until explicitly pinned.
+-spec test_sftp(map(), z:context()) -> ok | {untrusted, binary()} | {error, term()}.
+test_sftp(Config, Context) ->
+    Caller = self(),
+    Ref = make_ref(),
+    Reject = fun(_, Fingerprint) ->
+        Caller ! {Ref, z_convert:to_binary(Fingerprint)},
+        false
+    end,
+    case connect(Config, Context, {sha256, Reject}) of
+        {ok, Channel, Connection} ->
+            ssh_sftp:stop_channel(Channel),
+            ssh:close(Connection),
+            ok;
+        Error ->
+            receive
+                {Ref, Fingerprint} -> {untrusted, Fingerprint}
+            after 0 -> Error
+            end
+    end.
+
+connect(Config, Context, AcceptHosts) ->
     {ok, _} = application:ensure_all_started(ssh),
     UserDir = maps:get(user_dir, Config, filename:join(m_address_verify:directory(Context), "ssh")),
     ok = filelib:ensure_dir(filename:join(UserDir, ".keep")),
@@ -177,16 +265,37 @@ connect(Config, Context) ->
         <<>> -> [];
         P -> [{password, unicode:characters_to_list(P)}, {auth_methods, "password"}]
     end,
-    Options = [{user, unicode:characters_to_list(maps:get(user, Config))}, {silently_accept_hosts, false},
-        {user_interaction, false}, {user_dir, unicode:characters_to_list(UserDir)}, {connect_timeout, 30000}]++Trust++Auth,
+    %% ZIP-Codes.com advertises a legacy DSS host key only on port 22.
+    %% Keep normal SSH defaults everywhere else, including ECDSA on 222.
+    Port = maps:get(port, Config, 222),
+    Algorithms = case {Port, maps:get(source, Config, undefined)} of
+        {22, zip_codes} -> [{modify_algorithms, [{append, [{public_key, ['ssh-dss']}]}]}];
+        _ -> []
+    end,
+    %% Serv-U on port 222 accepts newer SFTP versions but its directory
+    %% listings time out with OTP. Version 3 supports all operations we use.
+    Version = case {maps:get(host, Config, <<"ftp.zip-codes.com">>), Port} of
+        {<<"ftp.zip-codes.com">>, 222} -> [{sftp_vsn, 3}];
+        _ -> []
+    end,
+    Options = [{user, unicode:characters_to_list(maps:get(user, Config))}, {silently_accept_hosts, AcceptHosts},
+        {save_accepted_host, false},
+        {user_interaction, false}, {user_dir, unicode:characters_to_list(UserDir)}, {connect_timeout, 30000}] ++ Trust ++ Auth ++ Algorithms ++ Version,
     ssh_sftp:start_channel(unicode:characters_to_list(maps:get(host, Config, <<"ftp.zip-codes.com">>)),
-        maps:get(port, Config, 222), Options).
+        Port, Options).
 
 -spec download(pid(), [map()], file:filename_all()) -> [file:filename_all()].
 download(Sftp, Files, Dir) ->
+    download(Sftp, Files, Dir, fun(_, _, _) -> ok end).
+
+-spec download(pid(), [map()], file:filename_all(),
+    fun((binary(), non_neg_integer(), pos_integer()) -> ok)) -> [file:filename_all()].
+download(Sftp, Files, Dir, Progress) ->
+    Total = length(Files),
     [begin
         Path = unicode:characters_to_list(maps:get(path, F)), Size = maps:get(size, F),
         true = Size > 0 andalso Size =< 4*1024*1024*1024,
+        Progress(maps:get(name, F), N - 1, Total),
         Dest = filename:join([Dir, integer_to_binary(N), maps:get(name, F)]),
         ok = filelib:ensure_dir(Dest),
         {ok, Handle} = ssh_sftp:open(Sftp, Path, [read, binary], 30000),
@@ -198,7 +307,7 @@ download(Sftp, Files, Dir) ->
         {ok, #file_info{size = Size, mtime = Modified}} = ssh_sftp:read_file_info(Sftp, Path, 30000),
         true = Modified =:= maps:get(mtime, F, Modified),
         Dest
-    end || {F, N} <- lists:zip(Files, lists:seq(1, length(Files)))].
+    end || {N, F} <- lists:enumerate(Files)].
 copy(S, H, F, N, Size) ->
     case ssh_sftp:read(S, H, 65536, 30000) of
         {ok, B} when N+byte_size(B) =< Size -> ok = file:write(F, B), copy(S, H, F, N+byte_size(B), Size);

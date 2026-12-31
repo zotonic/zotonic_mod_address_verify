@@ -62,7 +62,11 @@ Checks return `{ok, Result}`. Result maps contain `status` and `can_apply`, with
 `suggested`, `changes`, `warnings`, `candidates` and dataset information where
 applicable. Match statuses include `matched`, `suggested`, `ambiguous`,
 `not_found`, `incomplete` and `unsupported_country`. Only apply corrections when
-`can_apply` is true. This is range matching, not delivery-point certification.
+`can_apply` is true. A range match does not certify delivery.
+
+When the active dataset has only ZIP/city data, `match_level` is `zip_city`.
+A matching ZIP, state and city or mailing alias returns `zip_city_match`.
+The street and unit are unchecked and `can_apply` is always false.
 
 For the typo above, a single matching reference range could return the complete
 result below. The release metadata and ZIP+4 are illustrative; actual values
@@ -208,7 +212,10 @@ The status map includes `active`, `releases`, `can_manage`, `updates_enabled`,
 `next_update`.
 `last_success` records successful downloaded-data imports, not connection tests.
 `next_update` is the queued UTC datetime, `disabled`, or `undefined` when no job
-is queued. Configuration users also receive the detailed `fetch_status` text.
+is queued. Configuration users also receive the detailed `fetch_status` text
+and `fetch_state` (running, ready, ok or error). While a job runs,
+`fetch_progress` reports its phase, completed and total files and, when
+available, the current basename and state code.
 Dataset administration additionally requires `use.mod_admin_config` and a
 writable context. No model route exposes credentials or raw reference rows.
 
@@ -334,6 +341,13 @@ available(Context) ->
 -spec check(map(), z:context()) -> {ok, map()} | {error, atom()}.
 check(Input, Context) ->
     case address_verify_match:normalize(Input) of
+        {error, incomplete} ->
+            %% A ZIP/city release does not require a parseable street.
+            {ok, Location} = address_verify_match:normalize_location(Input),
+            case has_search_location(Location) of
+                true -> check_candidates(Location, Context);
+                false -> {ok, #{status => incomplete, can_apply => false}}
+            end;
         {error, Reason} ->
             {ok, #{status => Reason, can_apply => false}};
         {ok, Address} ->
@@ -357,6 +371,8 @@ check_candidates(Address, Context) ->
             case m_address_verify_store:candidates(Address, Context) of
                 {ok, Rows, Dataset} ->
                     {ok, address_verify_match:rank(Address, Rows, Dataset)};
+                {error, incomplete} ->
+                    {ok, #{status => incomplete, can_apply => false}};
                 {error, too_many_candidates} ->
                     {ok, #{status => ambiguous, can_apply => false}};
                 _ ->
@@ -377,12 +393,17 @@ status(Context) ->
             false -> maps:remove(error, R)
         end || R <- Releases],
         updates_enabled => Enabled, updates_health => updates_health(Enabled, Active, Context),
+        zip4_unavailable => z_convert:to_bool(m_config:get_value(mod_address_verify, zip4_unavailable, Context)),
         last_release => LastRelease,
         last_success => m_config:get_value(mod_address_verify, last_success, Context),
         next_update => scheduled_update(Enabled, Context),
         last_fetch => m_config:get_value(mod_address_verify, last_fetch, Context)},
     case CanManage of
-        true -> Status#{fetch_status => m_config:get_value(mod_address_verify, fetch_status, Context)};
+        true -> Status#{
+            fetch_status => m_config:get_value(mod_address_verify, fetch_status, Context),
+            fetch_progress => address_verify_progress:current(Context),
+            fetch_state => m_config:get_value(mod_address_verify, fetch_state, Context)
+        };
         false -> Status
     end.
 
@@ -415,7 +436,12 @@ updates_health(true, Active, Context) ->
                 false -> overdue
             end;
         _ ->
+            LastKind = m_config:get_value(mod_address_verify, last_kind, Context),
             case {LastRelease, Active} of
+                {L, #{zip_city_only := true}} when is_binary(L), L >= Expected,
+                    LastKind =:= <<"full">> -> awaiting_activation;
+                {L, #{zip_city_only := false}} when is_binary(L), L >= Expected,
+                    LastKind =:= <<"zip_city">> -> awaiting_activation;
                 {L, #{data_month := M}} when is_binary(L), L >= Expected, is_binary(M), M >= Expected -> up_to_date;
                 {L, _} when is_binary(L), L >= Expected -> awaiting_activation;
                 _ when Day < 5 -> pending;

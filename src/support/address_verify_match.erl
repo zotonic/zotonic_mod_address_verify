@@ -24,6 +24,7 @@ ranking heuristics, not probabilities. Never claims DPV confirmation.
 ").
 -export([
     normalize/1,
+    normalize_location/1,
     text/1,
     street/1,
     zip_candidates/1,
@@ -38,14 +39,29 @@ text(V) when is_binary(V), byte_size(V) =< 1024 ->
 text(_) -> <<>>.
 
 -spec normalize(map()) -> {ok, map()} | {error, atom()}.
-normalize(Input) when is_map(Input) ->
+normalize(Input) ->
+    case normalize_location(Input) of
+        {ok, A} -> parse(A);
+        Error -> Error
+    end.
+
+-spec normalize_location(map()) -> {ok, map()} | {error, atom()}.
+normalize_location(Input) when is_map(Input) ->
     Keys = [<<"street_1">>, <<"street_2">>, <<"city">>, <<"state">>, <<"postcode">>, <<"country">>],
     A = maps:from_list([{K, text(maps:get(K, Input, <<>>))} || K <- Keys]),
     case maps:get(<<"country">>, A) of
-        <<"US">> -> parse(A#{<<"country">> => <<"us">>});
+        <<"US">> -> {ok, parse_zip(A#{<<"country">> => <<"us">>})};
         _ -> {error, unsupported_country}
     end;
-normalize(_) -> {error, badarg}.
+normalize_location(_) -> {error, badarg}.
+
+parse_zip(A) ->
+    Zip = re:replace(maps:get(<<"postcode">>, A), <<"[ -]">>, <<>>, [global, {return, binary}]),
+    {Zip5, Plus4} = case re:run(Zip, <<"^([0-9]{5})([0-9]{4})?$">>, [{capture, [1, 2], binary}]) of
+        {match, [Z, P]} -> {Z, P};
+        nomatch -> {Zip, <<>>}
+    end,
+    A#{zip => Zip5, plus4 => Plus4}.
 
 parse(A) ->
     Line = maps:get(<<"street_1">>, A),
@@ -59,15 +75,10 @@ parse(A) ->
         _ -> Unit0
     end,
     Conflict = InlineUnit =/= <<>> andalso Unit0 =/= <<>> andalso unit(InlineUnit) =/= unit(Unit0),
-    Zip = re:replace(maps:get(<<"postcode">>, A), <<"[ -]">>, <<>>, [global, {return, binary}]),
-    {Zip5, Plus4} = case re:run(Zip, <<"^([0-9]{5})([0-9]{4})?$">>, [{capture, [1, 2], binary}]) of
-        {match, [Z, P]} -> {Z, P};
-        nomatch -> {Zip, <<>>}
-    end,
     case parse_primary(Main) of
         {Number, Road} when Road =/= <<>>, Number =/= <<>> ->
             {ok, A#{number => Number, street => street(Road), unit => unit(Unit),
-                unit_text => Unit, zip => Zip5, plus4 => Plus4, unit_conflict => Conflict}};
+                unit_text => Unit, unit_conflict => Conflict}};
         _ -> {error, incomplete}
     end.
 
@@ -169,6 +180,13 @@ integer(B) ->
     end.
 
 -spec rank(map(), [map()], map()) -> map().
+rank(_A, Rows, #{zip_city_only := true} = Dataset) ->
+    Status = case Rows of
+        [] -> not_found;
+        [_] -> zip_city_match
+    end,
+    #{provider => <<"zip_codes_com">>, match_level => <<"zip_city">>,
+        dataset => Dataset, status => Status, can_apply => false};
 rank(A, Rows, Dataset) ->
     Candidates0 = [candidate(A, R) || R <- Rows, compatible(A, R)],
     Candidates1 = [C || C <- Candidates0, maps:get(score, C) >= 65],

@@ -177,10 +177,10 @@ msgstr "Pastikan ada kumpulan data aktif, lalu coba lagi."
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"Periksa nama pengguna SFTP, kata sandi, sidik jari server SHA256, dan jalur "
+"Periksa nama pengguna SFTP/FTPS/FTP, kata sandi, sidik jari server SHA256, dan jalur "
 "folder absolut. Akun baru memerlukan kata sandi."
 
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
@@ -556,16 +556,6 @@ msgstr "Belum ada waktu pembaruan berhasil yang tercatat."
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "Tidak dijadwalkan — pembaruan otomatis dinonaktifkan."
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"Dapatkan sidik jari ini dari ZIP-Codes.com atau administrator server Anda "
-"melalui saluran tepercaya. Sidik jari memverifikasi server penerbit sebelum "
-"kredensial dikirim."
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "Atau pilih folder kumpulan data lengkap"
@@ -625,10 +615,10 @@ msgstr "Rilis"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"Minta akses SFTP untuk langganan ZIP+4 Standard Anda dari ZIP-Codes.com. "
+"Minta akses SFTP/FTPS/FTP untuk langganan Standard Anda dari ZIP-Codes.com. "
 "Gunakan kredensial dan nama folder dari email sambutan mereka."
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
@@ -644,18 +634,6 @@ msgstr ""
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
 msgid "Review the address and any apartment or unit number before continuing."
 msgstr "Tinjau alamat dan nomor apartemen atau unit sebelum melanjutkan."
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "Kata sandi SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "Porta SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "Nama pengguna SFTP"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -880,3 +858,56 @@ msgstr "berkas"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "berkas lain dilewati"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "Masukkan sidik jari terverifikasi dari ZIP-Codes.com atau kosongkan untuk menggunakan kunci server di known_hosts."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "Hanya kode pos dan kota"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "ZIP+4 tidak tersedia. Hanya kode pos dan kota yang diunduh."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "Kode pos, kota, dan negara bagian cocok. Jalan tidak diperiksa."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "Protokol"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP mengirim nama pengguna, kata sandi, dan berkas Anda tanpa enkripsi."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "TLS implisit"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "Tanpa enkripsi"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "Nama pengguna"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "Kata sandi"

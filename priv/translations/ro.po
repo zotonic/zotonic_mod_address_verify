@@ -180,10 +180,10 @@ msgstr "Verificați dacă setul de date este activ și încercați din nou."
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"Verifică numele de utilizator SFTP, parola, SHA256 - amprentă digitală și căi "
+"Verifică numele de utilizator SFTP/FTPS/FTP, parola, SHA256 - amprentă digitală și căi "
 "absolute pentru foldere. O parolă este necesară pentru un cont nou."
 
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
@@ -558,16 +558,6 @@ msgstr "Timpul de actualizare înregistrat cu succes încă."
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "Nu este programată — actualizările automate sunt dezactivate."
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"Obține această amprentă digitală de la ZIP-Codes.com sau administratorul "
-"serverului tău printr-un canal de încredere. Verifică publicarea serverului "
-"înainte ca acreditările să fie trimise."
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "Sau alege un dosar complet de date"
@@ -627,10 +617,10 @@ msgstr "Versiuni"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"Solicitați acces SFTP pentru abonamentul dvs. ZIP+4 Standard de la ZIP-"
+"Solicitați acces SFTP/FTPS/FTP pentru abonamentul dvs. Standard de la ZIP-"
 "Codes.com. Utilizați acreditările și numele dosarelor din e-mailul lor de bun "
 "venit."
 
@@ -650,18 +640,6 @@ msgid "Review the address and any apartment or unit number before continuing."
 msgstr ""
 "Revizuiește adresa și orice număr de apartament sau unitate înainte de a "
 "continua."
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "Parola SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "Portul SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "Nume utilizator SFTP"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -889,3 +867,56 @@ msgstr "fişier(e)"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "alte fişiere omise"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "Introduceți amprenta verificată de la ZIP-Codes.com sau lăsați câmpul gol pentru a folosi cheia serverului din known_hosts."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "Doar cod poștal și oraș"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "ZIP+4 nu este disponibil. Se descarcă doar coduri poștale și orașe."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "Codul poștal, orașul și statul corespund. Strada nu a fost verificată."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "Protocol"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP transmite numele de utilizator, parola și fișierele fără criptare."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "TLS implicit"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "Necriptat"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "Nume de utilizator"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "Parolă"

@@ -42,16 +42,22 @@ for fields, result shapes and access requirements.
 
 ## Automatic updates
 
-Save the provisioned SFTP account and verified SHA256 server fingerprint in the
-admin form. The default server is `ftp.zip-codes.com:222`, with `/ZIP4-STANDARD`
-and `/ZIP-STANDARD` folders. A site configuration `mod_address_verify.download`
-map overrides these UI settings; see the application README for examples.
+SFTP is the default. Implicit FTPS on port 990 uses TLS from the start.
+Legacy FTP on port 21 sends credentials and files
+unencrypted and must be explicitly selected. SFTP connection failures never
+trigger an automatic switch to FTP.
+
+Save the provisioned account in the admin form. For SFTP, supply a verified SHA256
+server fingerprint or provision the server key in `known_hosts`. The default
+server is `ftp.zip-codes.com:222`, with `/ZIP-4` and `/ZIP-STANDARD`
+folders. A site configuration `mod_address_verify.download` map overrides
+these UI settings. See the application README for examples.
 
 When enabled, a persistent task schedules downloads at 02:00 UTC on the fifth
 of each month, with daily retries at 02:00 UTC. The daily tick recreates a
-missing
-task; saving settings immediately creates or removes the scheduled task.
-The first national download needs all 62 state segments and the full
+missing task. Saving settings creates or removes the scheduled task.
+Accounts without ZIP+4 access download just the full ZIP/city database.
+The first ZIP+4 download needs all 62 state segments and the full
 ZIP/city companion. Later downloads use consecutive monthly deltas; missing
 deltas trigger a full download. Manual rebuilds always wait for activation.
 Subsequent scheduled releases can activate automatically after coverage and
@@ -127,6 +133,20 @@ event(#submit{message = {settings, []}}, Context) ->
         false -> Context;
         true -> save_settings(Context)
     end;
+event(#postback{message = {test_connection, []}}, Context) ->
+    test_connection(Context);
+event(#postback{message = {accept_fingerprint, Args}}, Context) ->
+    Port = proplists:get_value(port, Args),
+    Fingerprint = proplists:get_value(fingerprint, Args),
+    case m_address_verify_download:accept(Port, Fingerprint, Context) of
+        ok ->
+            Field = case Port of
+                990 -> "download-tls-fingerprint";
+                _ -> "download-fingerprint"
+            end,
+            test_connection(z_render:set_value(Field, Fingerprint, Context));
+        _ -> z_render:growl_error(?__("Could not save this fingerprint. Reload and test the connection again.", Context), Context)
+    end;
 event(#postback{message = {Action, Args}}, Context) ->
     Id = id(proplists:get_value(id, Args)),
     Result = case Action of
@@ -134,16 +154,38 @@ event(#postback{message = {Action, Args}}, Context) ->
         activate -> m_address_verify:activate(Id, Context);
         delete -> m_address_verify:delete(Id, Context);
         fetch -> m_address_verify:fetch_now(Context);
-        test_connection -> m_address_verify:download_action(test_connection, Context);
         rebuild -> m_address_verify:download_action(rebuild, Context);
         _ -> {error, badarg}
     end,
     case Result of
+        ok when Action =:= fetch; Action =:= rebuild ->
+            fetch_feedback(info, ?__("Download queued.", Context), Context);
         ok ->
             z_render:wire({reload, []}, Context);
         _ ->
             z_render:growl_error(?__("The operation could not be completed. Check the release status and your permissions.", Context), Context)
     end.
+
+test_connection(Context) ->
+    case m_address_verify_download:test(Context) of
+        ok ->
+            fetch_feedback(info, ?__("Connection test queued.", Context), Context);
+        {untrusted, Port, Fingerprint} ->
+            z_render:update("address-trust", #render{
+                template = "_address_verify_trust.tpl",
+                vars = [{port, Port}, {fingerprint, Fingerprint}]
+            }, Context);
+        {error, pin_changed} ->
+            fetch_feedback(error, ?__("The server key has changed. Verify it with ZIP-Codes.com before clearing the saved fingerprint.", Context), Context);
+        _ ->
+            fetch_feedback(error, ?__("Connection failed. Check the saved protocol, fingerprint and login details.", Context), Context)
+    end.
+
+fetch_feedback(Level, Message, Context) ->
+    z_render:update("address-fetch-status", #render{
+        template = "_address_verify_fetch_status.tpl",
+        vars = [{level, Level}, {message, Message}]
+    }, z_render:update("address-trust", <<>>, Context)).
 
 check_address(Context) ->
     Keys = [<<"street_1">>, <<"street_2">>, <<"city">>, <<"state">>, <<"postcode">>, <<"country">>],
@@ -169,7 +211,7 @@ save_settings(Context) ->
             ok = m_address_verify:schedule(Context),
             z_render:wire({reload, []}, Context);
         _ ->
-            z_render:growl_error(?__("Check the SFTP username, password, SHA256 server fingerprint and absolute folder paths. A password is required for a new account.", Context), Context)
+            z_render:growl_error(?__("Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute folder paths. A password is required for a new account.", Context), Context)
     end.
 
 id(Id) when is_integer(Id), Id > 0 ->

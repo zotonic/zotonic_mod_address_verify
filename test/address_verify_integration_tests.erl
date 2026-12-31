@@ -119,6 +119,9 @@ property_acl(_,_) -> undefined.
 
 page_access(C) ->
     ok = address_verify_test_support:ensure_site(C),
+    %% Signing the live postback can create the site key. Do that with a
+    %% real user before rendering the page with synthetic ACL identities.
+    _ = z_ids:sign_key(C),
     ok = z_notifier:observe(acl_is_allowed,{?MODULE,resource_acl},1,C),
     try
         View = z_context:set(address_api_fixture,allow,C#context{user_id=-1101,acl=undefined}),
@@ -132,6 +135,8 @@ page_access(C) ->
         ?assertNot(m_address_verify:manage_allowed(Denied)),
         {ok,{Status,[]}} = m_address_verify:m_get([<<"status">>],undefined,View),
         ?assertNot(maps:is_key(fetch_status,Status)),
+        ?assertNot(maps:is_key(fetch_state,Status)),
+        ?assertNot(maps:is_key(fetch_progress,Status)),
         ?assert(lists:all(fun(R) -> not maps:is_key(error,R) andalso not maps:is_key(files,R) end,maps:get(releases,Status))),
         ?assertEqual({error,eacces},m_address_verify_download:m_get([<<"settings">>],undefined,View)),
         ?assertEqual({error,eacces},m_address_verify:upload_batch(0,<<"Denied">>,undefined,[],View)),
@@ -145,7 +150,7 @@ page_access(C) ->
         lists:foreach(fun(Text) -> ?assertNotEqual(nomatch,binary:match(Bin,Text)) end,
             [<<"av-releases-title">>,<<"av-update-health-title">>]),
         lists:foreach(fun(Text) -> ?assertEqual(nomatch,binary:match(Bin,Text)) end,
-            [<<"id=\"address-upload\"">>,<<"id=\"address-settings\"">>,<<"id=\"address-test\"">>,
+            [<<"address-fetch-status">>,<<"id=\"address-upload\"">>,<<"id=\"address-settings\"">>,<<"id=\"address-test\"">>,
              <<"class=\"av-actions\"">>,<<"Model API examples">>]),
         _ = z_template:render_block(content,"admin_address_verify.tpl",[],Manage),
         ok

@@ -170,10 +170,10 @@ msgstr "確認有使用中的資料集後再試一次。"
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"請檢查 SFTP 使用者名稱、密碼、SHA256 伺服器指紋及資料夾絕對路徑。新帳戶需要密"
+"請檢查 SFTP/FTPS/FTP 使用者名稱、密碼、SHA256 伺服器指紋及資料夾絕對路徑。新帳戶需要密"
 "碼。"
 
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
@@ -524,15 +524,6 @@ msgstr "尚未記錄成功更新的時間。"
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "未排程 — 自動更新已停用。"
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"請透過可信任的管道向 ZIP-Codes.com 或伺服器管理員取得此指紋。它會在傳送憑證前"
-"驗證發布伺服器。"
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "或選擇完整資料集資料夾"
@@ -591,10 +582,10 @@ msgstr "發行版本"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"向 ZIP-Codes.com 申請 ZIP+4 Standard 訂閱的 SFTP 存取權。使用歡迎電子郵件中的"
+"向 ZIP-Codes.com 申請 Standard 訂閱的 SFTP/FTPS/FTP 存取權。使用歡迎電子郵件中的"
 "憑證及資料夾名稱。"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
@@ -609,18 +600,6 @@ msgstr ""
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
 msgid "Review the address and any apartment or unit number before continuing."
 msgstr "繼續之前，請檢查地址及公寓或單位號碼。"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "SFTP 密碼"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "SFTP 連接埠"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "SFTP 使用者名稱"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -834,3 +813,56 @@ msgstr "個檔案"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "個已略過的其他檔案"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "輸入 ZIP-Codes.com 已驗證的指紋，或留空以使用 known_hosts 中的伺服器金鑰。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "僅郵遞區號和城市"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "無法使用 ZIP+4。僅下載郵遞區號和城市資料。"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "郵遞區號、城市和州相符。未核對街道。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "通訊協定"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP 會以明文傳送使用者名稱、密碼和檔案。"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "隱式 TLS"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "未加密"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "使用者名稱"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "密碼"

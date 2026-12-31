@@ -9,7 +9,7 @@ export ZOTONIC="$PWD"
 export ADDRESS_VERIFY_CI=1
 
 # Do not inherit a developer's listener settings or conflict with a running node.
-# These tests use model calls and their own loopback SFTP server, not HTTP/MQTT.
+# These tests use model calls and loopback FTP and SFTP servers, not HTTP/MQTT.
 export ZOTONIC_CONFIG_DIR="$build_dir/config"
 export ZOTONIC_DATA_DIR="$build_dir/data"
 export ZOTONIC_LOG_DIR="$build_dir/log"
@@ -32,7 +32,7 @@ erlc +debug_info -I apps -I apps_user -o "$build_dir" \
     apps_user/zotonic_mod_address_verify/test/*.erl
 
 # The stock test discovery only scans apps/, so include this user module explicitly.
-erl -pa "$PWD"/_build/default/lib/*/ebin -pa "$build_dir" \
+erl -pa "$PWD"/_build/default/lib/*/ebin -pa "$PWD"/_build/default/checkouts/*/ebin -pa "$build_dir" \
     -sname zotonic001_testsandbox -sasl errlog_type error -s zotonic -noshell \
     -eval 'spawn(fun() -> receive after 600000 ->
         io:format(standard_error, "Address verification CI timed out~n", []), halt(1)

@@ -20,25 +20,36 @@
                 <span class="av-muted">{_ An active release is needed to check addresses. _}</span>
             {% endif %}
         </div>
-        <span class="av-badge {% if status.active %}av-badge-success{% endif %}">{% if status.active %}{_ Ready to check _}{% else %}{_ Setup needed _}{% endif %}</span>
+        <span class="av-badge {% if status.active and not status.active.zip_city_only %}av-badge-success{% endif %}">
+            {% if status.active.zip_city_only %}{_ ZIP/city only _}
+            {% elseif status.active %}{_ Ready to check _}
+            {% else %}{_ Setup needed _}{% endif %}
+        </span>
     </section>
+    {% if status.zip4_unavailable %}
+        <p class="av-note" role="status">{_ ZIP+4 unavailable. Downloads include ZIP/city data only. _}</p>
+    {% endif %}
 
     {% if status.can_manage %}
     <section class="widget av-checker" aria-labelledby="av-check-title">
         <div class="av-section-heading">
-            <div><h3 id="av-check-title">{_ Check an address _}</h3><p class="av-muted">{_ Enter a ZIP code, or a city and state. Spelling mistakes are checked automatically. _}</p></div>
+            <div><h3 id="av-check-title">{_ Check an address _}</h3>
+                {% if not status.active.zip_city_only %}<p class="av-muted">{_ Enter a ZIP code, or a city and state. Spelling mistakes are checked automatically. _}</p>{% endif %}
+            </div>
             <span class="av-badge">{_ Local check _}</span>
         </div>
         <div class="av-check-grid">
             {% wire id="address-test" type="submit" postback={check} delegate=`mod_address_verify` %}
             <form data-1p-ignore="true" id="address-test" method="post" action="postback" autocomplete="off">
                 <input data-1p-ignore="true" autocomplete="off" type="hidden" name="country" value="us">
+                {% if not status.active.zip_city_only %}
                 <div class="form-group"><label for="check-street">{_ Street and number _}</label><input data-1p-ignore="true" autocomplete="off" class="form-control" id="check-street" name="street_1" maxlength="200" placeholder="123 Main Street" required></div>
                 <div class="form-group"><label for="check-unit">{_ Apartment or unit _} <span class="av-muted">{_ (optional) _}</span></label><input data-1p-ignore="true" autocomplete="off" class="form-control" id="check-unit" name="street_2" maxlength="100" placeholder="Apt 4B"></div>
+                {% endif %}
                 <div class="av-locality-fields">
-                    <div class="form-group"><label for="check-city">{_ City _}</label><input data-1p-ignore="true" autocomplete="off" class="form-control" id="check-city" name="city" maxlength="100"></div>
-                    <div class="form-group"><label for="check-state">{_ State _}</label><input data-1p-ignore="true" autocomplete="off" class="form-control" id="check-state" name="state" maxlength="2" placeholder="NY" autocapitalize="characters"></div>
-                    <div class="form-group"><label for="check-zip">{_ ZIP code _}</label><input data-1p-ignore="true" autocomplete="off" class="form-control" id="check-zip" name="postcode" maxlength="10" placeholder="10001"></div>
+                    <div class="form-group"><label for="check-city">{_ City _}</label><input data-1p-ignore="true" autocomplete="off" class="form-control" id="check-city" {% if status.active.zip_city_only %}required{% endif %} name="city" maxlength="100"></div>
+                    <div class="form-group"><label for="check-state">{_ State _}</label><input data-1p-ignore="true" autocomplete="off" class="form-control" id="check-state" {% if status.active.zip_city_only %}required{% endif %} name="state" maxlength="2" placeholder="NY" autocapitalize="characters"></div>
+                    <div class="form-group"><label for="check-zip">{_ ZIP code _}</label><input data-1p-ignore="true" autocomplete="off" class="form-control" id="check-zip" {% if status.active.zip_city_only %}required{% endif %} name="postcode" maxlength="10" placeholder="10001"></div>
                 </div>
                 {% button type="submit" class="btn btn-primary" text=_"Check address" %}
                 <p class="av-note">{_ Addresses stay on this server. A range match does not confirm an individual USPS delivery point. _}</p>
@@ -117,27 +128,51 @@
         </section>
         <section class="widget av-panel" aria-labelledby="av-updates-title">
             <div class="av-section-heading"><h3 id="av-updates-title">{_ ZIP-Codes.com updates _}</h3><span class="av-badge {% if status.updates_enabled %}av-badge-success{% endif %}">{% if status.updates_enabled %}{_ Enabled _}{% else %}{_ Disabled _}{% endif %}</span></div>
+            {% if not status.zip4_unavailable %}
             <p class="av-muted">{_ Download the complete US dataset once, then apply monthly ZIP+4 changes automatically from the 5th. The full ZIP/city companion is refreshed every month. _}</p>
+            {% endif %}
             {% with m.address_verify_download.settings as connection %}
             {% wire id="address-settings" type="submit" postback={settings} delegate=`mod_address_verify` %}
             <form data-1p-ignore="true" id="address-settings" method="post" action="postback" autocomplete="off">
                 {% if connection.managed %}
                     <p class="av-note">{_ This connection is managed in the site’s server configuration. _}</p>
                 {% else %}
-                    <p>{_ Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. Use the credentials and folder names from their welcome email. _} <a href="https://www.zip-codes.com/account_home.asp" target="_blank" rel="noopener noreferrer">{_ Account dashboard _}</a></p>
-                    <p><strong>{_ Server: _}</strong> <code>ftp.zip-codes.com</code></p>
+                    <p>{_ Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. Use the credentials and folder names from their welcome email. _} <a href="https://www.zip-codes.com/account_home.asp" target="_blank" rel="noopener noreferrer">{_ Account dashboard _}</a></p>
                     <div class="av-two-fields">
-                        <div class="form-group"><label for="download-user">{_ SFTP username _}</label><input id="download-user" class="form-control" name="download_user" value="{{ connection.user|escape }}" maxlength="200" autocomplete="off" data-1p-ignore="true" required></div>
                         <div class="form-group">
-                            <label for="download-password">{_ SFTP password _}</label>
+                            <label for="download-protocol">{_ Protocol _}</label>
+                            <select class="form-control" id="download-protocol" name="download_port" autocomplete="off" data-1p-ignore="true" aria-describedby="download-ftp-warning">
+                                <option value="222" {% if connection.port == 222 %}selected{% endif %}>SFTP · 222 · ECDSA — {_ Recommended _}</option>
+                                <option value="990" {% if connection.port == 990 %}selected{% endif %}>FTPS · 990 · {_ Implicit TLS _}</option>
+                                <option value="22" {% if connection.port == 22 %}selected{% endif %}>SFTP · 22 · ssh-dss — {_ Legacy server _}</option>
+                                <option value="21" {% if connection.port == 21 %}selected{% endif %}>FTP · 21 · {_ Unencrypted _}</option>
+                            </select>
+                        </div>
+                        <div><strong>{_ Server: _}</strong> <code>ftp.zip-codes.com</code></div>
+                    </div>
+                    <p id="download-ftp-warning" class="alert alert-warning" role="status" {% if connection.protocol != `ftp` %}hidden{% endif %}>
+                        {_ FTP sends your username, password and files without encryption. _}
+                    </p>
+                    <div class="av-two-fields">
+                        <div class="form-group"><label for="download-user">{_ Username _}</label><input id="download-user" class="form-control" name="download_user" value="{{ connection.user|escape }}" maxlength="200" autocomplete="off" data-1p-ignore="true" required></div>
+                        <div class="form-group">
+                            <label for="download-password">{_ Password _}</label>
                             <input id="download-password" class="form-control" type="password" name="download_password" maxlength="1000" autocomplete="off" data-1p-ignore="true" aria-describedby="download-password-help" {% if not connection.has_password %}required{% endif %}>
                             <p id="download-password-help" class="av-note">{_ Leave blank to keep the current password. Enter it again if you change the username. _}{% if not connection.has_password %} {_ No password is saved yet. _}{% endif %}</p>
                         </div>
                     </div>
-                    <div class="form-group"><label for="download-fingerprint">{_ Server fingerprint (SHA256) _}</label><input id="download-fingerprint" class="form-control" name="download_fingerprint" value="{{ connection.fingerprint|escape }}" maxlength="100" placeholder="SHA256:…" autocomplete="off" data-1p-ignore="true" required><p class="av-note">{_ Obtain this fingerprint from ZIP-Codes.com or your server administrator through a trusted channel. It verifies the publishing server before credentials are sent. _}</p></div>
+                    <div class="form-group" id="download-key-field" {% if connection.protocol != `sftp` %}hidden{% endif %}>
+                        <label for="download-fingerprint">{_ Server fingerprint (SHA256) _} <span class="av-muted">{_ (optional) _}</span></label>
+                        <input id="download-fingerprint" class="form-control" name="download_fingerprint" value="{{ connection.fingerprint|escape }}" maxlength="100" placeholder="SHA256:…" autocomplete="off" data-1p-ignore="true" aria-describedby="download-fingerprint-help">
+                        <p id="download-fingerprint-help" class="av-note">{_ Enter the verified fingerprint from ZIP-Codes.com or leave blank to use the server key in known_hosts. _}</p>
+                    </div>
+                    <div class="form-group" id="download-tls-field" {% if connection.protocol != `ftps` %}hidden{% endif %}>
+                        <label for="download-tls-fingerprint">{_ FTPS certificate fingerprint (SHA256) _} <span class="av-muted">{_ (optional) _}</span></label>
+                        <input id="download-tls-fingerprint" class="form-control" name="download_tls_fingerprint" value="{{ connection.tls_fingerprint|escape }}" maxlength="100" placeholder="SHA256:…" autocomplete="off" data-1p-ignore="true" aria-describedby="download-tls-help">
+                        <p id="download-tls-help" class="av-note">{_ Leave blank for normal certificate verification. Save and test the connection to review a self-signed certificate. _}</p>
+                    </div>
                     <details class="av-download-help">
                         <summary>{_ Connection folders and port _}</summary>
-                        <div class="form-group"><label for="download-port">{_ SFTP port _}</label><select id="download-port" class="form-control" name="download_port" autocomplete="off" data-1p-ignore="true"><option value="222" {% if connection.port == 222 %}selected{% endif %}>222 — {_ Recommended _}</option><option value="22" {% if connection.port == 22 %}selected{% endif %}>22 — {_ Legacy server _}</option></select></div>
                         <div class="form-group"><label for="download-range-dir">{_ ZIP+4 folder _}</label><input id="download-range-dir" class="form-control" name="download_range_dir" value="{{ connection.range_dir|escape }}" maxlength="500" autocomplete="off" data-1p-ignore="true" required></div>
                         <div class="form-group"><label for="download-city-dir">{_ ZIP/city folder _}</label><input id="download-city-dir" class="form-control" name="download_city_dir" value="{{ connection.city_dir|escape }}" maxlength="500" autocomplete="off" data-1p-ignore="true" required></div>
                         <p class="av-note">{_ The defaults follow the supplier’s published layout. Change them if your welcome email assigns different folders. Files are discovered automatically, including up to two subfolder levels. _} <a href="https://www.zip-codes.com/learn-about/ftp-services-provided-by-zip-codes-com.asp" target="_blank" rel="noopener noreferrer">{_ Supplier connection guide _}</a></p>
@@ -146,27 +181,39 @@
                 <label class="av-checkbox"><input type="checkbox" name="updates_enabled" value="1" autocomplete="off" data-1p-ignore="true" {% if status.updates_enabled %}checked{% endif %}> {_ Enable monthly updates from the 5th _}</label>
                 {% button type="submit" class="btn btn-default" text=_"Save connection and schedule" %}
             </form>
+            {% if connection.configured and not connection.managed %}
+                <p class="av-note">{_ Test uses the saved settings. Save changes first, then test to review an unknown server fingerprint. _}</p>
+                <div id="address-trust" aria-live="polite"></div>
+            {% endif %}
             <div class="av-actions av-download-actions">
                 {% if connection.configured %}
                     {% if not connection.managed %}{% button class="btn btn-default" text=_"Test connection" postback={test_connection} delegate=`mod_address_verify` %}{% endif %}
                     {% button class="btn btn-primary" text=_"Download / update now" postback={fetch} delegate=`mod_address_verify` %}
-                    {% button class="btn btn-default" text=_"Rebuild full release" action={confirm text=_"Download all state files again? The new full release will wait for manual review and activation." postback={rebuild} delegate=`mod_address_verify`} %}
+                    {% if status.zip4_unavailable %}
+                        {% button class="btn btn-default" text=_"Rebuild full release" action={confirm text=_"Rebuild full release" postback={rebuild} delegate=`mod_address_verify`} %}
+                    {% else %}
+                        {% button class="btn btn-default" text=_"Rebuild full release" action={confirm text=_"Download all state files again? The new full release will wait for manual review and activation." postback={rebuild} delegate=`mod_address_verify`} %}
+                    {% endif %}
                 {% else %}
                     <p class="av-note">{_ Save the connection first. Then test it and download the initial release. _}</p>
                 {% endif %}
             </div>
             {% endwith %}
+            <div id="address-fetch-status" role="status" aria-live="polite" aria-atomic="true">
+                {% live target="address-fetch-status" template="_address_verify_fetch_status.tpl" topic="bridge/origin/model/address_verify/event/fetch" %}
+            </div>
             <details class="av-download-help">
                 <summary>{_ What happens automatically? _}</summary>
                 <ol>
+                    {% if not status.zip4_unavailable %}
                     <li>{_ First download: fetch all 62 state/territory datasets plus the full ZIP/city companion. Review coverage and compare counts with the emailed supplier manifest, then activate the release below. _}</li>
                     <li>{_ Later months: download every required monthly Standard delta in chronological order, plus the full ZIP/city companion. If a delta is no longer available, download a complete national release instead. _}</li>
+                    {% endif %}
                     <li>{_ Scheduled checks run at 02:00 UTC on the 5th and retry daily at 02:00 UTC until a release imports successfully. Manual downloads can run earlier. _}</li>
                     <li>{_ New data is imported separately. Later releases activate automatically only when coverage is unchanged and the range count is at least 90% of the active dataset; otherwise they wait for review. A full rebuild requested here always waits for manual activation. _}</li>
                 </ol>
                 <p class="av-note">{_ Full files must have current-month server modification dates. Missing, stale or ambiguous files stop the download. The supplier manifest is checked manually; it is not retrieved from email. Use Rebuild full release for a supplier republication after this month’s import. _}</p>
             </details>
-            {% if status.fetch_status %}<p class="av-fetch-status" role="status">{{ status.fetch_status|escape }}</p>{% endif %}
         </section>
     </div>
 
@@ -183,7 +230,7 @@
                     <tr {% if r.is_active %}class="av-active-row"{% endif %}>
                         <td><strong>{{ r.label|escape }}</strong><div class="av-note">#{{ r.id }} · {{ r.archive_count }} {_ file(s) _}{% if r.data_month %} · {{ r.data_month|escape }}{% elseif r.base_month %} · {_ Base: _} {{ r.base_month|escape }}{% endif %}{% if r.coverage %} · {{ r.coverage|join:", "|escape }}{% endif %}</div></td>
                         <td>{% include "_address_verify_release_status.tpl" release=r %}{% if r.error %}<p class="text-danger av-import-error">{{ r.error|escape }}</p>{% endif %}</td>
-                        <td class="av-number">{{ r.row_count }}</td><td class="av-number">{{ r.locality_count }}</td>
+                        <td class="av-number">{% if not r.row_count and r.locality_count and r.status == "ready" %}{_ ZIP/city only _}{% else %}{{ r.row_count }}{% endif %}</td><td class="av-number">{{ r.locality_count }}</td>
                         {% if status.can_manage %}<td><div class="av-actions">
                             {% if r.status == "draft" or r.status == "failed" %}{% button class="btn btn-default btn-sm" text=_"Import" postback={import id=r.id} delegate=`mod_address_verify` %}{% endif %}
                             {% if r.status == "ready" and not r.is_active %}{% button class="btn btn-primary btn-sm" text=_"Activate" postback={activate id=r.id} delegate=`mod_address_verify` %}{% endif %}
@@ -319,6 +366,17 @@ const available = response.payload.status === "ok"
     {% else %}<p class="alert alert-warning">{_ Address verification permission is required. _}</p>{% endif %}
 </div>
 {% javascript %}
+    const protocol = document.getElementById("download-protocol");
+    if (protocol) {
+        const syncProtocol = () => {
+            document.getElementById("download-ftp-warning").hidden = protocol.value !== "21";
+            document.getElementById("download-tls-field").hidden = protocol.value !== "990";
+            document.getElementById("download-key-field").hidden = !["222", "22"].includes(protocol.value);
+        };
+        protocol.addEventListener("change", syncProtocol);
+        syncProtocol();
+    }
+
     const releaseSelect = document.getElementById("address-release");
     const syncReleaseName = () => {
         const isNewRelease = releaseSelect.value === "0";

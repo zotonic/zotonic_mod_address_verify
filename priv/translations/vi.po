@@ -177,10 +177,10 @@ msgstr "Kiểm tra xem có bộ dữ liệu đang hoạt động hay không rồ
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"Kiểm tra tên người dùng SFTP, mật khẩu, dấu vân tay máy chủ SHA256 và đường "
+"Kiểm tra tên người dùng SFTP/FTPS/FTP, mật khẩu, dấu vân tay máy chủ SHA256 và đường "
 "dẫn thư mục tuyệt đối. Tài khoản mới cần có mật khẩu."
 
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
@@ -547,16 +547,6 @@ msgstr "Chưa ghi nhận thời gian cập nhật thành công."
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "Chưa lên lịch — cập nhật tự động đã bị tắt."
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"Nhận dấu vân tay này từ ZIP-Codes.com hoặc quản trị viên máy chủ qua kênh "
-"đáng tin cậy. Dấu vân tay xác minh máy chủ phát hành trước khi gửi thông tin "
-"đăng nhập."
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "Hoặc chọn thư mục chứa toàn bộ dữ liệu"
@@ -616,10 +606,10 @@ msgstr "Các bản phát hành"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"Yêu cầu quyền truy cập SFTP cho gói ZIP+4 Standard của bạn từ ZIP-Codes.com. "
+"Yêu cầu quyền truy cập SFTP/FTPS/FTP cho gói Standard của bạn từ ZIP-Codes.com. "
 "Dùng thông tin đăng nhập và tên thư mục trong email chào mừng."
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
@@ -635,18 +625,6 @@ msgstr ""
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
 msgid "Review the address and any apartment or unit number before continuing."
 msgstr "Xem lại địa chỉ và số căn hộ hoặc đơn vị trước khi tiếp tục."
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "Mật khẩu SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "Cổng SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "Tên người dùng SFTP"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -872,3 +850,56 @@ msgstr "tệp"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "tệp khác bị bỏ qua"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "Nhập dấu vân tay đã xác minh từ ZIP-Codes.com hoặc để trống để dùng khóa máy chủ trong known_hosts."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "Chỉ mã ZIP và thành phố"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "Không có ZIP+4. Chỉ tải xuống mã ZIP và thành phố."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "Mã ZIP, thành phố và tiểu bang khớp. Chưa kiểm tra đường."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "Giao thức"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP gửi tên người dùng, mật khẩu và tệp của bạn mà không mã hóa."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "TLS ngầm định"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "Không mã hóa"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "Tên người dùng"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "Mật khẩu"

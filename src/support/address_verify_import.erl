@@ -25,6 +25,7 @@ retained uploads; the active release is untouched.
 ").
 -export([
     run/2,
+    run/3,
     fold_csv/3,
     row/2,
     digest/1,
@@ -36,24 +37,29 @@ retained uploads; the active release is untouched.
 
 -spec run(integer(), z:context()) -> ok.
 run(Id, Context) ->
+    run(Id, ranges, Context).
+
+-spec run(integer(), ranges | zip_city, z:context()) -> ok.
+run(Id, Kind, Context) ->
     %% The persistent task is unique per release. This also serializes downloads
     %% and manual imports on every node serving the same site.
     Lock = {{?MODULE, z_context:site(Context)}, self()},
     global:trans(Lock, fun() ->
-        address_verify_job:run(fun() -> run_locked(Id, Context) end, Context)
+        address_verify_job:run(fun() -> run_locked(Id, Kind, Context) end, Context)
     end),
     ok.
 
-run_locked(Id, Context) ->
+run_locked(Id, Kind, Context) ->
     case m_address_verify_store:get(Id, Context) of
         #{is_active := false, status := Status, files := Files, base_month := BaseMonth}
             when Status =:= <<"queued">>; Status =:= <<"importing">> ->
             Dir = filename:join(m_address_verify:directory(Context), integer_to_list(Id) ++ "-extract"),
             try
+                address_verify_progress:phase(preparing, 0, 0, Context),
                 ok = m_address_verify_store:prepare(Id, Context),
                 _ = file:del_dir_r(Dir),
                 ok = filelib:ensure_dir(filename:join(Dir, ".keep")),
-                import_sources(Id, csv_sources(Files, Dir), BaseMonth, Context)
+                import_sources(Kind, Id, csv_sources(Files, Dir), BaseMonth, Context)
             catch
                 Class:Reason ->
                     %% Do not log row contents, URLs or credentials.
@@ -67,6 +73,7 @@ run_locked(Id, Context) ->
                         reason => Code
                     })
             after
+                address_verify_progress:clear(Context),
                 _ = file:del_dir_r(Dir)
             end;
         _ ->
@@ -80,31 +87,51 @@ csv_sources(Files, Dir) ->
         || {File, N} <- NumberedFiles
     ]).
 
-import_sources(Id, Csvs, BaseMonth, Context) ->
+import_sources(zip_city, Id, Csvs, Month, Context) ->
+    true = Csvs =/= [],
+    Total = length(Csvs),
+    import_files(Csvs, 0, Total, fun(File) -> import_csv(File, Id, zip_city, Context) end, Context),
+    address_verify_progress:phase(finalizing, Total, Total, Context),
+    ok = m_address_verify_store:update(Id, #{data_month => Month}, Context),
+    ok = m_address_verify_store:finish_localities(Id, Context);
+import_sources(ranges, Id, Csvs, BaseMonth, Context) ->
     true = Csvs =/= [],
     {Localities, Ranges} = lists:partition(fun is_locality/1, Csvs),
     {Full, Updates, FinalMonth} = plan(Ranges, BaseMonth),
-    import_base(Id, Full, Updates, Context),
-    import_localities(Id, Localities, Context),
+    Total = length(Csvs),
+    Import = fun(File) -> import_csv(File, Id, Context) end,
+    case {Full, Updates} of
+        {[], [{Month, _} | _]} ->
+            address_verify_progress:phase(cloning, 0, Total, Context),
+            m_address_verify_store:clone_active(Id, previous_month(Month), Context);
+        _ ->
+            import_files(Full, 0, Total, Import, Context)
+    end,
+    case Localities of
+        [] -> ok;
+        _ ->
+            ok = m_address_verify_store:clear_localities(Id, Context),
+            import_files(Localities, length(Full), Total, Import, Context)
+    end,
+    Done = Total - length(Updates),
+    address_verify_progress:phase(indexing, Done, Total, Context),
     ok = m_address_verify_store:index_keys(Id, Context),
-    lists:foreach(fun({_, File}) -> import_update(File, Id, Context) end, Updates),
+    import_files([File || {_, File} <- Updates], Done, Total,
+        fun(File) -> import_update(File, Id, Context) end, Context),
+    address_verify_progress:phase(finalizing, Total, Total, Context),
     ok = m_address_verify_store:update(Id, #{data_month => FinalMonth}, Context),
     ok = m_address_verify_store:finish(Id, Context),
     ok.
 
-import_base(Id, [], [{Month, _} | _], Context) ->
-    m_address_verify_store:clone_active(Id, previous_month(Month), Context);
-import_base(Id, Full, _Updates, Context) ->
-    lists:foreach(fun(File) -> import_csv(File, Id, Context) end, Full).
-
-import_localities(_Id, [], _Context) ->
-    ok;
-import_localities(Id, Files, Context) ->
-    ok = m_address_verify_store:clear_localities(Id, Context),
-    lists:foreach(fun(File) -> import_csv(File, Id, Context) end, Files).
+%% Count CSV members in the actual import order, including nested archives.
+import_files(Files, Offset, Total, Import, Context) ->
+    lists:foreach(fun({Done, File}) ->
+        address_verify_progress:file(import, address_verify_zip:name(File), Done, Total, Context),
+        Import(File)
+    end, lists:enumerate(Offset, Files)).
 
 failure(_, {badmatch, {error, missing_localities}}) -> <<"Missing ZIP/city records: upload the matching companion database and start a new release.">>;
-failure(_, {badmatch, {error, empty_dataset}}) -> <<"The archive contains no address ranges.">>;
+failure(_, {badmatch, {error, empty_dataset}}) -> <<"The archive contains no usable records.">>;
 failure(_, {badmatch, {error, base_month_mismatch}}) -> <<"Updates need an active dataset from the preceding month. Import a dated full release first.">>;
 failure(_, {import, full_locality_database_required}) -> <<"Upload the matching full ZIP/city database; locality transaction files are not supported.">>;
 failure(_, {import, base_month_required}) -> <<"Enter the full dataset base month (YYYY-MM) before combining it with updates.">>;
@@ -175,10 +202,15 @@ is_locality(File) ->
         undefined -> throw({import, empty_csv})
     catch throw:{csv_header, H} ->
         IsLocality = not lists:member(<<"StName">>, H) andalso lists:member(<<"CityStateKey">>, H),
-        case IsLocality andalso re:run(unicode:characters_to_binary(filename:basename(address_verify_zip:name(File))), "update", [caseless, {capture, none}]) =:= match of
-            true -> throw({import, full_locality_database_required});
-            false -> IsLocality
-        end
+        IsLocality andalso reject_locality_update(File),
+        IsLocality
+    end.
+
+reject_locality_update(File) ->
+    Name = filename:basename(address_verify_zip:name(File)),
+    case re:run(unicode:characters_to_binary(Name), "update", [caseless, {capture, none}]) of
+        match -> throw({import, full_locality_database_required});
+        nomatch -> ok
     end.
 
 import_update(File, Id, Context) ->
@@ -210,12 +242,18 @@ flush_update(_, _, [], _) -> ok;
 flush_update(Action, Id, Rows, Context) -> m_address_verify_store:delta(Action, Id, lists:reverse(Rows), Context).
 
 import_csv(File, Id, Context) ->
+    import_csv(File, Id, ranges, Context).
+
+import_csv(File, Id, Mode, Context) ->
     {Kind, _, Batch, _} = fold_csv(File, fun
         (Header, {undefined, _, _, _}) ->
             H = [header(K) || K <- Header],
-            Kind = case {lists:member(<<"StName">>, H), lists:member(<<"CityStateKey">>, H)} of
-                {true, _} -> range;
-                {false, true} -> locality;
+            Kind = case {Mode, lists:member(<<"StName">>, H), lists:member(<<"CityStateKey">>, H)} of
+                {zip_city, false, _} ->
+                    reject_locality_update(File),
+                    locality;
+                {ranges, true, _} -> range;
+                {ranges, false, true} -> locality;
                 _ -> throw({import, unknown_csv_header})
             end,
             {Kind, H, [], 0};
@@ -224,7 +262,11 @@ import_csv(File, Id, Context) ->
                 true -> ok;
                 false -> throw({import, invalid_column_count})
             end,
-            R = row(K, maps:from_list(lists:zip(H, Values))),
+            Fields = maps:from_list(lists:zip(H, Values)),
+            R = case Mode of
+                zip_city -> locality(Fields, value(<<"CityStateKey">>, Fields));
+                ranges -> row(K, Fields)
+            end,
             case N of
                 999 -> ok = m_address_verify_store:insert(K, Id, [R | Rows], Context), {K, H, [], 0};
                 _ -> {K, H, [R | Rows], N+1}
@@ -243,20 +285,7 @@ header(H) -> z_string:trim(H).
 
 -spec row(range | locality, map()) -> map().
 row(locality, M) ->
-    case value(<<"Action">>, M) of
-        <<>> -> ok;
-        <<"A">> -> ok;
-        _ -> throw({import, full_locality_database_required})
-    end,
-    Zip = required(<<"ZipCode">>, M), State = required(<<"State">>, M),
-    validate_zip(Zip),
-    City = required(<<"City">>, M),
-    Alias = case value(<<"CityAliasName">>, M) of
-        <<>> -> City;
-        V -> V
-    end,
-    #{zip => Zip, state => State, city => City, alias => Alias,
-      city_key => required(<<"CityStateKey">>, M), acceptable => value(<<"MailingName">>, M) =/= <<"N">>};
+    locality(M, required(<<"CityStateKey">>, M));
 row(range, M) ->
     Zip = required(<<"ZipCode">>, M), validate_zip(Zip),
     case value(<<"Action">>, M) of
@@ -272,6 +301,23 @@ row(range, M) ->
         unit_parity => value(<<"AddressSecOddEven">>, M), plus4_low => value(<<"Plus4Low">>, M), plus4_high => value(<<"Plus4High">>, M),
         record_type => required(<<"RecordType">>, M), city_key => required(<<"PreferredLastLineKey">>, M),
         urbanization => value(<<"UrbanizationKey">>, M)}.
+
+%% Standalone ZIP/city files do not need a join key for street ranges.
+locality(M, CityKey) ->
+    case value(<<"Action">>, M) of
+        <<>> -> ok;
+        <<"A">> -> ok;
+        _ -> throw({import, full_locality_database_required})
+    end,
+    Zip = required(<<"ZipCode">>, M), State = required(<<"State">>, M),
+    validate_zip(Zip),
+    City = required(<<"City">>, M),
+    Alias = case value(<<"CityAliasName">>, M) of
+        <<>> -> City;
+        V -> V
+    end,
+    #{zip => Zip, state => State, city => City, alias => Alias,
+      city_key => CityKey, acceptable => value(<<"MailingName">>, M) =/= <<"N">>}.
 
 value(K, M) -> address_verify_match:text(maps:get(K, M, <<>>)).
 required(K, M) ->

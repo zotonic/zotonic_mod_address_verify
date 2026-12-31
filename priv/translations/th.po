@@ -170,10 +170,10 @@ msgstr "ตรวจสอบว่ามีชุดข้อมูลที่
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"ตรวจสอบชื่อผู้ใช้ SFTP รหัสผ่าน ลายนิ้วมือเซิร์ฟเวอร์ SHA256 และเส้นทางโฟลเดอร์แบบสัมบูรณ์ "
+"ตรวจสอบชื่อผู้ใช้ SFTP/FTPS/FTP รหัสผ่าน ลายนิ้วมือเซิร์ฟเวอร์ SHA256 และเส้นทางโฟลเดอร์แบบสัมบูรณ์ "
 "บัญชีใหม่ต้องใช้รหัสผ่าน"
 
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
@@ -526,15 +526,6 @@ msgstr "ยังไม่มีบันทึกเวลาการอัป
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "ไม่ได้กำหนดเวลา — ปิดใช้งานการอัปเดตอัตโนมัติแล้ว"
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"ขอลายนิ้วมือนี้จาก ZIP-Codes.com หรือผู้ดูแลเซิร์ฟเวอร์ผ่านช่องทางที่เชื่อถือได้ "
-"ใช้ตรวจสอบเซิร์ฟเวอร์เผยแพร่ก่อนส่งข้อมูลรับรอง"
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "หรือเลือกโฟลเดอร์ชุดข้อมูลเต็ม"
@@ -592,10 +583,10 @@ msgstr "รุ่นต่าง ๆ"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"ขอสิทธิ์เข้าถึง SFTP สำหรับการสมัคร ZIP+4 Standard จาก ZIP-Codes.com "
+"ขอสิทธิ์เข้าถึง SFTP/FTPS/FTP สำหรับการสมัคร Standard จาก ZIP-Codes.com "
 "ใช้ข้อมูลรับรองและชื่อโฟลเดอร์ในอีเมลต้อนรับ"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
@@ -610,18 +601,6 @@ msgstr ""
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
 msgid "Review the address and any apartment or unit number before continuing."
 msgstr "ตรวจสอบที่อยู่และหมายเลขอพาร์ตเมนต์หรือห้องก่อนดำเนินการต่อ"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "รหัสผ่าน SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "พอร์ต SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "ชื่อผู้ใช้ SFTP"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -836,3 +815,56 @@ msgstr "ไฟล์"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "ไฟล์อื่นที่ข้าม"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "ป้อนลายนิ้วมือที่ยืนยันแล้วจาก ZIP-Codes.com หรือเว้นว่างเพื่อใช้คีย์เซิร์ฟเวอร์ใน known_hosts"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "เฉพาะรหัสไปรษณีย์และเมือง"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "ไม่สามารถใช้ ZIP+4 ได้ จะดาวน์โหลดเฉพาะรหัสไปรษณีย์และเมือง"
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "รหัสไปรษณีย์ เมือง และรัฐตรงกัน ยังไม่ได้ตรวจสอบถนน"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "โปรโตคอล"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP ส่งชื่อผู้ใช้ รหัสผ่าน และไฟล์ของคุณโดยไม่เข้ารหัส"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "TLS โดยนัย"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "ไม่เข้ารหัส"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "ชื่อผู้ใช้"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "รหัสผ่าน"

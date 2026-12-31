@@ -41,7 +41,37 @@ integration() ->
     ok = address_verify_supplier_tests:sftp(C),
     ok = address_verify_supplier_tests:schedule_queue(C),
     ok = address_verify_integration_tests:resources(C),
-    ok = address_verify_integration_tests:page_access(C).
+    ok = address_verify_integration_tests:page_access(C),
+    protocol_settings(C).
+
+protocol_settings(C) ->
+    Form = #{<<"download_user">> => <<"test">>, <<"download_password">> => <<"fixture">>,
+        <<"download_range_dir">> => <<"/ranges">>, <<"download_city_dir">> => <<"/cities">>},
+    ok = m_address_verify_download:save(Form, C),
+    Ftp = Form#{<<"download_port">> => <<"21">>, <<"download_password">> => <<>>},
+    ok = m_address_verify_download:save(Ftp, C),
+    ?assertMatch(#{protocol := ftp, port := 21, password := <<"fixture">>},
+        m_address_verify_download:config(C)),
+    ?assertNot(maps:is_key(password, m_address_verify_download:public(C))),
+    ?assertEqual({error, password_required},
+        m_address_verify_download:save(Ftp#{<<"download_user">> => <<"other">>}, C)),
+    ok = m_address_verify_download:save(Ftp#{<<"download_port">> => <<"990">>}, C),
+    ?assertMatch(#{protocol := ftps, port := 990, password := <<"fixture">>},
+        m_address_verify_download:config(C)),
+    Pin = <<"SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA">>,
+    ?assertEqual({error, stale_confirmation}, m_address_verify_download:accept(222, Pin, C)),
+    ?assertEqual({error, eacces}, m_address_verify_download:accept(990, Pin, z_acl:anondo(C))),
+    ok = m_address_verify_download:accept(990, Pin, C),
+    ?assertEqual({error, stale_confirmation}, m_address_verify_download:accept(990, Pin, C)),
+    ?assertMatch(#{tls_fingerprint := Pin, fingerprint := <<>>}, m_address_verify_download:public(C)),
+    lists:foreach(fun(Port) ->
+        {Html, _} = z_render:output(z_template:render("_address_verify_trust.tpl",
+            [{port, Port}, {fingerprint, Pin}], C), C),
+        ?assertNotEqual(nomatch, binary:match(iolist_to_binary(Html), Pin))
+    end, [222, 990]),
+    ok = m_address_verify_download:save(Ftp#{<<"download_port">> => <<"222">>}, C),
+    ?assertMatch(#{protocol := sftp, port := 222, password := <<"fixture">>},
+        m_address_verify_download:config(C)).
 
 wait_template(_,0) -> error(template_index_timeout);
 wait_template(C,N) ->

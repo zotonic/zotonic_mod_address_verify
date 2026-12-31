@@ -1,14 +1,16 @@
 {% if m.acl.is_allowed.use.mod_address_verify %}
 <div class="av-result-content">
     <span class="av-eyebrow">{_ Check result _}</span>
-    <h4>{% if result.status == `matched` %}{_ Address matches _}
+    <h4>{% if result.status == `zip_city_match` %}{_ ZIP code, city and state match. Street not checked. _}
+        {% elseif result.status == `matched` %}{_ Address matches _}
         {% elseif result.status == `suggested` %}{_ Suggested correction _}
         {% elseif result.status == `ambiguous` %}{_ More than one possibility _}
         {% elseif result.status == `incomplete` %}{_ Details need review _}
         {% elseif result.status == `not_found` %}{_ No matching address _}
         {% elseif result.status == `unsupported_country` %}{_ US addresses only _}
         {% else %}{_ Check unavailable _}{% endif %}</h4>
-    {% if result.can_apply %}<span class="av-badge av-badge-success">{_ ZIP+4 range match _}</span>
+    {% if result.match_level == "zip_city" %}<span class="av-badge">{_ ZIP/city only _}</span>
+    {% elseif result.can_apply %}<span class="av-badge av-badge-success">{_ ZIP+4 range match _}</span>
     {% else %}<p class="av-muted">{% if result.status == `unavailable` %}{_ Check that a dataset is active and try again. _}{% else %}{_ Review the address and any apartment or unit number before continuing. _}{% endif %}</p>{% endif %}
     {% if result.suggested %}
         <address class="av-suggested-address"><strong>{{ result.suggested.street_1|escape }}</strong>{% if result.suggested.street_2 %}<br>{{ result.suggested.street_2|escape }}{% endif %}<br>{{ result.suggested.city|escape }}, {{ result.suggested.state|escape }} {{ result.suggested.postcode|escape }}</address>

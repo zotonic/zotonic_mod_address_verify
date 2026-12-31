@@ -176,10 +176,10 @@ msgstr "Zkontrolujte, zda je datový soubor aktivní a zkuste to znovu."
 
 #: zotonic_mod_address_verify/src/mod_address_verify.erl:172
 msgid ""
-"Check the SFTP username, password, SHA256 server fingerprint and absolute "
+"Check the SFTP/FTPS/FTP username, password, SHA256 server fingerprint and absolute "
 "folder paths. A password is required for a new account."
 msgstr ""
-"Zkontrolujte uživatelské jméno SFTP, heslo, identifikátor SHA256 server a "
+"Zkontrolujte uživatelské jméno SFTP/FTPS/FTP, heslo, identifikátor SHA256 server a "
 "absolutní cesty ke složkám. Pro nový účet je vyžadováno heslo."
 
 #: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:10
@@ -550,16 +550,6 @@ msgstr "Zatím nebyla zaznamenána žádná úspěšná aktualizace."
 msgid "Not scheduled — automatic updates are disabled."
 msgstr "Není naplánováno — automatické aktualizace jsou zakázány."
 
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:137
-msgid ""
-"Obtain this fingerprint from ZIP-Codes.com or your server administrator "
-"through a trusted channel. It verifies the publishing server before "
-"credentials are sent."
-msgstr ""
-"Získejte tento otisk od ZIP-Codes.com nebo správce serveru prostřednictvím "
-"důvěryhodného kanálu. Ověřuje publikační server před odesláním přihlašovacích "
-"údajů."
-
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:92
 msgid "Or choose a complete dataset folder"
 msgstr "Nebo vyberte kompletní složku datového souboru"
@@ -619,10 +609,10 @@ msgstr "Vydání"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:127
 msgid ""
-"Request SFTP access for your ZIP+4 Standard subscription from ZIP-Codes.com. "
+"Request SFTP/FTPS/FTP access for your Standard subscription from ZIP-Codes.com. "
 "Use the credentials and folder names from their welcome email."
 msgstr ""
-"Požádejte SFTP o přístup k Vašemu ZIP+4 Standard subscription from ZIP-"
+"Požádejte SFTP/FTPS/FTP o přístup k Vašemu Standard subscription from ZIP-"
 "Codes.com. Použijte přihlašovací údaje a názvy složek z uvítacího e-mailu."
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:314
@@ -640,18 +630,6 @@ msgid "Review the address and any apartment or unit number before continuing."
 msgstr ""
 "Před pokračováním si zkontrolujte adresu a jakékoli číslo apartmánu nebo "
 "jednotky."
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:132
-msgid "SFTP password"
-msgstr "SFTP heslo"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:140
-msgid "SFTP port"
-msgstr "Port SFTP"
-
-#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:130
-msgid "SFTP username"
-msgstr "SFTP uživatelské jméno"
 
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:147
 msgid "Save connection and schedule"
@@ -877,3 +855,56 @@ msgstr "soubor(y)"
 #: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:98
 msgid "other file(s) skipped"
 msgstr "ostatní soubory přeskočeny"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:153
+msgid ""
+"Enter the verified fingerprint from ZIP-Codes.com or leave blank to use "
+"the server key in known_hosts."
+msgstr "Zadejte ověřený otisk ze ZIP-Codes.com nebo ponechte pole prázdné pro použití klíče serveru z known_hosts."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:12
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:24
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:209
+msgid ""
+"ZIP/city only"
+msgstr "Pouze PSČ a město"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:30
+msgid ""
+"ZIP+4 unavailable. Downloads include ZIP/city data only."
+msgstr "ZIP+4 není k dispozici. Stahují se pouze PSČ a města."
+
+#: zotonic_mod_address_verify/priv/templates/_address_verify_result.tpl:4
+msgid ""
+"ZIP code, city and state match. Street not checked."
+msgstr "PSČ, město a stát souhlasí. Ulice nebyla ověřena."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:143
+msgid ""
+"Protocol"
+msgstr "Protokol"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:152
+msgid ""
+"FTP sends your username, password and files without encryption."
+msgstr "FTP odesílá uživatelské jméno, heslo a soubory bez šifrování."
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:146
+msgid ""
+"Implicit TLS"
+msgstr "Implicitní TLS"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:148
+msgid ""
+"Unencrypted"
+msgstr "Nešifrované"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:157
+msgid ""
+"Username"
+msgstr "Uživatelské jméno"
+
+#: zotonic_mod_address_verify/priv/templates/admin_address_verify.tpl:159
+msgid ""
+"Password"
+msgstr "Heslo"

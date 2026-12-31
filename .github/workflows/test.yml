@@ -49,6 +49,15 @@ jobs:
           path: zotonic-master/apps_user/zotonic_mod_address_verify
           persist-credentials: false
 
+      # Directory metadata and absolute-path streaming are newer than ftpfilez 2.4.1.
+      - name: Check out ftpfilez
+        uses: actions/checkout@v7
+        with:
+          repository: mworrell/ftpfilez
+          ref: 50f4c10f9dd2e41e413177ea7f987e5b1b43c631 # mworrell/ftpfilez PR 15
+          path: zotonic-master/_checkouts/ftpfilez
+          persist-credentials: false
+
       - name: Install build dependencies and add user Zotonic
         run: |
           apt-get update

@@ -25,12 +25,26 @@ Supplier planning tests and explicit local SFTP integration fixtures.
 -include_lib("eunit/include/eunit.hrl").
 -include_lib("zotonic_core/include/zotonic.hrl").
 
+transfer_speed_test() ->
+    Total = 10000000,
+    {Initial, History} = address_verify_transfer:sample(1000000, Total, 0, []),
+    ?assertMatch(#{mb := <<"1.0">>, total_mb := <<"10.0">>}, Initial),
+    ?assertNot(maps:is_key(eta, Initial)),
+    {Active, History1} = address_verify_transfer:sample(1500000, Total, 2000, History),
+    ?assertMatch(#{mb_per_second := <<"0.25">>, eta := <<"0:00:34">>}, Active),
+    {Paused, _} = address_verify_transfer:sample(1500000, Total, 32000, History1),
+    ?assertMatch(#{mb_per_second := <<"0.00">>, eta := undefined}, Paused),
+    {Finished, _} = address_verify_transfer:sample(Total, Total, 4000, History1),
+    ?assertMatch(#{eta := <<"0:00:00">>}, Finished).
+
 full_discovery_test() ->
     ?assertEqual(62,length(address_verify_supplier:states())),
     ?assertEqual(lists:sort(address_verify_supplier:states()),address_verify_supplier:states()),
     ?assertMatch(#{kind := full,files := [_,_|_]},plan(full(),undefined)),
     ?assertEqual(63,length(maps:get(files,plan(full(),undefined)))),
     ?assertThrow({supplier,incomplete_release},plan(tl(full()),undefined)),
+    ?assertMatch(#{kind := zip_city, files := [_]}, plan([city()], undefined)),
+    ?assertThrow({supplier,incomplete_release}, plan([],undefined)),
     [First|_] = full(),
     ?assertThrow({supplier,ambiguous_release},plan([First#{path => "/duplicate/file.zip"}|full()],undefined)),
     ?assertThrow({supplier,incomplete_release},plan([F#{month => <<"2026-10">>} || F <- full()],undefined)).
@@ -65,10 +79,22 @@ settings_test() ->
         <<"download_port">> => <<"222">>,<<"download_range_dir">> => <<"/ZIP4-STANDARD">>,
         <<"download_city_dir">> => <<"/ZIP-STANDARD">>,
         <<"download_fingerprint">> => <<"SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA">>},
-    ?assertMatch({ok,#{port := 222}},m_address_verify_download:validate(Input)),
+    ?assertMatch({ok,#{protocol := sftp, port := 222}},m_address_verify_download:validate(Input)),
+    Ftp = Input#{<<"download_port">> => <<"21">>},
+    ?assertMatch({ok,#{protocol := ftp, port := 21}}, m_address_verify_download:validate(Ftp)),
+    ?assertMatch({error,_},m_address_verify_download:validate(Ftp#{<<"download_user">> => <<"test\r\nQUIT">>})),
+    ?assertMatch({error,_},m_address_verify_download:validate(Ftp#{<<"download_password">> => <<"x\nQUIT">>})),
+    ?assertMatch({ok,#{protocol := ftps, port := 990}},m_address_verify_download:validate(Input#{<<"download_port">> => <<"990">>})),
+    ?assertMatch({ok,#{protocol := sftp, port := 22}},m_address_verify_download:validate(Input#{<<"download_port">> => <<"22">>})),
     ?assertMatch({error,_},m_address_verify_download:validate(Input#{<<"download_range_dir">> => <<"/../../etc">>})),
-    ?assertMatch({error,_},m_address_verify_download:validate(Input#{<<"download_port">> => <<"21">>})),
-    ?assertMatch({error,_},m_address_verify_download:validate(Input#{<<"download_fingerprint">> => <<>>})),
+    ?assertMatch({error,_},m_address_verify_download:validate(Input#{<<"download_port">> => <<"80">>})),
+    lists:foreach(fun(Settings) ->
+        ?assertMatch({ok, #{fingerprint := <<>>}}, m_address_verify_download:validate(Settings))
+    end, [maps:remove(<<"download_fingerprint">>, Input),
+          Input#{<<"download_fingerprint">> => <<>>},
+          Input#{<<"download_fingerprint">> => <<"  ">>}]),
+    ?assertMatch({error, invalid_connection_settings},
+        m_address_verify_download:validate(Input#{<<"download_fingerprint">> => <<"SHA256:short">>})),
     ?assertEqual({error,eacces},m_address_verify_download:save(Input,#context{})),
     ?assertEqual({error,eacces},m_address_verify_download:m_get([<<"settings">>],undefined,#context{})).
 
@@ -130,6 +156,18 @@ sftp(C) ->
             [Downloaded] = address_verify_supplier:download(Sftp,[hd(Selected)],filename:join(Dir,"download")),
             ?assertMatch({ok,<<"ZipCode",_/binary>>},file:read_file(Downloaded))
         after ssh_sftp:stop_channel(Sftp),ssh:close(Conn) end,
+        %% Without a pin, require a trusted key for this host and port.
+        Unpinned = Config#{fingerprint => <<>>},
+        ?assertEqual({untrusted, Fingerprint}, address_verify_supplier:test_sftp(Unpinned, C)),
+        ?assertMatch({error, _}, address_verify_supplier:connect(Unpinned, C)),
+        ?assertEqual(ok, address_verify_supplier:test_sftp(Config, C)),
+        UserDir = unicode:characters_to_list(maps:get(user_dir, Config)),
+        ok = ssh_file:add_host_key("127.0.0.1", Port, ssh_file:extract_public_key(Key),
+            [{user_dir, UserDir}]),
+        {ok, Channel, Connection} = address_verify_supplier:connect(Unpinned, C),
+        ssh_sftp:stop_channel(Channel),
+        ssh:close(Connection),
+        %% A supplied pin must take precedence over known_hosts.
         ?assertMatch({error,_},address_verify_supplier:connect(Config#{fingerprint => <<"SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA">>},C)),
         workflow(Config#{source => zip_codes,protocol => sftp},Root,Target,C)
     after ssh:stop_daemon(Server),file:del_dir_r(Dir) end.
@@ -141,7 +179,7 @@ range_csv(State) ->
 workflow(Config,Root,Target,C) ->
     Before = m_address_verify_store:active(C),
     SiteSettings = application:get_env(z_context:site(C),mod_address_verify),
-    Keys = [last_release,last_digest,last_success,fetch_status,fetch_state,last_fetch,updates_enabled],
+    Keys = [last_kind,zip4_unavailable,last_release,last_digest,last_success,fetch_status,fetch_state,last_fetch,updates_enabled],
     Values = [{K,m_config:get_value(mod_address_verify,K,C)} || K <- Keys],
     StartId = z_db:q1("SELECT coalesce(max(id),0) FROM address_verify_release",C),
     try
@@ -149,11 +187,63 @@ workflow(Config,Root,Target,C) ->
         m_config:set_value(mod_address_verify,updates_enabled,true,C),
         m_config:delete(mod_address_verify,last_release,C),
         m_config:delete(mod_address_verify,last_digest,C),
+        %% This account has the ZIP/city subscription but no ZIP+4 directory.
+        ok = m_site:put(mod_address_verify,download,Config#{range_dir => <<"/missing">>},C),
+        CityFile = filename:join([Root,"cities","zip-codes-database-STANDARD.csv"]),
+        {ok, FullCities} = file:read_file(CityFile),
+        ok = file:write_file(CityFile, <<"ZipCode,State,City,CityAliasName,MailingName\n"
+            "06468,CT,TEST CITY,ALIAS,Y\n06468,CT,TEST CITY,INVALID,N\n">>),
+        check_progress(C),
+        Topic = <<"model/address_verify/event/fetch">>,
+        ok = z_mqtt:subscribe(Topic, C),
+        try
+            ok = address_verify_progress:notify(z_acl:anondo(C)),
+            ok = address_verify_fetch:test_connection(C),
+            %% Starting and completing the check both invalidate the live panel.
+            lists:foreach(fun(_) ->
+                receive
+                    {mqtt_msg, #{message := #{payload := Payload}}} -> ?assertEqual(#{}, Payload)
+                after 3000 -> error(missing_fetch_event)
+                end
+            end, [background, start, finish])
+        after z_mqtt:unsubscribe(Topic, C) end,
+        assert_fetch_alert(<<"alert-warning">>, C),
+        ?assertMatch(#{zip4_unavailable := true},m_address_verify:status(C)),
+        ?assertEqual(<<"ok">>,m_config:get_value(mod_address_verify,fetch_state,C)),
         ok = address_verify_fetch:run_now(C),
-        FullId = latest(C),
-        ?assert(FullId > StartId),
-        ?assertMatch(#{status := <<"ready">>,row_count := 62,locality_count := 62,data_month := Target},m_address_verify_store:get(FullId,C)),
+        CityId = latest(C),
+        ?assertMatch(#{status := <<"ready">>,row_count := 0,locality_count := 2},m_address_verify_store:get(CityId,C)),
         ?assertEqual(Before,m_address_verify_store:active(C)),
+        ok = m_address_verify_store:activate(CityId,C),
+        Input = #{<<"country">> => <<"us">>, <<"street_1">> => <<"12 Any Street">>,
+            <<"postcode">> => <<"06468">>, <<"state">> => <<"CT">>, <<"city">> => <<"Test City">>},
+        ?assertMatch({ok,#{status := zip_city_match, match_level := <<"zip_city">>, can_apply := false}},
+            m_address_verify:check(Input,C)),
+        ?assertMatch({ok,#{status := zip_city_match}},
+            m_address_verify:check(maps:remove(<<"street_1">>,Input),C)),
+        ?assertMatch({ok,#{status := incomplete}},
+            m_address_verify:check(maps:remove(<<"state">>,Input),C)),
+        ?assertMatch({ok,#{status := not_found, can_apply := false}},
+            m_address_verify:check(Input#{<<"city">> => <<"INVALID">>},C)),
+        ?assertMatch({ok,#{status := zip_city_match}},
+            m_address_verify:check(Input#{<<"city">> => <<"ALIAS">>},C)),
+        ?assertMatch({ok,#{status := not_found}},
+            m_address_verify:check(Input#{<<"postcode">> => <<"06469">>},C)),
+        %% Identical locality data in the next publication is still a new release.
+        m_config:delete(mod_address_verify,last_release,C),
+        ok = address_verify_fetch:run_now(C),
+        NextCityId = latest(C),
+        ?assert(NextCityId > CityId),
+        ?assertMatch(#{id := NextCityId, zip_city_only := true},m_address_verify_store:active(C)),
+        ok = file:write_file(CityFile, FullCities),
+        ok = m_site:put(mod_address_verify,download,Config,C),
+        ok = address_verify_fetch:run_now(C),
+        ?assertMatch(#{zip4_unavailable := false},m_address_verify:status(C)),
+        assert_fetch_alert(<<"alert-warning">>, C),
+        FullId = latest(C),
+        ?assert(FullId > NextCityId),
+        ?assertMatch(#{status := <<"ready">>,row_count := 62,locality_count := 62,data_month := Target},m_address_verify_store:get(FullId,C)),
+        ?assertMatch(#{id := NextCityId},m_address_verify_store:active(C)),
         ?assertEqual(64,byte_size(m_config:get_value(mod_address_verify,last_digest,C))),
         ?assert(z_convert:to_integer(m_config:get_value(mod_address_verify,last_success,C)) > 0),
         ?assertEqual(awaiting_activation,maps:get(updates_health,m_address_verify:status(C))),
@@ -165,6 +255,7 @@ workflow(Config,Root,Target,C) ->
         ok = file:write_file(filename:join([Root,"ranges",binary_to_list(<<Target/binary,"-ZIP4-Update-Standard.csv">>)]),Delta),
         m_config:delete(mod_address_verify,last_release,C),
         ok = address_verify_fetch:run_now(C),
+        assert_fetch_alert(<<"alert-success">>, C),
         DeltaId = latest(C),
         ?assert(DeltaId > FullId),
         ?assertMatch(#{id := DeltaId,data_month := Target},m_address_verify_store:active(C)),
@@ -176,9 +267,17 @@ workflow(Config,Root,Target,C) ->
         ?assert(RebuildId > DeltaId),
         ?assertMatch(#{status := <<"ready">>,is_active := false},m_address_verify_store:get(RebuildId,C)),
         ?assertMatch(#{id := DeltaId},m_address_verify_store:active(C)),
+        %% Even with identical state coverage, losing access cannot downgrade active checks.
+        ok = m_site:put(mod_address_verify,download,Config#{range_dir => <<"/missing">>},C),
+        m_config:delete(mod_address_verify,last_release,C),
+        ok = address_verify_fetch:run_now(C),
+        ?assert(latest(C) > RebuildId),
+        ?assertMatch(#{id := DeltaId, zip_city_only := false},m_address_verify_store:active(C)),
+        ?assertMatch(#{updates_health := awaiting_activation},m_address_verify:status(C)),
         LastSuccess = m_config:get_value(mod_address_verify,last_success,C),
         ok = m_site:put(mod_address_verify,download,Config#{fingerprint => <<"SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA">>},C),
         ok = address_verify_fetch:test_connection(C),
+        assert_fetch_alert(<<"alert-danger">>, C),
         ?assertEqual(error,maps:get(updates_health,m_address_verify:status(C))),
         ?assertEqual(LastSuccess,m_config:get_value(mod_address_verify,last_success,C)),
         m_config:set_value(mod_address_verify,updates_enabled,false,C),
@@ -200,6 +299,30 @@ workflow(Config,Root,Target,C) ->
             ({K,V}) -> m_config:set_value(mod_address_verify,K,V,C)
         end,Values)
     end.
+check_progress(C) ->
+    try
+        ok = address_verify_progress:file(download, <<"/private/ZIP4-CA.zip">>, 8, 63, C),
+        ?assertMatch(#{fetch_progress := #{phase := download, state := <<"CA">>,
+            name := <<"ZIP4-CA.zip">>, done := 8, total := 63}}, m_address_verify:status(C)),
+        {Html, _} = z_render:output(z_template:render("_address_verify_fetch_status.tpl", [], C), C),
+        Bin = iolist_to_binary(Html),
+        lists:foreach(fun(Text) ->
+            ?assertNotEqual(nomatch, binary:match(Bin, Text))
+        end, [<<"alert-info">>, <<"ZIP4-CA.zip">>, <<"8 / 63">>, <<"<progress">>]),
+        ?assertEqual(nomatch, binary:match(Bin, <<"/private/">>)),
+        ok = address_verify_progress:file(import, <<"2026-03-ZIP4-Update-Standard.csv">>, 1, 2, C),
+        ?assertMatch(#{phase := import, state := undefined, done := 1}, address_verify_progress:current(C)),
+        ok = address_verify_progress:phase(finalizing, 2, 2, C),
+        ?assertMatch(#{phase := finalizing, done := 2, total := 2}, address_verify_progress:current(C))
+    after
+        address_verify_progress:clear(C)
+    end,
+    ?assertEqual(undefined, address_verify_progress:current(C)).
+
+assert_fetch_alert(Class, C) ->
+    {Html, _} = z_render:output(z_template:render("_address_verify_fetch_status.tpl", [], C), C),
+    ?assertNotEqual(nomatch, binary:match(iolist_to_binary(Html), Class)).
+
 latest(C) -> z_db:q1("SELECT max(id) FROM address_verify_release",C).
 
 %% Test only on a development site without an existing scheduled update.

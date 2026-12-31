@@ -94,6 +94,7 @@ decision whether a correction can be applied belong to `address_verify_match`.
     prepare/2,
     insert/4,
     finish/2,
+    finish_localities/2,
     activate/2,
     delete/2,
     candidates/2
@@ -147,7 +148,7 @@ get(Id, Context) ->
     end.
 -spec active(z:context()) -> map() | undefined.
 active(Context) ->
-    case rows("SELECT id,label,coverage,data_month,activated FROM address_verify_release WHERE is_active", [], Context) of
+    case rows("SELECT id,label,coverage,data_month,activated, (row_count=0) AS zip_city_only FROM address_verify_release WHERE is_active", [], Context) of
         [R] -> R;
         [] -> undefined
     end.
@@ -181,7 +182,7 @@ clone_active(Id, ExpectedMonth, Context) ->
     ok = z_db:transaction(fun(Ctx) ->
         z_db:q("LOCK TABLE address_verify_release IN SHARE MODE", Ctx),
         case active(Ctx) of
-            #{id := Base, data_month := ExpectedMonth} when Base =/= Id ->
+            #{id := Base, data_month := ExpectedMonth, zip_city_only := false} when Base =/= Id ->
                 lists:foreach(fun(K) ->
                     bulk(["INSERT INTO ", table(K, Id), " SELECT $1,",
                         case K of
@@ -244,6 +245,22 @@ insert(Kind, Id, Rows, Context) ->
     end,
     z_db:q(["UPDATE address_verify_release SET ", Counter, "=", Counter, "+$2, updated=now() WHERE id=$1"], [Id, length(Rows)], Context), ok.
 
+%% Only a deliberately selected ZIP/city release may omit street ranges.
+-spec finish_localities(integer(), z:context()) -> ok | {error, empty_dataset}.
+finish_localities(Id, Context) ->
+    L = table(locality, Id),
+    case bulk_one(["SELECT count(*) FROM ", L, " WHERE acceptable"], Context) of
+        0 -> {error, empty_dataset};
+        _ ->
+            bulk(["CREATE INDEX ON ", L, " (zip,state)"], Context),
+            bulk(["ANALYZE ", L], Context),
+            bulk(["UPDATE address_verify_release SET status='ready',",
+                " locality_count=(SELECT count(*) FROM ", L, "),",
+                " coverage=(SELECT array_agg(DISTINCT state) FROM ", L, "),",
+                " updated=now() WHERE id=$1"], [Id], Context),
+            ok
+    end.
+
 -spec finish(integer(), z:context()) -> ok | {error, atom()}.
 finish(Id, Context) ->
     R = table(range, Id), L = table(locality, Id), S = table(street, Id),
@@ -299,6 +316,16 @@ candidates(A, Context) ->
         z_db:q("LOCK TABLE address_verify_release IN SHARE MODE", Ctx),
         case active(Ctx) of
             undefined -> {error, unavailable};
+            #{zip_city_only := true} when map_get(zip, A) =:= <<>>;
+                    map_get(<<"city">>, A) =:= <<>>; map_get(<<"state">>, A) =:= <<>> ->
+                {error, incomplete};
+            #{id := Id, zip_city_only := true} = Dataset ->
+                #{zip := Zip, <<"city">> := City, <<"state">> := State} = A,
+                Rows = private_rows(["SELECT zip FROM ", table(locality, Id),
+                    " WHERE zip=$1 AND state=$2 AND acceptable AND (city=$3 OR alias=$3) LIMIT 1"],
+                    [Zip, State, City], Ctx),
+                {ok, Rows, Dataset};
+            _ when not is_map_key(street, A) -> {error, incomplete};
             #{id := Id} = Dataset ->
                 case lookup(Id, A, Ctx) of
                     {error, Reason} -> {error, Reason};

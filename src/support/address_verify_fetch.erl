@@ -21,7 +21,7 @@
 -moduledoc("
 Scheduled supplier downloads from the fifth of each month. Discovers full
 national Standard releases and uses ordered deltas thereafter. Legacy explicit
-HTTPS/SFTP file lists remain supported. Failed transfers or imports never
+HTTPS, FTP, FTPS and SFTP file lists remain supported. Failed transfers or imports never
 replace active data.
 ").
 -export([
@@ -63,8 +63,13 @@ run_mode(Mode, Context) ->
 fetch(Mode, Context) ->
     {Date, _} = calendar:universal_time(),
     Release = address_verify_supplier:month(Date),
-    case {m_address_verify_download:config(Context), m_config:get_value(mod_address_verify, last_release, Context), Mode} of
-        {undefined, _, _} -> record_status(error, <<"Enter and save your ZIP-Codes.com SFTP connection details first.">>, Context);
+    %% Allow a same-month upgrade after the supplier grants ZIP+4 access.
+    Last = case m_config:get_value(mod_address_verify, last_kind, Context) of
+        <<"zip_city">> -> undefined;
+        _ -> m_config:get_value(mod_address_verify, last_release, Context)
+    end,
+    case {m_address_verify_download:config(Context), Last, Mode} of
+        {undefined, _, _} -> record_status(error, <<"Enter and save your ZIP-Codes.com connection details first.">>, Context);
         {_, Release, check} -> record_status(ok, <<"This month’s release has already been imported. Review Releases if it is waiting for activation."/utf8>>, Context);
         {Config, _, _} when is_map(Config) -> fetch_config(Config, Release, Mode, Context)
     end.
@@ -76,69 +81,99 @@ fetch_config(Config, Release, Mode, Context) ->
     try
         {Plan, Files} = case Config of
             #{source := zip_codes} -> supplier_download(Config, Release, Mode, Dir, Context);
-            _ -> {#{kind => full, month => Release}, download(Config, Dir, Context)}
+            _ -> {#{kind => full, month => Release}, download_files(Config, Dir, Context)}
         end,
         case maps:get(kind, Plan) of
             current -> record_status(ok, <<"The active dataset is already current.">>, Context);
             _ ->
                 true = Files =/= [],
                 %% Configuration values are UTF-8 text, not arbitrary digest bytes.
+                address_verify_progress:phase(checking, length(Files), length(Files), Context),
                 Hash = binary:encode_hex(crypto:hash(sha256, iolist_to_binary([address_verify_import:digest(F) || F <- Files]))),
-                case {m_config:get_value(mod_address_verify, last_digest, Context), Mode} of
-                    {Hash, check} -> record_status(ok, <<"No changed data found.">>, Context);
+                LastMonth = m_config:get_value(mod_address_verify, last_release, Context),
+                case {m_config:get_value(mod_address_verify, last_digest, Context), Mode, LastMonth} of
+                    {Hash, check, Release} -> record_status(ok, <<"No changed data found.">>, Context);
                     _ -> import(Files, Release, Hash, Plan, Mode, Context)
                 end
         end
     catch
         throw:{supplier, incomplete_release} -> record_status(error, <<"The current release is incomplete: need all 62 state/territory files and the current full ZIP/city companion. Check the two remote folders and file publication dates.">>, Context);
         throw:{supplier, ambiguous_release} -> record_status(error, <<"Multiple copies of a required file were found. Point the connection at the supplier’s current-release folders."/utf8>>, Context);
-        _:_ -> record_status(error, <<"Download/import failed. Check saved connection details, the verified server fingerprint, assigned folders and free disk space. Scheduled checks retry after the 5th; active data is unchanged.">>, Context)
+        _:_ -> record_status(error, <<"Download/import failed. Check saved connection details, the SFTP server key (if applicable), assigned folders and free disk space. Scheduled checks retry after the 5th; active data is unchanged.">>, Context)
     after
+        address_verify_progress:clear(Context),
         file:del_dir_r(Dir)
     end.
 
 supplier_download(Config, Release, Mode, Dir, Context) ->
-    {ok, Sftp, Conn} = address_verify_supplier:connect(Config, Context),
-    try
-        Listing = address_verify_supplier:discover(Sftp, Config),
+    with_supplier(Config, Context, fun(Transport, Session) ->
+        Listing = Transport:discover(Session, Config),
         Active = m_address_verify_store:active(Context),
         BaseId = case Active of
             undefined -> undefined;
             #{id := ActiveId} -> ActiveId
         end,
-        Plan = (address_verify_supplier:plan(Listing, Active, Release, Mode))#{base_id => BaseId},
+        Plan = (plan(Listing, Active, Release, Mode, Context))#{base_id => BaseId},
         case Plan of
             #{kind := current} -> {Plan, []};
             _ ->
                 Message = case Plan of
+                    #{kind := zip_city} -> <<"ZIP+4 unavailable. Downloading ZIP/city data only.">>;
                     #{kind := delta} -> <<"Downloading consecutive monthly deltas and the full ZIP/city companion">>;
                     #{reason := missing_deltas} -> <<"A required delta is no longer available. Downloading a complete national release instead">>;
                     _ -> <<"Downloading all 62 state/territory files and the full ZIP/city companion">>
                 end,
                 record_status(running, Message, Context),
-                {Plan#{national => true}, address_verify_supplier:download(Sftp, maps:get(files, Plan), Dir)}
+                Files = transfer(Transport, Session, maps:get(files, Plan), Dir, Context),
+                {Plan#{national => maps:get(kind, Plan) =/= zip_city}, Files}
         end
+    end).
+
+transfer(Transport, Session, Files, Dir, Context) ->
+    Progress = fun(Name, Done, Total) ->
+        address_verify_progress:file(download, Name, Done, Total, Context)
+    end,
+    Sampler = address_verify_transfer:start(self(), Files, Dir, Context),
+    try Transport:download(Session, Files, Dir, Progress)
+    after address_verify_transfer:stop(Sampler) end.
+
+with_supplier(#{protocol := Protocol} = Config, _Context, Fun) when Protocol =:= ftp; Protocol =:= ftps ->
+    Fun(address_verify_ftp, address_verify_ftp:config(Config));
+with_supplier(Config, Context, Fun) ->
+    {ok, Sftp, Conn} = address_verify_supplier:connect(Config, Context),
+    try Fun(address_verify_supplier, Sftp)
     after
         ssh_sftp:stop_channel(Sftp),
         ssh:close(Conn)
     end.
 
+plan(Listing, Active, Month, Mode, Context) ->
+    Plan = address_verify_supplier:plan(Listing, Active, Month, Mode),
+    CityOnly = maps:get(kind, Plan) =:= zip_city,
+    ok = m_config:set_value(mod_address_verify, zip4_unavailable, CityOnly, Context),
+    Plan.
+
 -spec test_connection(z:context()) -> ok.
 test_connection(Context) ->
+    record_status(running, <<"Checking the connection and available datasets…"/utf8>>, Context),
     try
         #{source := zip_codes} = Config = m_address_verify_download:config(Context),
-        {ok, Sftp, Conn} = address_verify_supplier:connect(Config, Context),
-        try
-            Listing = address_verify_supplier:discover(Sftp, Config),
+        with_supplier(Config, Context, fun(Transport, Session) ->
+            Listing = Transport:discover(Session, Config),
             {Date, _} = calendar:universal_time(),
-            Plan = address_verify_supplier:plan(Listing, undefined, address_verify_supplier:month(Date), full),
-            63 = length(maps:get(files, Plan)),
-            record_status(ok, <<"Connection verified. Found all 62 current state/territory files and the full ZIP/city companion. Ready to download.">>, Context)
-        after
-            ssh_sftp:stop_channel(Sftp),
-            ssh:close(Conn)
-        end
-    catch _:_ -> record_status(error, <<"Connection check failed. Verify the username, password, server fingerprint and assigned folders. The current release must include all 62 state/territory files and the full ZIP/city companion.">>, Context) end,
+            Plan = plan(Listing, undefined, address_verify_supplier:month(Date), full, Context),
+            true = Transport:readable(Session, lists:last(maps:get(files, Plan))),
+            case Plan of
+                #{kind := zip_city} ->
+                    record_status(ok, <<"Connection verified. ZIP+4 unavailable. ZIP/city data is available.">>, Context);
+                #{kind := full} ->
+                    record_status(ok, <<"Connection verified. Found all 62 current state/territory files and the full ZIP/city companion. Ready to download.">>, Context)
+            end
+        end)
+    catch
+        _:_ -> record_status(error, <<"Connection check failed. Verify the credentials, server key, "
+            "assigned folders, current ZIP/city file and any incomplete ZIP+4 release.">>, Context)
+    end,
     ok.
 
 import(Files, Release, Hash, Plan, Mode, Context) ->
@@ -152,7 +187,12 @@ import(Files, Release, Hash, Plan, Mode, Context) ->
         ok = m_address_verify_store:add_file(Id, Dest, Context)
     end, Files),
     ok = m_address_verify_store:update(Id, #{status => <<"queued">>}, Context),
-    ok = address_verify_import:run(Id, Context),
+    Kind = maps:get(kind, Plan),
+    ImportKind = case Kind of
+        zip_city -> zip_city;
+        _ -> ranges
+    end,
+    ok = address_verify_import:run(Id, ImportKind, Context),
     case m_address_verify_store:get(Id, Context) of
         #{status := <<"ready">>, coverage := NewCoverage, row_count := NewCount} ->
             case maps:get(national, Plan, false) andalso lists:sort(NewCoverage) =/= address_verify_supplier:states() of
@@ -168,6 +208,7 @@ import(Files, Release, Hash, Plan, Mode, Context) ->
                         true -> activate_download(Id, NewCoverage, NewCount, Mode, Context);
                         false -> record_status(ready, <<"Release ready. The active dataset changed during the download; review and activate manually.">>, Context)
                     end,
+                    m_config:set_value(mod_address_verify, last_kind, atom_to_binary(Kind), Context),
                     m_config:set_value(mod_address_verify, last_release, Release, Context),
                     m_config:set_value(mod_address_verify, last_success, integer_to_binary(z_datetime:timestamp()), Context),
                     m_config:set_value(mod_address_verify, last_digest, Hash, Context), ok
@@ -181,8 +222,16 @@ activate_download(Id, NewCoverage, NewCount, check, Context) ->
     case m_address_verify_store:active(Context) of
         undefined -> record_status(ready, <<"First release is ready. Compare its counts with the supplier manifest, then activate it in Releases.">>, Context);
         #{id := OldId, coverage := OldCoverage} ->
-            #{row_count := OldCount} = m_address_verify_store:get(OldId, Context),
-            case lists:sort(NewCoverage) =:= lists:sort(OldCoverage) andalso NewCount >= OldCount*0.9 of
+            Old = m_address_verify_store:get(OldId, Context),
+            Comparable = case {NewCount, maps:get(row_count, Old)} of
+                {0, 0} ->
+                    New = m_address_verify_store:get(Id, Context),
+                    maps:get(locality_count, New) >= maps:get(locality_count, Old) * 0.9;
+                {0, _} -> false;
+                {_, 0} -> false;
+                {_, OldCount} -> NewCount >= OldCount * 0.9
+            end,
+            case lists:sort(NewCoverage) =:= lists:sort(OldCoverage) andalso Comparable of
                 true -> ok = m_address_verify_store:activate(Id, Context), record_status(ok, <<"New monthly release activated.">>, Context);
                 false -> record_status(ready, <<"Release ready; coverage or record count changed substantially. Review and activate it manually.">>, Context)
             end
@@ -192,16 +241,25 @@ record_status(State, S, Context) ->
     m_config:set_value(mod_address_verify, fetch_state, atom_to_binary(State, utf8), Context),
     m_config:set_value(mod_address_verify, fetch_status, S, Context),
     m_config:set_value(mod_address_verify, last_fetch, integer_to_binary(z_datetime:timestamp()), Context),
+    %% Only signal a change. The live template reads the details under
+    %% the viewing administrator’s ACLs.
+    address_verify_progress:notify(Context),
     ok.
 
 -spec download(map(), file:filename_all(), z:context()) -> [file:filename_all()].
-download(#{protocol := https, files := Urls} = Config, Dir, Context) when length(Urls) =< 100 ->
+download(Config, Dir, Context) ->
+    try download_files(Config, Dir, Context)
+    after address_verify_progress:clear(Context) end.
+
+download_files(#{protocol := https, files := Urls} = Config, Dir, Context) when length(Urls) =< 100 ->
+    Total = length(Urls),
     [begin
         Url = expand(Url0),
         #{scheme := <<"https">>, host := Host} = uri_string:parse(Url),
         true = lists:member(Host, maps:get(hosts, Config, [])),
         false = maps:is_key(userinfo, uri_string:parse(Url)),
         Dest = filename:join(Dir, integer_to_list(N) ++ ".zip"),
+        address_verify_progress:file(download, Dest, N - 1, Total, Context),
         {ok, F} = file:open(Dest, [write, binary]),
         try
             Auth = maps:get(authorization, Config, undefined),
@@ -210,32 +268,24 @@ download(#{protocol := https, files := Urls} = Config, Dir, Context) when length
         after file:close(F) end,
         Dest
     end || {Url0, N} <- lists:zip(Urls, lists:seq(1, length(Urls)))];
-download(#{protocol := sftp, files := Paths} = Config, Dir, Context) when length(Paths) =< 100 ->
+download_files(#{protocol := Protocol, files := Paths} = Config, Dir, Context)
+        when (Protocol =:= ftp orelse Protocol =:= ftps), length(Paths) =< 100 ->
+    Ftp = address_verify_ftp:config(Config),
+    Files = [address_verify_ftp:stat(Ftp, expand(Path)) || Path <- Paths],
+    transfer(address_verify_ftp, Ftp, Files, Dir, Context);
+download_files(#{protocol := sftp, files := Paths} = Config, Dir, Context) when length(Paths) =< 100 ->
     {ok, Sftp, Conn} = address_verify_supplier:connect(Config#{port => maps:get(port, Config, 22)}, Context),
     try
-        [begin
-            Remote = unicode:characters_to_list(expand(Path)),
-            {ok, #file_info{size = Size, type = regular}} = ssh_sftp:read_file_info(Sftp, Remote, 30000),
-            true = Size > 0 andalso Size =< 4*1024*1024*1024,
-            Dest = filename:join([Dir, integer_to_binary(N), filename:basename(Remote)]),
-            ok = filelib:ensure_dir(Dest),
-            {ok, Handle} = ssh_sftp:open(Sftp, Remote, [read, binary], 30000),
-            {ok, F} = file:open(Dest, [write, binary, raw]),
-            try copy_sftp(Sftp, Handle, F, 0, Size) after file:close(F), ssh_sftp:close(Sftp, Handle) end,
-            Dest
-        end || {Path, N} <- lists:zip(Paths, lists:seq(1, length(Paths)))]
+        Files = [begin
+            Remote = expand(Path),
+            {ok, #file_info{size = Size, type = regular, mtime = Modified}} =
+                ssh_sftp:read_file_info(Sftp, unicode:characters_to_list(Remote), 30000),
+            #{name => filename:basename(Remote), path => Remote, size => Size, mtime => Modified}
+        end || Path <- Paths],
+        transfer(address_verify_supplier, Sftp, Files, Dir, Context)
     after
         ssh_sftp:stop_channel(Sftp),
         ssh:close(Conn)
-    end.
-
-copy_sftp(Sftp, Handle, File, BytesRead, Size) ->
-    case ssh_sftp:read(Sftp, Handle, 65536, 30000) of
-        {ok, Chunk} when BytesRead + byte_size(Chunk) =< Size ->
-            ok = file:write(File, Chunk),
-            copy_sftp(Sftp, Handle, File, BytesRead + byte_size(Chunk), Size);
-        eof when BytesRead =:= Size -> ok;
-        _ -> error(incomplete_download)
     end.
 
 expand(P) ->

@@ -109,26 +109,76 @@ be used as a dated base for later incremental updates.
 
 ## Automatic updates (recommended SFTP setup)
 
-In **ZIP-Codes.com updates**, enter the provisioned username/password and the
-server’s SHA256 host-key fingerprint, obtained through a trusted channel from
-the supplier or your server administrator. Credentials use Zotonic’s secret
-configuration storage; the form never returns the saved password. Leaving the
-password empty keeps it. All connection fields opt out of 1Password autofill.
+In **ZIP-Codes.com updates**, enter the provisioned username and password.
+For SFTP, the SHA256 server fingerprint is optional. Obtain it through a trusted channel
+from ZIP-Codes.com or your server administrator. If you leave it blank, SSH
+checks the host key against `address_verify/ssh/known_hosts` in the site’s
+files directory. For port 222, provision the verified key for
+`[ftp.zip-codes.com]:222`. Unknown host keys are rejected.
+
+Credentials use Zotonic’s secret configuration storage. The form never
+returns the saved password. Leaving the password empty keeps it for the same
+username. All connection fields opt out of 1Password autofill.
 
 The supplier hostname is fixed to `ftp.zip-codes.com` for browser-configured
 connections. Defaults follow the [supplier’s connection guide](https://www.zip-codes.com/learn-about/ftp-services-provided-by-zip-codes-com.asp):
 
-- SFTP port **222** (modern host key).
-- ZIP+4 folder `/ZIP4-STANDARD`.
-- ZIP/city folder `/ZIP-STANDARD`.
+| Protocol | Port | Connection |
+| --- | --- | --- |
+| SFTP | 222 | ECDSA host key, recommended default |
+| FTPS | 990 | Implicit TLS with certificate and hostname verification |
+| SFTP | 22 | Legacy SSH server, allows `ssh-dss` when supported by the runtime |
+| FTP | 21 | Unencrypted, including credentials |
+
+Select the protocol and port together. Changing the protocol keeps the saved
+password when the username stays the same. A failed secure connection never
+falls back to FTP. On port 222 we use SFTP v3 for reliable directory listings.
+
+Use **Test connection** after saving. For an unknown SSH host key or a
+self-signed FTPS certificate, compare the SHA256 fingerprint with ZIP-Codes.com
+through a trusted channel. **Accept, save and test** pins that identity and
+runs the dataset check. Cancel leaves the settings unchanged. A changed pin
+requires explicit removal before you can review a replacement.
+
+FTPS uses normal certificate and hostname checks unless you pin the exact
+certificate with `tls_fingerprint`. This allows the supplier’s self-signed
+certificate even when the certificate name differs from the FTP hostname.
+The SSH host key and the TLS certificate are stored separately.
+
+The default folders are `/ZIP-4` and `/ZIP-STANDARD`. FTP and FTPS
+use [ftpfilez](https://github.com/mworrell/ftpfilez) for directory listings,
+SIZE/MDTM metadata and streamed binary downloads. Use an updated checkout
+in Zotonic’s `_checkouts/ftpfilez` with `ftpfilez_ftps:list/2`, `stat/2` and
+`stream_path/3`. These APIs are newer than 2.4.1.
+For server-managed connections use `protocol => ftps, port => 990` or
+`protocol => ftp, port => 21` with `password` instead of an SSH key.
 
 Adjust the folders under **Connection folders and port** to match your welcome
 email. No list of 62 URLs or external cron job is needed. Click **Save connection
 and schedule**, **Test connection**, then **Download / update now**.
 The connection test lists and validates the current release without downloading it.
+
+The live panel shows the current file and the number completed. During SFTP,
+FTP and FTPS transfers the bar measures compressed bytes. Downloaded MB and
+speed use decimal units. The estimated time remaining uses up to 30 seconds
+of recent throughput and covers the download only. Import progress counts
+CSV files separately, followed by indexing and validation.
+
 The first imported national release waits for manual review and activation;
 compare counts with the emailed supplier manifest. Email manifests are not
 fetched or parsed automatically.
+
+If the ZIP+4 folder is absent, inaccessible or contains no ZIP+4 files,
+the dashboard reports this and downloads continue with the current ZIP/city
+database. A partial set of state files still fails validation. Switching
+between ZIP/city and street coverage needs manual activation. Once ZIP+4
+access is granted, **Download / update now** can fetch the full release
+even if this month’s ZIP/city file has already been imported.
+
+With ZIP/city data alone, the API checks the five-digit ZIP, state and city
+or acceptable mailing alias. It returns `match_level: "zip_city"` with
+`zip_city_match` or `not_found`. The street, unit and ZIP extension remain
+unchecked. The result always has `can_apply: false`.
 
 Discovery scans the two folders and up to two subfolder levels. Full state files
 must match `ZIP4-XX.zip`/`.csv` (optional `-STANDARD` suffix), covering all 62
@@ -171,7 +221,7 @@ SFTP authentication or centrally managed settings use:
         host => <<"ftp.zip-codes.com">>, port => 222,
         user => <<"ACCOUNT">>,
         user_dir => <<"/private/path/to/ssh-directory">>,
-        range_dir => <<"/ZIP4-STANDARD">>,
+        range_dir => <<"/ZIP-4">>,
         city_dir => <<"/ZIP-STANDARD">>
     }}
 ]}.
@@ -179,9 +229,8 @@ SFTP authentication or centrally managed settings use:
 
 Provision verified `known_hosts` and the account’s private key in `user_dir`, or
 set `fingerprint` to the verified SHA256 fingerprint and `password` in protected
-configuration. Unknown host keys are never accepted automatically. Plain FTP and
-FTPS are not implemented; this workflow uses SFTP. Subscription data use remains
-subject to your purchased licence. No supplier code or external address API runs.
+configuration. Unknown host keys are never accepted automatically.
+Subscription data use remains subject to your purchased licence. No supplier code or external address API runs.
 
 Legacy `protocol => https` or `protocol => sftp` maps with explicit `files` lists
 remain supported when `source => zip_codes` is absent. HTTPS additionally needs
@@ -189,7 +238,7 @@ exact allowed `hosts` and optionally an `authorization` header; redirects are
 not followed. `{YYYY}` and `{MM}` in explicit paths expand to the current UTC
 month. Legacy transfers do not discover or verify the 62-file national set.
 
-The new workflow has local SFTP protocol and planning tests. The purchased
+The new workflow has local FTP and SFTP protocol and planning tests. The purchased
 account’s actual folder layout, fingerprints and complete national performance
 still need validation using the licensed data.
 
@@ -374,7 +423,7 @@ started manually. The workflow follows the other standalone Zotonic modules:
 check out Zotonic master, place this module under `apps_user`, build with OTP
 28.5, and use PostgreSQL 16 for the isolated test site. It runs unit tests and
 integration checks for schema upgrades, import isolation, ordered deltas, ZIP
-integrity, local SFTP, scheduling, resource privacy and page permissions, followed
+integrity, local FTP and SFTP, scheduling, resource privacy and page permissions, followed
 by umbrella xref and Dialyzer. No supplier account or licensed data is needed.
 
 After compiling Zotonic, run the same suite from the umbrella checkout:

@@ -3,7 +3,7 @@
     {vsn, "0.1.0"},
     {licenses, ["Apache-2.0"]},
     {registered, []},
-    {applications, [kernel, stdlib, crypto, ssh, zotonic_core]},
+    {applications, [kernel, stdlib, crypto, ssh, ftpfilez, zotonic_core]},
     {env, []},
     {modules, []}
 ]}.
