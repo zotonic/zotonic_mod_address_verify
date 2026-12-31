@@ -76,11 +76,23 @@ failures can be retried with **Import**. There are no mid-file checkpoints.
 Long tasks send a heartbeat while downloading/indexing. Other pivot tasks on
 the site may wait for a long import to finish.
 
-Keep enough disk space for the active database, staging database and indexes,
-retained ZIP files, temporary nested compressed archives, and PostgreSQL WAL. Index-building queries allow
-up to six hours. Old releases are retained for rollback; reactivate a previous
-ready release or delete inactive releases manually. Failed downloads/imports
-may also leave retained releases for administrator review and cleanup.
+## Release retention and rollback
+
+After each manual or automatic activation, a background task keeps the active
+release and the most recently active release. Choose **Activate** on the
+release marked **Rollback available** to switch back. The release you just
+switched away from becomes the new rollback copy.
+
+Cleanup also runs daily, even when automatic downloads are disabled. It drops
+older activated releases and their PostgreSQL partitions and indexes. A
+persistent task removes their ZIP and CSV files after the database transaction
+commits. Shared files stay in place while another release references them.
+
+Drafts, queued and running imports, failed releases and releases awaiting their
+first activation are preserved for review. Delete unwanted inactive releases
+manually. Allow space for three datasets during an update (active, rollback and
+staging), plus source archives, temporary files and PostgreSQL WAL. Index
+creation can take up to six hours.
 
 ## Ordered monthly update files
 

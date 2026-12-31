@@ -152,6 +152,21 @@ page_access(C) ->
         lists:foreach(fun(Text) -> ?assertEqual(nomatch,binary:match(Bin,Text)) end,
             [<<"address-fetch-status">>,<<"id=\"address-upload\"">>,<<"id=\"address-settings\"">>,<<"id=\"address-test\"">>,
              <<"class=\"av-actions\"">>,<<"Model API examples">>]),
+        ok = compact_results(View),
         _ = z_template:render_block(content,"admin_address_verify.tpl",[],Manage),
         ok
     after z_notifier:detach(acl_is_allowed,C) end.
+
+compact_results(Context) ->
+    Candidates = [#{address => #{<<"street_1">> => <<"12 MAIN ST">>,
+        <<"street_2">> => <<"APT 5">>, <<"city">> => <<"BOSTON">>,
+        <<"state">> => <<"MA">>, <<"postcode">> => Zip}}
+        || Zip <- [<<"02110-1111">>, <<"02110-2222">>, <<"02110-3333">>, <<"02110-4444">>]],
+    [#{address := First} | _] = Candidates,
+    lists:foreach(fun(Status) ->
+        Result = #{status => Status, suggested => First, candidates => Candidates},
+        Html = iolist_to_binary(z_template:render("_address_verify_result.tpl", [{result, Result}], Context)),
+        ?assertEqual(3, length(binary:matches(Html, <<"APT 5">>))),
+        ?assertEqual(1, length(binary:matches(Html, <<"02110-1111">>))),
+        ?assertEqual(nomatch, binary:match(Html, <<"02110-4444">>))
+    end, [ambiguous, suggested]).

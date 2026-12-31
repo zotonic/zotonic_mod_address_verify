@@ -44,7 +44,8 @@ end.
 
 `active/1` returns active release metadata or `undefined`. `get/2` returns the
 stored release map, including private upload paths, or `undefined`. `releases/1`
-returns the latest 20 releases with archive counts instead of upload paths.
+returns up to 20 releases with archive counts instead of upload paths.
+The active and rollback releases are listed first.
 These maps are intended for authorized server-side use.
 
 ## Import lifecycle
@@ -62,10 +63,13 @@ rows by update key. `clear_localities/2` allows the full companion to be
 replaced.
 
 `activate/2` atomically switches to a ready release, otherwise returning
-`{error, not_ready}`. `delete/2` refuses active, queued or importing releases
-with
-`{error, in_use}`; it removes database partitions, not the retained upload
-files.
+`{error, not_ready}`. Activation queues `prune/1` to keep the active release
+and the most recently active rollback copy. Never-activated releases remain
+available for review. Archive deletion is queued in the same transaction as
+partition removal and runs only after commit.
+
+`delete/2` refuses active, queued or importing releases with `{error, in_use}`.
+It removes database partitions but leaves archive handling to the caller.
 Use the authorized `m_address_verify:delete/2` entry point for file cleanup too.
 
 ## Candidate lookup
@@ -73,7 +77,8 @@ Use the authorized `m_address_verify:delete/2` entry point for file cleanup too.
 `candidates/2` accepts an address normalized by
 `address_verify_match:normalize/1`
 and returns `{ok, Rows, Dataset}` or an error such as `unavailable` or
-`too_many_candidates`. A transaction pins the active release during lookup so
+`too_many_candidates`. In preview mode `candidates/3` can also return
+`{partial, Rows, Dataset}` for display only. A transaction pins the active release during lookup so
 range and locality rows cannot come from different releases. Ranking and the
 decision whether a correction can be applied belong to `address_verify_match`.
 ").
@@ -96,8 +101,10 @@ decision whether a correction can be applied belong to `address_verify_match`.
     finish/2,
     finish_localities/2,
     activate/2,
+    prune/1,
     delete/2,
-    candidates/2
+    candidates/2,
+    candidates/3
 ]).
 
 -spec install(z:context()) -> ok.
@@ -139,7 +146,13 @@ create(Label, Context) ->
 -spec releases(z:context()) -> [map()].
 releases(Context) ->
     [maps:remove(files, R#{archive_count => length(maps:get(files, R, []))})
-        || R <- rows("SELECT id,label,status,is_active,error,row_count,locality_count,coverage,data_month,base_month,created,updated,files FROM address_verify_release ORDER BY id DESC LIMIT 20", [], Context)].
+        || R <- rows("SELECT id,label,status,is_active,error,row_count,locality_count,
+                coverage,data_month,base_month,created,updated,files,
+                id IN (SELECT id FROM address_verify_release
+                       WHERE NOT is_active AND status='ready' AND activated IS NOT NULL
+                       ORDER BY activated DESC, id DESC LIMIT 1) AS is_rollback
+            FROM address_verify_release
+            ORDER BY is_active DESC, is_rollback DESC, id DESC LIMIT 20", [], Context)].
 -spec get(integer(), z:context()) -> map() | undefined.
 get(Id, Context) ->
     case rows("SELECT * FROM address_verify_release WHERE id=$1", [Id], Context) of
@@ -292,9 +305,33 @@ activate(Id, Context) ->
         case z_db:q1("SELECT status FROM address_verify_release WHERE id=$1", [Id], Ctx) of
             <<"ready">> ->
                 z_db:q("UPDATE address_verify_release SET is_active=false WHERE is_active", Ctx),
-                z_db:q("UPDATE address_verify_release SET is_active=true,activated=now() WHERE id=$1", [Id], Ctx), ok;
+                z_db:q("UPDATE address_verify_release SET is_active=true,activated=clock_timestamp() WHERE id=$1", [Id], Ctx),
+                {ok, _} = z_pivot_rsc:insert_task_after_transaction(0, ?MODULE, prune, <<"retention">>, [], Ctx),
+                ok;
             _ -> {error, not_ready}
         end
+    end, Context).
+
+%% Re-evaluate the rollback choice under the activation lock. A queued task
+%% may run after another activation, including a rollback to an older month.
+-spec prune(z:context()) -> ok.
+prune(Context) ->
+    ok = z_db:transaction(fun(Ctx) ->
+        z_db:q("LOCK TABLE address_verify_release IN EXCLUSIVE MODE", Ctx),
+        Expired = rows("SELECT id, files FROM address_verify_release
+            WHERE NOT is_active AND status='ready' AND activated IS NOT NULL
+              AND EXISTS (SELECT 1 FROM address_verify_release WHERE is_active AND status='ready')
+            ORDER BY activated DESC, id DESC OFFSET 1", [], Ctx),
+        lists:foreach(fun(#{id := Id, files := Files}) ->
+            drop_release(Id, Ctx),
+            case Files of
+                [_ | _] ->
+                    {ok, _} = z_pivot_rsc:insert_task_after_transaction(0,
+                        address_verify_cleanup, archives, integer_to_binary(Id), [Files], Ctx);
+                [] -> ok;
+                undefined -> ok
+            end
+        end, Expired)
     end, Context).
 
 -spec delete(integer(), z:context()) -> ok | {error, atom()}.
@@ -302,14 +339,25 @@ delete(Id, Context) ->
     z_db:transaction(fun(Ctx) ->
         case rows("SELECT is_active,status FROM address_verify_release WHERE id=$1 FOR UPDATE", [Id], Ctx) of
             [#{is_active := false, status := Status}] when Status =/= <<"importing">>, Status =/= <<"queued">> ->
-                lists:foreach(fun(K) -> z_db:q(["DROP TABLE IF EXISTS ", table(K, Id)], Ctx) end, [range, locality, street]),
-                z_db:delete(address_verify_release, Id, Ctx), ok;
+                drop_release(Id, Ctx);
             _ -> {error, in_use}
         end
     end, Context).
 
+drop_release(Id, Context) ->
+    lists:foreach(fun(Kind) ->
+        z_db:q(["DROP TABLE IF EXISTS ", table(Kind, Id)], Context)
+    end, [range, locality, street]),
+    {ok, 1} = z_db:delete(address_verify_release, Id, Context),
+    ok.
+
 -spec candidates(map(), z:context()) -> {ok, [map()], map()} | {error, atom()}.
 candidates(A, Context) ->
+    candidates(A, standard, Context).
+
+-spec candidates(map(), standard | preview, z:context()) ->
+    {ok | partial, [map()], map()} | {error, atom()}.
+candidates(A, Mode, Context) ->
     %% One transaction pins the release against activation/retirement throughout
     %% candidate retrieval. Never combine localities and ranges from two releases.
     z_db:transaction(fun(Ctx) ->
@@ -327,15 +375,14 @@ candidates(A, Context) ->
                 {ok, Rows, Dataset};
             _ when not is_map_key(street, A) -> {error, incomplete};
             #{id := Id} = Dataset ->
-                case lookup(Id, A, Ctx) of
+                case lookup(Id, A, Mode, Ctx) of
                     {error, Reason} -> {error, Reason};
-                    Rows when length(Rows) > 2000 -> {error, too_many_candidates};
-                    Rows -> {ok, Rows, Dataset}
+                    {Coverage, Rows} -> {Coverage, Rows, Dataset}
                 end
         end
     end, Context).
 
-lookup(Id, A, Context) ->
+lookup(Id, A, Mode, Context) ->
     z_db:q("SET LOCAL statement_timeout = '3000ms'", Context),
     z_db:q("SET LOCAL pg_trgm.similarity_threshold = 0.35", Context),
     S = table(street, Id), R = table(range, Id), L = table(locality, Id),
@@ -347,20 +394,27 @@ lookup(Id, A, Context) ->
     Streets = private_rows(["SELECT zip,street FROM (",
         "(SELECT zip,street,public.similarity(street,$2) AS score FROM ", S,
         " WHERE zip=ANY($1::text[]) AND (street=$2 OR street OPERATOR(public.%) $2)",
-        " ORDER BY (zip=$3) DESC,score DESC LIMIT 40) UNION ",
+        " ORDER BY (zip=$3) DESC,score DESC,zip,street LIMIT 40) UNION ",
         "(SELECT s.zip,s.street,public.similarity(s.street,$2) AS score FROM ", S, " s WHERE s.state=$4 AND $5<>''",
         " AND s.zip IN (SELECT zip FROM ", L, " WHERE state=$4 AND acceptable AND (city=$5 OR alias=$5 OR alias OPERATOR(public.%) $5))",
-        " AND (s.street=$2 OR s.street OPERATOR(public.%) $2) ORDER BY score DESC LIMIT 40)) c"],
+        " AND (s.street=$2 OR s.street OPERATOR(public.%) $2) ORDER BY score DESC,s.zip,s.street LIMIT 40)) c",
+        " ORDER BY (zip=$3) DESC,score DESC,zip,street LIMIT 40"],
         [Zips, Road, Zip, State, City], Context),
     case Streets of
-        [] -> [];
-        _ when length(Streets) >= 40 -> {error, too_many_candidates};
-        _ -> private_rows(["SELECT r.zip,r.state,r.street,r.low,r.high,r.parity,",
-            " r.unit_low,r.unit_high,r.unit_parity,r.plus4_low,r.plus4_high,r.record_type,",
-            " r.urbanization,l.city,ARRAY(SELECT DISTINCT x.alias FROM ", L,
-            " x WHERE x.zip=r.zip AND x.acceptable) AS cities FROM ", R, " r JOIN ", L,
-            " l ON l.city_key=r.city_key AND l.zip=r.zip JOIN jsonb_to_recordset($1::text::jsonb) AS c(zip text,street text)",
-            " ON c.zip=r.zip AND c.street=r.street LIMIT 2001"], [z_json:encode(Streets)], Context)
+        [] -> {ok, []};
+        _ when length(Streets) >= 40, Mode =:= standard -> {error, too_many_candidates};
+        _ ->
+            Rows = private_rows(["SELECT r.zip,r.state,r.street,r.low,r.high,r.parity,",
+                " r.unit_low,r.unit_high,r.unit_parity,r.plus4_low,r.plus4_high,r.record_type,",
+                " r.urbanization,l.city,ARRAY(SELECT DISTINCT x.alias FROM ", L,
+                " x WHERE x.zip=r.zip AND x.acceptable) AS cities FROM ", R, " r JOIN ", L,
+                " l ON l.city_key=r.city_key AND l.zip=r.zip JOIN jsonb_to_recordset($1::text::jsonb) AS c(zip text,street text)",
+                " ON c.zip=r.zip AND c.street=r.street LIMIT 2001"], [z_json:encode(Streets)], Context),
+            case length(Streets) >= 40 orelse length(Rows) > 2000 of
+                false -> {ok, Rows};
+                true when Mode =:= preview -> {partial, lists:sublist(Rows, 2000)};
+                true -> {error, too_many_candidates}
+            end
     end.
 
 rows(Sql, Args, Context) ->

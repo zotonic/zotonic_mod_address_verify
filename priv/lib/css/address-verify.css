@@ -28,14 +28,16 @@
 .av-result { border: 1px solid var(--z-admin-border); border-radius: 8px; background: var(--z-admin-surface-muted); padding: 24px; min-width: 0; overflow-wrap: anywhere; }
 .av-empty-result { display: flex; flex-direction: column; justify-content: center; min-height: 240px; max-width: 320px; margin: auto; }
 .av-empty-result p { color: var(--z-admin-text-muted); line-height: 1.6; }
-.av-suggested-address { margin: 22px 0; font-style: normal; font-size: 16px; line-height: 1.7; }
+.av-suggested-address { margin: 12px 0; font-style: normal; font-size: 16px; line-height: 1.4; }
 .av-change { padding: 10px 0; border-top: 1px solid var(--z-admin-border); }
 .av-change > span { font-size: 12px; }
 .av-change strong { font-weight: 500; }
 .av-result-source { padding-top: 16px; border-top: 1px solid var(--z-admin-border); }
 .av-warning { border-left: 3px solid var(--bs-warning, #d6a64a); padding-left: 12px; margin: 16px 0; }
-.av-candidates { padding-left: 20px; }
-.av-candidates li { margin-bottom: 8px; }
+.av-candidates { margin: 0 0 12px; padding-left: 1.5em; }
+.av-candidates li { padding: 5px 0; line-height: 1.4; }
+.av-candidates li + li { border-top: 1px solid var(--z-admin-border); }
+.av-postcode { white-space: nowrap; }
 .av-management-grid { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 24px; }
 .av-two-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
 .av-file-field { padding: 16px; border: 1px dashed var(--z-admin-border); border-radius: 6px; background: var(--z-admin-surface-muted); }

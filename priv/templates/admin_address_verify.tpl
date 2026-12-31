@@ -223,6 +223,9 @@
 
     <section class="widget av-panel" aria-labelledby="av-releases-title">
         <div class="av-section-heading"><div><h3 id="av-releases-title">{_ Releases _}</h3>{% if status.can_manage %}<p class="av-muted">{_ Import uploaded archives, review coverage, then activate. Full releases replace the entire active dataset. Monthly updates are applied to a separate copy before activation. _}</p>{% endif %}</div>{% button class="btn btn-default btn-sm" text=_"Refresh status" action={reload} %}</div>
+        {% if status.can_manage %}
+            <p class="av-note">{_ After activation, the previous active release stays available for rollback. Older activated releases and their source files are deleted automatically. Releases awaiting review are kept. _}</p>
+        {% endif %}
         <div class="av-table-scroll">
             <table class="table av-release-table">
                 <thead><tr><th scope="col">{_ Release _}</th><th scope="col">{_ Status _}</th><th scope="col" class="av-number">{_ Address ranges _}</th><th scope="col" class="av-number">{_ Localities _}</th>{% if status.can_manage %}<th scope="col">{_ Actions _}</th>{% endif %}</tr></thead>

@@ -42,7 +42,80 @@ integration() ->
     ok = address_verify_supplier_tests:schedule_queue(C),
     ok = address_verify_integration_tests:resources(C),
     ok = address_verify_integration_tests:page_access(C),
-    protocol_settings(C).
+    protocol_settings(C),
+    retention(C).
+
+%% Only run destructive retention fixtures on the isolated sandbox.
+retention(C) ->
+    zotonic_site_testsandbox = z_context:site(C),
+    undefined = m_address_verify_store:active(C),
+    Root = filename:join(m_address_verify:directory(C), z_ids:identifier(24)),
+    First = fixture_release(<<"draft">>, Root, C),
+    Second = fixture_release(<<"ready">>, Root, C),
+    Third = fixture_release(<<"ready">>, Root, C),
+    Pending = [fixture_release(Status, Root, C) || Status <-
+        [<<"ready">>, <<"draft">>, <<"failed">>, <<"queued">>, <<"importing">>]],
+    Shared = filename:join(Root, <<"shared.csv">>),
+    ok = file:write_file(Shared, <<"shared">>),
+    #{files := [OldFile]} = m_address_verify_store:get(First, C),
+    ok = m_address_verify_store:add_file(First, Shared, C),
+    ok = m_address_verify_store:update(First, #{status => <<"ready">>}, C),
+    ?assertMatch(#{files := [OldFile, Shared]}, m_address_verify_store:get(First, C)),
+    ok = m_address_verify_store:add_file(lists:nth(2, Pending), Shared, C),
+    ok = m_address_verify:activate(First, C),
+    ok = m_address_verify:activate(Second, C),
+    ok = m_address_verify_store:prune(C),
+    ?assert(filelib:is_regular(OldFile)),
+    %% Simulate a transaction failure after partition removal. Neither the
+    %% archive task nor the release switch may survive a rollback.
+    {rollback, test} = z_db:transaction(fun(Tx) ->
+        ok = m_address_verify_store:activate(Third, Tx),
+        ok = m_address_verify_store:prune(Tx),
+        ?assertEqual(undefined, m_address_verify_store:get(First, Tx)),
+        ?assertMatch({ok, _}, z_pivot_rsc:get_task(address_verify_cleanup, archives, integer_to_binary(First), Tx)),
+        {rollback, test}
+    end, C),
+    ?assertMatch(#{id := Second}, m_address_verify_store:active(C)),
+    ?assert(filelib:is_regular(OldFile)),
+    ?assertEqual({error, enoent}, z_pivot_rsc:get_task(address_verify_cleanup, archives, integer_to_binary(First), C)),
+    %% Read the actual queued arguments inside the transaction so a concurrent
+    %% pivot poll cannot claim the task before the assertions run.
+    [Files] = z_db:transaction(fun(Tx) ->
+        ok = m_address_verify_store:activate(Third, Tx),
+        {ok, _} = z_pivot_rsc:get_task(m_address_verify_store, prune, <<"retention">>, Tx),
+        ok = m_address_verify_store:prune(Tx),
+        {ok, #{<<"props">> := #{<<"args">> := Args}}} =
+            z_pivot_rsc:get_task(address_verify_cleanup, archives, integer_to_binary(First), Tx),
+        ?assert(filelib:is_regular(OldFile)),
+        Args
+    end, C),
+    ok = address_verify_cleanup:archives(Files, C),
+    ?assertNot(filelib:is_regular(OldFile)),
+    ?assertEqual(undefined, m_address_verify_store:get(First, C)),
+    lists:foreach(fun(Kind) ->
+        Table = <<"address_verify_", Kind/binary, "_", (integer_to_binary(First))/binary>>,
+        ?assertEqual(undefined, z_db:q1("SELECT to_regclass($1)::text", [Table], C))
+    end, [<<"range">>, <<"locality">>, <<"street">>]),
+    ok = address_verify_cleanup:archives([OldFile, Shared], C),
+    ?assert(filelib:is_regular(Shared)),
+    ok = m_address_verify:activate(Second, C),
+    ok = m_address_verify_store:prune(C),
+    ?assertMatch([#{id := Second, is_active := true}, #{id := Third, is_rollback := true} | _],
+        m_address_verify_store:releases(C)),
+    lists:foreach(fun(Id) ->
+        #{files := [Path | _]} = m_address_verify_store:get(Id, C),
+        ?assert(filelib:is_regular(Path))
+    end, [Second, Third | Pending]).
+
+fixture_release(Status, Root, C) ->
+    {ok, Id} = m_address_verify_store:create(<<"Retention fixture">>, C),
+    Path = filename:join([Root, integer_to_binary(Id), <<"dataset.zip">>]),
+    ok = filelib:ensure_dir(Path),
+    ok = file:write_file(Path, <<"fixture">>),
+    ok = m_address_verify_store:add_file(Id, Path, C),
+    ok = m_address_verify_store:prepare(Id, C),
+    ok = m_address_verify_store:update(Id, #{status => Status}, C),
+    Id.
 
 protocol_settings(C) ->
     Form = #{<<"download_user">> => <<"test">>, <<"download_password">> => <<"fixture">>,

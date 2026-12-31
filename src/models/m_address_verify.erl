@@ -228,6 +228,7 @@ deletion and download actions enforce their own administration checks.
     m_get/3,
     m_post/3,
     check/2,
+    check_admin/2,
     check_rsc/3,
     available/1,
     status/1,
@@ -340,12 +341,20 @@ available(Context) ->
 
 -spec check(map(), z:context()) -> {ok, map()} | {error, atom()}.
 check(Input, Context) ->
+    check(Input, standard, Context).
+
+%% The admin panel can display examples even when the search exceeds its limits.
+-spec check_admin(map(), z:context()) -> {ok, map()} | {error, atom()}.
+check_admin(Input, Context) ->
+    check(Input, preview, Context).
+
+check(Input, Mode, Context) ->
     case address_verify_match:normalize(Input) of
         {error, incomplete} ->
             %% A ZIP/city release does not require a parseable street.
             {ok, Location} = address_verify_match:normalize_location(Input),
             case has_search_location(Location) of
-                true -> check_candidates(Location, Context);
+                true -> check_candidates(Location, Mode, Context);
                 false -> {ok, #{status => incomplete, can_apply => false}}
             end;
         {error, Reason} ->
@@ -353,7 +362,7 @@ check(Input, Context) ->
         {ok, Address} ->
             case has_search_location(Address) of
                 false -> {ok, #{status => incomplete, can_apply => false}};
-                true -> check_candidates(Address, Context)
+                true -> check_candidates(Address, Mode, Context)
             end
     end.
 
@@ -363,14 +372,19 @@ has_search_location(Address) ->
         (maps:get(<<"city">>, Address) =/= <<>> andalso
          maps:get(<<"state">>, Address) =/= <<>>).
 
-check_candidates(Address, Context) ->
+check_candidates(Address, Mode, Context) ->
     case available(Context) of
         false ->
             {error, unavailable};
         true ->
-            case m_address_verify_store:candidates(Address, Context) of
+            case m_address_verify_store:candidates(Address, Mode, Context) of
                 {ok, Rows, Dataset} ->
                     {ok, address_verify_match:rank(Address, Rows, Dataset)};
+                {partial, Rows, Dataset} ->
+                    %% A truncated search cannot establish a unique best match.
+                    #{candidates := Examples} = address_verify_match:rank(Address, Rows, Dataset),
+                    {ok, #{status => ambiguous, can_apply => false, dataset => Dataset,
+                        candidates => Examples}};
                 {error, incomplete} ->
                     {ok, #{status => incomplete, can_apply => false}};
                 {error, too_many_candidates} ->
@@ -552,28 +566,10 @@ delete(Id, Context) ->
                 #{files := Files} ->
                     case m_address_verify_store:delete(Id, Context) of
                         ok ->
-                            lists:foreach(fun(File) -> delete_upload(File, Context) end, Files),
-                            ok;
+                            address_verify_cleanup:archives(Files, Context);
                         Error -> Error
                     end;
                 _ -> {error, enoent}
-            end
-    end.
-
-%% New uploads have a private batch/file directory; legacy uploads are directly
-%% under the module directory. Remove only empty directories, never a tree that
-%% could still contain another retained release.
-delete_upload(File, Context) ->
-    _ = file:delete(File),
-    Root = unicode:characters_to_binary(directory(Context)),
-    Parent = filename:dirname(unicode:characters_to_binary(File)),
-    case Parent =:= Root of
-        true -> ok;
-        false ->
-            _ = file:del_dir(Parent),
-            case filename:dirname(Parent) of
-                Root -> ok;
-                Batch -> _ = file:del_dir(Batch), ok
             end
     end.
 

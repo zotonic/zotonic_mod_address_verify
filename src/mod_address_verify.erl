@@ -62,6 +62,9 @@ ZIP/city companion. Later downloads use consecutive monthly deltas; missing
 deltas trigger a full download. Manual rebuilds always wait for activation.
 Subsequent scheduled releases can activate automatically after coverage and
 record-count checks. Imports stage separately from the active release.
+After activation and daily, cleanup retains the active release and the last
+previously active release. It removes older activated releases and their
+source files. Releases awaiting review are left untouched.
 
 ## Permissions and limits
 
@@ -103,6 +106,8 @@ observe_admin_menu(#admin_menu{}, Acc, Context) ->
     } | Acc].
 
 observe_tick_24h(_Tick, Context) ->
+    %% Also cover pre-existing release history and sites with manual updates.
+    {ok, _} = z_pivot_rsc:insert_task(m_address_verify_store, prune, <<"retention">>, Context),
     m_address_verify:schedule(Context).
 
 event(#submit{message = {upload, []}}, Context) ->
@@ -190,7 +195,7 @@ fetch_feedback(Level, Message, Context) ->
 check_address(Context) ->
     Keys = [<<"street_1">>, <<"street_2">>, <<"city">>, <<"state">>, <<"postcode">>, <<"country">>],
     Address = maps:with(Keys, z_context:get_q_map_noz(Context)),
-    Result = case m_address_verify:check(Address, Context) of
+    Result = case m_address_verify:check_admin(Address, Context) of
         {ok, Match} -> Match;
         _ -> #{status => unavailable}
     end,
