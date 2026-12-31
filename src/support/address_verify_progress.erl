@@ -51,14 +51,17 @@ current(Context) ->
 
 report(Progress, Context) ->
     ok = z_depcache:set(?MODULE, {self(), Progress}, 86400, Context),
-    notify(Context).
+    %% A missed UI refresh must not fail the transfer or import.
+    _ = notify(Context),
+    ok.
 
 -spec clear(z:context()) -> ok.
 clear(Context) ->
     case z_depcache:get(?MODULE, Context) of
         {ok, {Owner, _}} when Owner =:= self() ->
             z_depcache:flush(?MODULE, Context),
-            notify(Context);
+            _ = notify(Context),
+            ok;
         _ -> ok
     end.
 

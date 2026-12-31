@@ -55,8 +55,14 @@ test_tls(#{host := Host, port := 990} = Config) ->
     Pin = maps:get(tls_fingerprint, Config, <<>>),
     Options = tls_options(Host, {probe, self(), Ref, Pin}),
     case ssl:connect(binary_to_list(Host), 990, [{versions, ['tlsv1.2']} | Options], 10000) of
-        {ok, Socket} -> ssl:close(Socket), ok;
-        Error ->
+        {ok, Socket} ->
+            ssl:close(Socket),
+            ok;
+        {ok, Socket, _Extensions} ->
+            %% A paused handshake has not verified the server yet.
+            ssl:handshake_cancel(Socket),
+            {error, incomplete_handshake};
+        {error, _} = Error ->
             receive
                 {Ref, Fingerprint} -> {untrusted, Fingerprint}
             after 0 -> Error
