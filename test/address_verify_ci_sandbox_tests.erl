@@ -121,6 +121,8 @@ protocol_settings(C) ->
     Form = #{<<"download_user">> => <<"test">>, <<"download_password">> => <<"fixture">>,
         <<"download_range_dir">> => <<"/ranges">>, <<"download_city_dir">> => <<"/cities">>},
     ok = m_address_verify_download:save(Form, C),
+    ?assertMatch(#{protocol := sftp, port := 222, password := <<"fixture">>},
+        m_address_verify_download:config(C)),
     Ftp = Form#{<<"download_port">> => <<"21">>, <<"download_password">> => <<>>},
     ok = m_address_verify_download:save(Ftp, C),
     ?assertMatch(#{protocol := ftp, port := 21, password := <<"fixture">>},

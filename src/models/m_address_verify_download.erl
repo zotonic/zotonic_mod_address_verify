@@ -161,15 +161,19 @@ save_settings(Settings, Context) ->
         false ->
             {error, password_required};
         true ->
-            z_db:transaction(fun(TxContext) ->
-                store_settings(Settings, TxContext)
-            end, Context)
+            Save = fun(TxContext) -> store_settings(Settings, TxContext) end,
+            case z_db:transaction(Save, Context) of
+                %% On older Zotonic versions, later settings can repopulate
+                %% the config cache before the outer transaction commits.
+                ok -> z_depcache:flush(config, Context);
+                Error -> Error
+            end
     end.
 
 store_settings(Settings, Context) ->
     Values = [
         {download_user, maps:get(user, Settings)},
-        {download_port, maps:get(port, Settings)},
+        {download_port, integer_to_binary(maps:get(port, Settings))},
         {download_range_dir, maps:get(range_dir, Settings)},
         {download_city_dir, maps:get(city_dir, Settings)},
         {download_fingerprint, maps:get(fingerprint, Settings)},
