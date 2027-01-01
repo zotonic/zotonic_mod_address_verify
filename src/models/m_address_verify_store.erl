@@ -353,14 +353,23 @@ drop_release(Id, Context) ->
 
 -spec candidates(map(), z:context()) -> {ok, [map()], map()} | {error, atom()}.
 candidates(A, Context) ->
-    candidates(A, standard, Context).
+    case lookup_candidates(A, standard, Context) of
+        {ok, _, _} = Complete -> Complete;
+        {partial, _, _} -> {error, too_many_candidates};
+        {error, _} = Error -> Error
+    end.
 
 -spec candidates(map(), standard | preview, z:context()) ->
     {ok | partial, [map()], map()} | {error, atom()}.
-candidates(A, Mode, Context) ->
+candidates(A, standard, Context) ->
+    candidates(A, Context);
+candidates(A, preview, Context) ->
+    lookup_candidates(A, preview, Context).
+
+lookup_candidates(A, Mode, Context) ->
     %% One transaction pins the release against activation/retirement throughout
     %% candidate retrieval. Never combine localities and ranges from two releases.
-    z_db:transaction(fun(Ctx) ->
+    Result = z_db:transaction(fun(Ctx) ->
         z_db:q("LOCK TABLE address_verify_release IN SHARE MODE", Ctx),
         case active(Ctx) of
             undefined -> {error, unavailable};
@@ -380,7 +389,11 @@ candidates(A, Mode, Context) ->
                     {Coverage, Rows} -> {Coverage, Rows, Dataset}
                 end
         end
-    end, Context).
+    end, Context),
+    case Result of
+        {rollback, _} -> {error, unavailable};
+        _ -> Result
+    end.
 
 lookup(Id, A, Mode, Context) ->
     z_db:q("SET LOCAL statement_timeout = '3000ms'", Context),
@@ -412,8 +425,7 @@ lookup(Id, A, Mode, Context) ->
                 " ON c.zip=r.zip AND c.street=r.street LIMIT 2001"], [z_json:encode(Streets)], Context),
             case length(Streets) >= 40 orelse length(Rows) > 2000 of
                 false -> {ok, Rows};
-                true when Mode =:= preview -> {partial, lists:sublist(Rows, 2000)};
-                true -> {error, too_many_candidates}
+                true -> {partial, lists:sublist(Rows, 2000)}
             end
     end.
 
